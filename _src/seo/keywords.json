@@ -243,5 +243,27 @@
    "hydrogen-powered vessel",
    "control system"
   ]
+ },
+ "smart-factory.html": {
+  "main": [
+   "스마트공장 구축"
+  ],
+  "sub": [
+   "스마트팩토리",
+   "부산",
+   "스마트공장 공급기업",
+   "스마트공장 지원사업",
+   "설비 데이터",
+   "MES"
+  ],
+  "en_main": [
+   "smart factory"
+  ],
+  "en_sub": [
+   "equipment data",
+   "MES",
+   "Busan",
+   "Korea"
+  ]
  }
 }

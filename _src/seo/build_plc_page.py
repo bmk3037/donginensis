@@ -157,6 +157,22 @@ def body(L):
                 f'\n    <div class="rv" style="overflow-x:auto;margin-top:14px"><table class="ref-tbl"><thead><tr>'
                 + ''.join(f'<th>{e(h)}</th>' for h in L['refs_cols']) + f'</tr></thead><tbody>{rows}</tbody></table></div>'
                 f'\n    <p class="fine2 rv" style="margin-top:10px">{e(L["refs_note"])}</p>')
+    # 선택: 제품 종류별 설명 칸(detail = [(번호, 소제목, 설명)], detail_k·detail_h) — 소제목은 h3, 작업 범위 칸 바로 아래에 둔다
+    detail = ''
+    if L.get('detail'):
+        cards = ''.join(f'<div class="prob-card"><span class="n">{n}</span><h3 style="font-size:20px;margin:10px 0 10px;line-height:1.4">{e(t)}</h3><p>{e(d)}</p></div>'
+                        for n, t, d in L['detail'])
+        detail = f'''
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">{L['detail_k']}</div>
+      <h2 class="h2">{L['detail_h']}</h2>
+    </div>
+    <div class="prob-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{cards}</div>
+  </div>
+</section>'''
     return f'''
 <section class="sub-hero">
   <div class="wrap">
@@ -194,7 +210,7 @@ def body(L):
       <ul class="feat">{scope}</ul>{ml_btn}
     </div>
   </div>
-</section>
+</section>{detail}
 
 <section class="sec prob">
   <div class="wrap prod-grid">
