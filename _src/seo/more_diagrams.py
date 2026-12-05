@@ -155,8 +155,83 @@ ICONS = {
             + f'<path d="M30 54 V44 L38 39 V44 L46 39 V44 L54 39 V54 Z" fill="#fff" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>'
             + f'<path d="M36 22 H48 M44 18 l4 4 l-4 4" fill="none" stroke="{RED}" stroke-width="2"/>'),
 }
+
+
+# ---------- 상세페이지(스마트공장·제어반·PLC·AI·수소) 체크 아이콘 ----------
+def qbadge(x, y, s='?', c=RED, r=10, fs=13):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/><text x="{x}" y="{y + fs * 0.36:.1f}" font-size="{fs}" font-weight="800" fill="#fff" text-anchor="middle">{s}</text>'
+
+
+def ladder(x0, x1, ys, c=NAVY):
+    out = f'<line x1="{x0}" y1="{ys[0] - 8}" x2="{x0}" y2="{ys[-1] + 8}" stroke="{c}" stroke-width="2.4"/><line x1="{x1}" y1="{ys[0] - 8}" x2="{x1}" y2="{ys[-1] + 8}" stroke="{c}" stroke-width="2.4"/>'
+    for y in ys:
+        a, b = x0 + (x1 - x0) * 0.3, x0 + (x1 - x0) * 0.75
+        out += (f'<path d="M{x0} {y} H{a} M{a} {y - 5} V{y + 5} M{a + 4} {y - 5} V{y + 5} M{a + 4} {y} H{b - 4} M{b + 4} {y} H{x1}" fill="none" stroke="{c}" stroke-width="1.8"/>'
+                f'<circle cx="{b}" cy="{y}" r="4" fill="#fff" stroke="{BLUE}" stroke-width="1.8"/>')
+    return out
+
+
+def ship(dy=0):
+    return (f'<path d="M8 {38 + dy} H56 L49 {50 + dy} H15 Z" fill="{NAVY}"/><rect x="20" y="{26 + dy}" width="18" height="12" rx="1.5" fill="#fff" stroke="{NAVY}" stroke-width="2"/>'
+            f'<rect x="33" y="{18 + dy}" width="5" height="8" fill="{RED}"/><path d="M6 {57 + dy} q5 -4 10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="{BLUE}" stroke-width="2"/>')
+
+
+def clip(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="{x + w / 2 - 6}" y="{y - 3}" width="12" height="7" rx="2" fill="{BLUE}"/>'
+
+
+REFRESH = f'<path d="M57 44 a10 10 0 1 1 -3 -7" fill="none" stroke="{BLUE}" stroke-width="2.6"/><path d="M55 31 v7 h-7" fill="none" stroke="{BLUE}" stroke-width="2.6"/>'
+
+ICONS.update({
+ 'start': ic(f'<rect x="30" y="16" width="4" height="42" fill="{NAVY}"/><path d="M12 12 H44 L50 18 L44 24 H12 Z" fill="{BLUE}"/><path d="M50 28 H20 L14 34 L20 40 H50 Z" fill="#fff" stroke="{BLUE}" stroke-width="2"/>' + qbadge(50, 50, r=9, fs=12)),
+ 'walk': ic(person(18, 20) + clip(34, 16, 22, 30) + ''.join(f'<line x1="38" y1="{26 + i * 6}" x2="52" y2="{26 + i * 6}" stroke="{LINE}" stroke-width="2"/>' for i in range(3)) + f'<path d="M38 50 q4 -5 8 0 t8 0" fill="none" stroke="#E8A33D" stroke-width="2"/>'),
+ 'mes': ic(f'<rect x="30" y="8" width="28" height="20" rx="2" fill="#fff" stroke="{BLUE}" stroke-width="2"/><text x="44" y="21.5" font-size="9" font-weight="800" fill="{NAVY}" text-anchor="middle">MES</text><rect x="40" y="28" width="8" height="4" fill="{BLUE}"/>'
+           + motor_s(6, 38, 26, 18) + f'<path d="M38 47 H44 V36" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="3 3"/><path d="M47 42 l9 9 M56 42 l-9 9" stroke="{RED}" stroke-width="2.8" stroke-linecap="round"/>'),
+ 'olddata': ic(f'<rect x="7" y="30" width="32" height="22" rx="4" fill="{GFILL}" stroke="{GREY}" stroke-width="2"/>' + ''.join(f'<line x1="{14 + i * 6}" y1="35" x2="{14 + i * 6}" y2="47" stroke="{LINE}" stroke-width="1.6"/>' for i in range(3))
+               + f'<rect x="39" y="38" width="6" height="6" fill="{GREY}"/><path d="M23 28 V20 H38" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="3 3"/>' + qbadge(48, 20)),
+ 'newpanel': ic(f'<rect x="12" y="8" width="28" height="48" rx="2" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="17" y="14" width="18" height="11" rx="1.5" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/>'
+                f'<circle cx="21" cy="33" r="2.6" fill="{GREEN}"/><circle cx="31" cy="33" r="2.6" fill="{RED}"/><line x1="17" y1="42" x2="35" y2="42" stroke="{LINE}" stroke-width="2"/>' + qbadge(48, 46, '+', GREEN, 10, 16)),
+ 'vfd': ic(f'<rect x="8" y="10" width="26" height="42" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="12" y="15" width="18" height="11" rx="1.5" fill="{NAVY}"/><text x="21" y="23.5" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">Hz</text>'
+           f'<circle cx="16" cy="34" r="2.4" fill="{GREEN}"/><circle cx="26" cy="34" r="2.4" fill="{LINE}"/><path d="M37 32 q3.5 -10 7 0 t7 0 t7 0" fill="none" stroke="{BLUE}" stroke-width="2.4"/>'),
+ 'ship': ic(ship()),
+ 'fat': ic(clip(14, 12, 34, 44) + ''.join(f'<path d="M19 {25 + i * 10} l3 3 l6 -6" fill="none" stroke="{GREEN}" stroke-width="2.4"/><line x1="31" y1="{25 + i * 10}" x2="43" y2="{25 + i * 10}" stroke="{LINE}" stroke-width="2"/>' for i in range(3))),
+ 'panelplc': ic(f'<rect x="7" y="9" width="22" height="46" rx="2" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="11" y="14" width="14" height="9" rx="1" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.2"/><circle cx="14" cy="30" r="2.2" fill="{GREEN}"/><circle cx="22" cy="30" r="2.2" fill="{RED}"/>'
+                + f'<text x="34" y="36" font-size="12" font-weight="800" fill="{SUB}" text-anchor="middle">+</text>' + ladder(40, 58, [22, 40])),
+ 'reladder': ic(ladder(8, 40, [18, 34]) + REFRESH),
+ 'interlock': ic(motor_s(5, 36, 24, 18) + f'<path d="M37 30 V23 a7 7 0 0 1 14 0 V30" fill="none" stroke="{NAVY}" stroke-width="3"/><rect x="32" y="29" width="24" height="21" rx="3" fill="{NAVY}"/><circle cx="44" cy="38" r="3" fill="#fff"/><rect x="43" y="39" width="2" height="6" fill="#fff"/>'),
+ 'cloudup': ic(f'<rect x="6" y="30" width="20" height="26" rx="2" fill="#fff" stroke="{BLUE}" stroke-width="2"/><circle cx="12" cy="37" r="2" fill="{GREEN}"/><circle cx="19" cy="37" r="2" fill="{LINE}"/><line x1="10" y1="46" x2="22" y2="46" stroke="{LINE}" stroke-width="2"/>'
+               f'<path d="M29 40 L40 30" stroke="{BLUE}" stroke-width="2.4"/><path d="M33 29 L41 29 L40 37" fill="none" stroke="{BLUE}" stroke-width="2.4"/>'
+               f'<path d="M42 26 a6 6 0 0 1 1 -11 a8 8 0 0 1 15 2 a5 5 0 0 1 0 9 Z" fill="#fff" stroke="{BLUE}" stroke-width="2"/>'),
+ 'nodata': ic(f'<ellipse cx="28" cy="15" rx="16" ry="6" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="4 3"/><path d="M12 15 V45 a16 6 0 0 0 32 0 V15" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="4 3"/>' + qbadge(48, 46, '0')),
+ 'fewfail': ic(f'<rect x="12" y="14" width="28" height="28" rx="4" fill="{NAVY}"/>' + ''.join(f'<line x1="{17 + i * 9}" y1="8" x2="{17 + i * 9}" y2="14" stroke="{NAVY}" stroke-width="2"/><line x1="{17 + i * 9}" y1="42" x2="{17 + i * 9}" y2="48" stroke="{NAVY}" stroke-width="2"/>' for i in range(3))
+               + '<text x="26" y="32.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">AI</text>' + qbadge(48, 46)),
+ 'detect': ic(f'<rect x="6" y="12" width="52" height="34" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><path d="M10 34 h6 l3 -4 l3 4 h6 l3 -4 l3 4 h4 l3 -16 l3 16 h8" fill="none" stroke="{BLUE}" stroke-width="2"/>'
+              f'<circle cx="41" cy="27" r="9" fill="none" stroke="{RED}" stroke-width="2.4"/><path d="M26 52 h12" stroke="{RED}" stroke-width="3" stroke-linecap="round"/>'),
+ 'power': ic(f'<path d="M30 7 L14 35 H27 L22 57 L42 27 H30 Z" fill="{NAVY}"/><path d="M52 16 V46 M44 38 l8 8 l8 -8" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
+ 'offline': ic(f'<path d="M6 30 a22 22 0 0 1 32 0 M11 36 a14 14 0 0 1 22 0" fill="none" stroke="{GREY}" stroke-width="2.6" stroke-linecap="round"/><circle cx="22" cy="43" r="3" fill="{GREY}"/><path d="M8 16 L36 48" stroke="{RED}" stroke-width="2.8" stroke-linecap="round"/>'
+               f'<path d="M47 24 L59 28 V38 Q59 48 47 54 Q35 48 35 38 V28 Z" fill="{GREEN}"/><path d="M41 39 l4 4 l7 -7" fill="none" stroke="#fff" stroke-width="2.6"/>'),
+ 'h2station': ic(f'<rect x="10" y="10" width="26" height="42" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="14" y="15" width="18" height="11" rx="1.5" fill="{NAVY}"/><text x="23" y="23.8" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">H₂</text>'
+                 f'<line x1="15" y1="34" x2="31" y2="34" stroke="{LINE}" stroke-width="2"/><path d="M36 22 h10 v20 a4 4 0 0 0 8 0 v-8" fill="none" stroke="{BLUE}" stroke-width="2.4"/><rect x="51" y="26" width="6" height="9" rx="1.5" fill="{NAVY}"/><rect x="6" y="52" width="34" height="4" rx="1" fill="{NAVY}"/>'),
+ 'proven': ic(f'<path d="M23 36 L16 56 L24 52 L28 58 L32 42 Z" fill="{RED}"/><path d="M41 36 L48 56 L40 52 L36 58 L32 42 Z" fill="{RED}"/><circle cx="32" cy="26" r="16" fill="{BLUE}"/><path d="M24 26 l5 5 l10 -10" fill="none" stroke="#fff" stroke-width="3"/>'),
+ 'h2ship': ic(ship(2) + qbadge(51, 14, 'H₂', GREEN, 10, 9)),
+ 'h2data': ic(f'<rect x="7" y="9" width="50" height="34" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/>' + ''.join(f'<rect x="{14 + i * 10}" y="{37 - h}" width="6" height="{h}" fill="{c}"/>' for i, (h, c) in enumerate(((10, LINE), (16, BLUE), (12, LINE), (22, BLUE))))
+              + f'<rect x="28" y="43" width="8" height="6" fill="{NAVY}"/><rect x="20" y="49" width="24" height="4" rx="1" fill="{NAVY}"/>'),
+ 'local': ic(f'<rect x="7" y="12" width="30" height="30" rx="4" fill="{NAVY}"/>' + ''.join(f'<line x1="{14 + i * 8}" y1="6" x2="{14 + i * 8}" y2="12" stroke="{NAVY}" stroke-width="2"/><line x1="1" y1="{19 + i * 8}" x2="7" y2="{19 + i * 8}" stroke="{NAVY}" stroke-width="2"/>' for i in range(3))
+             + '<text x="22" y="30.5" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">PLC</text>'
+             + f'<circle cx="46" cy="46" r="13" fill="#fff"/><path d="M34 46 a12 12 0 0 1 24 0 Z" fill="{RED}"/><path d="M34 46 a12 12 0 0 0 24 0 Z" fill="{BLUE}"/><circle cx="40" cy="46" r="6" fill="{RED}"/><circle cx="52" cy="46" r="6" fill="{BLUE}"/>'),
+ 'alarm': ic(motor_s(5, 34, 28, 20) + f'<path d="M38 32 Q38 15 47 13 Q56 15 56 32 L59 36 H35 Z" fill="#E8A33D"/><circle cx="47" cy="40" r="3" fill="#E8A33D"/><path d="M60 14 l3 -3 M61 22 h3" stroke="{RED}" stroke-width="2" stroke-linecap="round"/>'),
+ 'paneldata': ic(f'<rect x="7" y="8" width="26" height="48" rx="2" fill="#fff" stroke="{BLUE}" stroke-width="2"/><rect x="12" y="14" width="16" height="10" rx="1.5" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/><circle cx="15" cy="32" r="2.4" fill="{GREEN}"/><circle cx="25" cy="32" r="2.4" fill="{RED}"/>'
+                 f'<path d="M35 32 H41" stroke="{BLUE}" stroke-width="2.4"/><rect x="41" y="20" width="18" height="24" rx="3" fill="{BLUE}"/>' + ''.join(f'<rect x="{45 + i * 4.5}" y="{38 - h}" width="3" height="{h}" fill="#fff"/>' for i, h in enumerate((6, 11, 8)))),
+ 'bop': ic(f'<path d="M6 56 V30 L18 24 V30 L30 24 V30 L42 24 V56 Z" fill="#fff" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/><rect x="46" y="12" width="8" height="44" fill="{NAVY}"/><rect x="12" y="38" width="7" height="7" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/><rect x="27" y="38" width="7" height="7" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/>'
+           f'<circle cx="50" cy="12" r="9" fill="{GREEN}"/><path d="M51 6 L46 13 H50 L48 18 L54 11 H50 Z" fill="#fff"/>'),
+})
 CHECK_ICONS = {'manufacturing': ['night', 'stop', 'retire', 'paper', 'oldpanel', 'grant'],
-               'partner': ['plcs', 'gateway', 'shock', 'formats', 'crew', 'site']}
+               'partner': ['plcs', 'gateway', 'shock', 'formats', 'crew', 'site'],
+               'smart-factory': ['start', 'walk', 'mes', 'olddata', 'grant', 'alarm'],
+               'control-panel-manufacturing': ['newpanel', 'oldpanel', 'vfd', 'ship', 'fat', 'paneldata'],
+               'plc-programming': ['panelplc', 'reladder', 'interlock', 'cloudup', 'fat', 'h2ship'],
+               'ai-predictive-maintenance': ['nodata', 'fewfail', 'detect', 'power', 'offline', 'site'],
+               'hydrogen-control-system': ['h2station', 'proven', 'h2ship', 'h2data', 'local', 'bop']}
 
 
 def pain_grid(page, texts):
@@ -174,7 +249,7 @@ def apply(site):
             f = os.path.join(site, pre + page + '.html'); t = open(f, encoding='utf-8', newline='').read()
             m = re.search(r'<!--wd:pain-->.*?<!--/wd:pain-->|<div class="check-grid rv">.*?</div>\s*</div>', t, re.S)
             texts = re.findall(r'<div class="check-item">(.*?)</div>', m.group(0)) or re.findall(r'</svg><p>(.*?)</p></div>', m.group(0))
-            assert len(texts) == 6, f
+            assert len(texts) == len(CHECK_ICONS[page]), f
             t = t[:m.start()] + pain_grid(page, texts) + t[m.end():]
             open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
 

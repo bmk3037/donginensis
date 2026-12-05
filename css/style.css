@@ -269,7 +269,7 @@ img{height:auto}
   .role>div+div{border-left:0;border-top:1px solid var(--line)}
   .sites-grid{grid-template-columns:1fr 1fr;gap:10px}
   .site b{font-size:14px}.site span{display:none}
-  .proc-grid{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:1fr!important}
   .proc-item{border-left:0!important;border-top:1px solid var(--line)}
   .proc-item:first-child{border-top:0}
   .prob-ans{padding:24px}
