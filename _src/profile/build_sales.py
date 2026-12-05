@@ -200,7 +200,7 @@ HL = dict(
     fgss=(X('ship_pctc.jpg'), 'MARINE · ABS · NK · KR · DNV · LR · BV', 'LNG 연료공급(FGSS) 제어', 'NTS · Namura · GSI 신조선 — 벌크선 13척 등'),
     hyb=(I('p39_04_photo.jpg'), 'GREEN SHIP · 2023', '충남병원선 · 경남청정호', '하이브리드 추진 · 통합제어·감시시스템'),
     kos=(X('ref_kiswire.jpg'), 'PLANT · 7 COUNTRIES', 'KOS · 고려제강(Kiswire)', '신선 · 연선 · 도금 · 열처리 라인 제어'),
-    bog=(X('ref_atlas1.jpg'), 'OEM · COMPRESSOR', 'Atlas Copco · SB선보', 'LNG BOG 압축기 제어시스템'),
+    bog=(X('ref_bog_a01_c.jpg'), 'OEM · COMPRESSOR', 'Atlas Copco · SB선보', 'LNG BOG 압축기 제어시스템'),
     ccus=(X('ref_ccus1.jpg'), 'POWER PLANT', '연료전지 발전소 CCUS', 'BOP 제어시스템 · SK에코플랜트'),
     mastc=(X('ref_mastc.jpg'), 'TEST FACILITY', '해양실증기술센터(MASTC)', '추진모터 드라이브 · 주배전반 · PMS'),
     servo=(X('ref_bobst_nologo.jpg'), 'MACHINE · SERVO', '밥스트코리아 (BOBST)', '포장기계 특수 기계 제어시스템'),
@@ -258,7 +258,7 @@ def ref_plant():
     return page('Major Reference · Plant &amp; OEM', '해외 생산라인부터 압축기 OEM까지,<br><b>산업 플랜트 제어 실적</b>', '<div class="row">'
         + card(X('ref_hmg2.jpg'), '현대자동차그룹 Metaplant America', ['미국 전기차 생산라인', '통합 제어시스템 제작·공급'], 250, 'PLANT · USA', badge='미국')
         + card(X('ref_kiswire.jpg'), 'KOS · 고려제강(Kiswire)', ['신선기 · 연선기 · 도금 · 열처리 라인', '한국 · 베트남 · 미국 · 체코 · 헝가리 · 말레이시아 · 중국'], 250, 'PLANT · 7 COUNTRIES')
-        + card(X('ref_atlas2.jpg'), 'Atlas Copco', ['LNG 밸류체인용 고성능 BOG 압축기', '제어시스템 엔지니어링 · 글로벌 지원'], 250, 'OEM · COMPRESSOR')
+        + card(X('ref_bog_a01.jpg'), 'Atlas Copco', ['LNG 밸류체인용 고성능 BOG 압축기', '제어시스템 엔지니어링 · 글로벌 지원'], 250, 'OEM · COMPRESSOR')
         + card(X('ref_sb_bog.jpg'), 'SB선보', ['LNG 운반선용 BOG 압축기', '제어시스템 설계 · 공급 · 시운전'], 250, 'OEM · COMPRESSOR')
         + '</div>', '※ 일부 사진은 이해를 돕기 위한 연출 이미지입니다.')
 

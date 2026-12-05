@@ -59,7 +59,7 @@ def ref_plant():
     return page('Major Reference · Plant &amp; OEM', 'From overseas production lines to compressor OEMs,<br><b>industrial plant control references</b>', '<div class="row">'
         + card(X('ref_hmg2.jpg'), 'Hyundai Motor Group Metaplant America', ['EV production line in the USA', 'Integrated control systems built and supplied'], 250, 'PLANT · USA', badge='USA')
         + card(X('ref_kiswire.jpg'), 'KOS · Kiswire', ['Wire drawing · stranding · plating · heat treatment lines', 'Korea · Vietnam · USA · Czechia · Hungary · Malaysia · China'], 250, 'PLANT · 7 COUNTRIES')
-        + card(X('ref_atlas2.jpg'), 'Atlas Copco', ['High-performance BOG compressors for the LNG value chain', 'Control system engineering · global support'], 250, 'OEM · COMPRESSOR')
+        + card(X('ref_bog_a01.jpg'), 'Atlas Copco', ['High-performance BOG compressors for the LNG value chain', 'Control system engineering · global support'], 250, 'OEM · COMPRESSOR')
         + card(X('ref_sb_bog.jpg'), 'SB Sunbo', ['BOG compressors for LNG carriers', 'Control system design · supply · commissioning'], 250, 'OEM · COMPRESSOR')
         + '</div>', '※ Some photos are illustrations.')
 
