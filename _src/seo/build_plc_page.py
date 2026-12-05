@@ -26,9 +26,9 @@ KO = dict(
             '인버터·모터 운전 로직과 인터록을 정확하게 구성해야 한다', '설비 운전 데이터를 MES·클라우드로 보내도록 PLC를 구성하고 싶다',
             '공장검사와 현장 시운전까지 책임질 업체가 필요하다', '선박·수소처럼 까다로운 현장의 제어 경험이 필요하다'],
     scope_k='Scope', scope_h='PLC 프로그램 개발<br><span class="b">작업 범위</span>',
-    img_alt='PLC 프로그램 개발 – 엔지니어가 노트북으로 제어반 PLC 래더 프로그램을 작성하는 모습', img_cap='PLC 프로그래밍 – 제어반에 노트북을 연결해 펌프 운전 로직을 작성·점검합니다',
-    rack_alt='PLC 제어반 내부 – PLC 모듈·인버터와 정리된 제어 배선', rack_cap='PLC·인버터를 함께 구성하는 PLC 제어반 내부',
-    comm_alt='PLC 제어반 현장 시운전 – 태블릿으로 펌프 운전 상태를 확인하는 엔지니어', comm_cap='현장 시운전 – 제어반과 펌프를 연결해 운전 로직과 인터록을 확인합니다',
+    img_alt='PLC 프로그램 개발 – 엔지니어가 노트북으로 제어반 PLC 래더 프로그램을 작성하는 모습', img_cap='PLC 프로그래밍 – 제어반에 노트북을 연결해 펌프 운전 로직을 작성·점검합니다 (이해를 돕기 위한 연출 이미지)',
+    rack_alt='PLC 제어반 내부 – PLC 모듈·인버터와 정리된 제어 배선', rack_cap='PLC·인버터를 함께 구성하는 PLC 제어반 내부 (이해를 돕기 위한 연출 이미지)',
+    comm_alt='PLC 제어반 현장 시운전 – 태블릿으로 펌프 운전 상태를 확인하는 엔지니어', comm_cap='현장 시운전 – 제어반과 펌프를 연결해 운전 로직과 인터록을 확인합니다 (이해를 돕기 위한 연출 이미지)',
     scope=[('01', '제어 로직 설계·프로그램', '운전 순서, 인터록, 알람, 비상정지 로직을 설계하고 PLC 프로그래밍으로 구현합니다.'),
            ('02', '인버터·모터 운전 제어', 'PLC와 인버터를 연동해 모터·펌프·송풍기의 기동·정지와 속도 제어를 구성합니다.'),
            ('03', '설비 데이터 연동', 'PLC에서 MQTT로 운전 데이터를 보내고 TLS로 통신 구간을 보호합니다. MES·관제 시스템은 REST API로 연결합니다.'),
@@ -79,9 +79,9 @@ EN = dict(
             'Drive and motor sequences and interlocks must be set up precisely', 'You want the PLC to send equipment data to MES or the cloud',
             'You need a supplier responsible through factory testing and commissioning', 'You need control experience from demanding marine or hydrogen sites'],
     scope_k='Scope', scope_h='What our PLC<br><span class="b">programming covers</span>',
-    img_alt='PLC programming – an engineer writing a ladder program on a laptop connected to a control panel', img_cap='PLC programming – writing and checking pump logic on a laptop connected to the panel',
-    rack_alt='Inside a PLC control panel – PLC modules, a drive and tidy control wiring', rack_cap='Inside a PLC control panel built with PLC and drives',
-    comm_alt='PLC control panel commissioning on site – an engineer checking pump operation on a tablet', comm_cap='On-site commissioning – checking run logic and interlocks with the panel and pump connected',
+    img_alt='PLC programming – an engineer writing a ladder program on a laptop connected to a control panel', img_cap='PLC programming – writing and checking pump logic on a laptop connected to the panel (illustrative image)',
+    rack_alt='Inside a PLC control panel – PLC modules, a drive and tidy control wiring', rack_cap='Inside a PLC control panel built with PLC and drives (illustrative image)',
+    comm_alt='PLC control panel commissioning on site – an engineer checking pump operation on a tablet', comm_cap='On-site commissioning – checking run logic and interlocks with the panel and pump connected (illustrative image)',
     scope=[('01', 'Control logic design & programming', 'We design operating sequences, interlocks, alarms and emergency stop logic and implement them in the PLC program.'),
            ('02', 'Drive & motor control', 'We link the PLC with drives to start, stop and control the speed of motors, pumps and blowers.'),
            ('03', 'Equipment data links', 'The PLC publishes operating data over MQTT with TLS protection, and MES or monitoring systems connect through a REST API.'),
@@ -178,7 +178,6 @@ def body(L):
   <div class="wrap">
     <div class="kicker">{L['kicker']}</div>
     <h1>{L['h1']}</h1>{key}
-    <p>{e(L['lead'])}</p>
     <div class="hero-cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
       <a href="#inquiry" class="btn btn-white">{e(L['cta'][0])}</a>
       <a href="{L['cta'][1]}" class="btn btn-ghost">{e(L['cta'][2])}</a>{cta2}
