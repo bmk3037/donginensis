@@ -1002,3 +1002,31 @@ html[lang="en"] .hsns{display:none}
 .gal button.fill img{position:relative;z-index:1;object-fit:contain}
 @media (max-width:600px){a.cat .ci{aspect-ratio:4/3;align-self:center}}
 @media (max-width:860px){figure.ov-photo.hq img{aspect-ratio:4/5;height:auto}}
+/* 제어반 제작 · 자동제어반/인버터 제어반 그림 카드 (2026.12.05) */
+.ptype{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pt-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pt-fig{background:var(--bg2);border-bottom:1px solid var(--line);padding:22px 22px 16px}
+.pt-fig svg,.pt-data svg{display:block;width:100%;height:auto;font-family:Pretendard,"Malgun Gothic",sans-serif}
+.pt-body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.pt-body .n,.pt-data .n{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.06em}
+.pt-body h3{font-size:23px;line-height:1.35;margin:8px 0 10px}
+.pt-one{font-size:16px;line-height:1.65;color:var(--ink);margin-bottom:20px}
+.pt-dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px 14px;font-size:14.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
+.pt-dl dt{font-weight:700;color:var(--blue);padding-top:2px}
+.pt-dl dd{color:var(--sub);margin:0}
+.pt-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pt-chips span{font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-l);padding:4px 10px;border-radius:3px}
+.pt-chips i{font-style:normal;color:#9AA6B8;font-size:13px}
+.pt-data{margin-top:24px;background:var(--blue-dd);color:#fff;border-radius:10px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:40px 44px}
+.pt-data .n{color:#FF8A80}
+.pt-data h3{font-size:23px;line-height:1.35;margin:8px 0 12px}
+.pt-data p{font-size:15.5px;line-height:1.7;color:#C9D7EA}
+.pt-data a{display:inline-block;margin-top:18px;font-weight:700;font-size:15px;color:#9CC0EE}
+.pt-data a:hover{color:#fff}
+.pt-flow{stroke-dasharray:5 6;animation:ptflow 1.1s linear infinite}
+@keyframes ptflow{to{stroke-dashoffset:-22}}
+.pt-blink{animation:ptblink 1.6s ease-in-out infinite}
+@keyframes ptblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pt-flow,.pt-blink{animation:none}}
+@media (max-width:900px){.ptype{grid-template-columns:1fr}.pt-data{grid-template-columns:1fr;gap:26px;padding:30px 24px}}
+@media (max-width:520px){.pt-body{padding:22px 20px 24px}.pt-fig{padding:16px 12px 10px}.pt-dl{grid-template-columns:1fr;gap:4px}.pt-dl dd{margin-bottom:10px}}
