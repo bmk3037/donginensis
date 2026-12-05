@@ -309,7 +309,9 @@ def ref_list():
 
 
 def customers():
-    return page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', cust_tiles(CUSTOMERS[:12]) +
+    # 고객 로고 벽(2026.12.05 대표 확인: 로고 15종 모두 실제 고객사) — 영업용은 12종
+    L = [LG(x) for x in ['atlas.svg', 'bobst.svg', 'hhitm.svg', 'sunbo.png', 'oriental.svg', 'hiair.svg', 'nikkiso.svg', 'skens.svg', 'kiswire.svg', 'kos.svg', 'kte.svg', 'wilo.svg']]
+    return page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', '<div class="logos">' + ''.join(f'<div><img src="{x}"></div>' for x in L) + '</div>' +
         '<div class=\"row six\" style="margin-top:20px">' + STATS6 + '</div>')
 
 

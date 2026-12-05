@@ -50,3 +50,4 @@
   - 회사소개서 2쪽: 제목 "35년 제어 한길을 걸어온 회사가,"(영문 "After 35 years in industrial control, we are turning panels into data infrastructure."), 40+ "CE·UL 인증 프로젝트"(영문 "certified projects").
   - 영업용 2·13쪽 "CE·UL 인증 프로젝트"(`build_sales.py`). IT 파트너 제안서 7쪽 제목 · "생산라인 제어시스템 공급" · 수소전문기업 칸과 알약 "수소 인프라·선박 제어 특허 등록 2건 · 출원 3건"(배포본 직접, `build_partner.py` 제목도).
   - 홈페이지 `why_diagrams.py` 글자 최소 10.5 반영해 6쪽·영업용 15쪽 그림도 다시 그림.
+- 2026.12.05 고객 로고 벽 복구: 대표 확인으로 `CUSTOMER_LOGOS` 15종 모두 실제 고객사(NIKKISO · KTE · wilo · ORIENTAL · 하이에어 · 현대중공업터보기계 포함). 영업용 10쪽 12종, 회사소개서 국문·영문 18쪽 15종을 다시 로고로(`build_sales.py`, `build_profile_refs(_en).py`). 회사소개서 배포본은 18쪽만 새로 그린 쪽으로 바꿔 끼움(다른 쪽 그림 번호 유지). `CUSTOMERS`·`cust_tiles()`(글자 칸)는 쓰지 않음.

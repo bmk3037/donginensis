@@ -112,7 +112,8 @@ CUSTOMERS = [('Hyundai Motor Group', 'EV plant · USA'), ('SK E&amp;S', 'Liquid 
 
 
 def customers_profile():
-    return page('Customers', 'Building sites together with<br><b>customers in Korea and abroad</b>', bs.cust_tiles(CUSTOMERS, ' p5') +
+    L = [LG(x) for x in r.CUSTOMER_LOGOS]   # 국문과 같은 고객 로고 15종
+    return page('Customers', 'Building sites together with<br><b>customers in Korea and abroad</b>', '<div class="logos p5">' + ''.join(f'<div><img src="{x}"></div>' for x in L) + '</div>' +
         '<div class=\"row six\" style="margin-top:20px">' + STATS6 + '</div>')
 
 
