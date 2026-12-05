@@ -69,7 +69,7 @@ def roles():
         '<div style="background:#F5F7FA"><div class="k" style="color:#1857A5">IT PARTNER · 플랫폼 · 서비스</div><h3>API에서 고객 가치까지</h3>' + lis(it) + '</div></div>'
         '<div class="grid2" style="margin-top:18px"><div class="gc"><h3>제어 권한은 현장 PLC에</h3><p>인터록과 최종 제어는 현장 PLC가 보유하고, 서버는 설비를 직접 제어하지 않습니다.</p></div>'
         '<div class="gc"><h3>책임 구간이 분명합니다</h3><p>제어반 개조 · 설치에 따르는 전기 안전과 현장 작업은 35년 제어반 기업이 책임지고 수행합니다.</p></div></div>'
-        '<div class="ms" style="margin-top:18px"><div><b>35년</b><span>제어반 설계 · 제작 · 시운전</span></div><div><b>750<span style="font-size:16px;color:#E83E30">+</span></b><span>선박 · 에너지 · 플랜트 제어시스템 프로젝트</span></div><div><b>9~15주</b><span>지능형 제어반 표준 구축 기간 (현장 조건에 따라 변동)</span></div><div><b>1면</b><span>현장에는 제어반 하나만 설치 · 별도 수집장비 없음</span></div></div>'
+        '<div class="ms" style="margin-top:18px"><div><b>35년</b><span>제어반 설계 · 제작 · 시운전</span></div><div><b>750<span style="font-size:16px;color:#E83E30">+</span></b><span>선박 · 에너지 · 플랜트 제어시스템 프로젝트</span></div><div><b>10~12주</b><span>지능형 제어반 표준 구축 기간 (현장 조건에 따라 변동)</span></div><div><b>1면</b><span>현장에는 제어반 하나만 설치 · 별도 수집장비 없음</span></div></div>'
     ).replace('<ul class="w">', '<ul class="w" style="color:#D6E4F5">')
 
 

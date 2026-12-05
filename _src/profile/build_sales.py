@@ -64,6 +64,7 @@ table.sm{{font-size:12.6px}} table.sm td{{padding:6px 12px}} table.sm th{{paddin
 .stat .n{{font-size:42px;font-weight:800;color:#1857A5;line-height:1.1;letter-spacing:-1px}} .stat .n sup{{color:#E83E30;font-size:22px;vertical-align:top}}
 .stat .l{{font-size:16px;font-weight:700;margin-top:8px}} .stat .d{{font-size:13px;color:#5A6577;margin-top:4px;line-height:1.5}}
 .stat.dark{{background:#0F3F7E;border-color:#0F3F7E;color:#fff}}
+.stat.fig{{display:flex;gap:18px;align-items:center;padding:12px 18px 12px 12px}} .stat.fig .st{{flex:1;min-width:0;word-break:keep-all;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}} .stat.fig .sf{{flex:none;width:226px;background:#F5F7FA;border-radius:8px;padding:6px 6px 2px}} .stat.fig .sf svg{{display:block;width:100%;height:auto}} .stat.fig .n{{font-size:28px}} .stat.fig .n sup{{font-size:16px}} .stat.fig .l{{margin-top:4px}} .stat.fig.hl{{border:2px solid #1857A5}}
 .row.six{{gap:14px}} .row.six .stat{{padding:16px 16px 14px}} .row.six .stat .n{{font-size:34px;line-height:1.15}} .row.six .stat .n sup{{font-size:17px}} .row.six .stat .l{{font-size:14px;margin-top:6px}} .row.six .stat .d{{font-size:11.5px;margin-top:3px;line-height:1.45}} .stat.dark .n{{color:#8FC1FF}} .stat.dark .d{{color:#BFD3EC}}
 .box{{background:#F5F7FA;border-radius:12px;padding:20px 24px}} .box.navy{{background:#0F3F7E;color:#fff}} .box.navy li{{color:#D6E4F5}} .box.navy li:before{{background:#8FC1FF}} .box.navy h3{{color:#fff}} .box.navy .tag{{color:#8FC1FF}}
 .pill{{display:inline-block;font-size:12.5px;font-weight:600;color:#0F3F7E;background:#EAF1FA;padding:6px 12px;border-radius:20px;margin:0 6px 6px 0}}
@@ -107,6 +108,16 @@ def page(eye, title, body, note=None):
     return f'<div class="page"><img class="logo" src="{LOGO}"><div class="eyebrow">{eye}</div><h1>{title}</h1>{body}{n}<div class="foot"><span>{FOOT}</span><span>{{num}}</span></div></div>'
 def lis(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 def stat(n, l, d, dark=False): return f'<div class="stat{" dark" if dark else ""}"><div class="n">{n}</div><div class="l">{l}</div><div class="d">{d}</div></div>'
+# 홈페이지 상세페이지와 같은 설명 그림(_src/seo/why_diagrams.py, 360x190 SVG)을 넣은 숫자 칸 (2026.12.05)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'seo'))
+import why_diagrams as WD
+
+
+def figstat(fig, n, l, d, hl=False, lang='ko'):
+    return (f'<div class="stat fig{" hl" if hl else ""}"><div class="sf">{WD.svg(fig, lang, "sp" + fig)}</div>'
+            f'<div class="st"><div class="n">{n}</div><div class="l">{l}</div><div class="d">{d}</div></div></div>')
+
+
 def blk(h, items): return f'<div><h3 class="s">{h}</h3>{lis(items)}</div>'
 def card(img, title, items, h=200, tag=None, own=None, spec=None, pos='center', badge=None):
     o = (f'<div class="own">' + (f'<img src="{own[0]}">' if own[0] else '') + f'{own[1]}</div>') if own else ''
@@ -332,10 +343,10 @@ def icp2():
              ('STEP 3 · 2주', '서버 구성', 'MQTT/TLS 연결 · DataHub · 대시보드 설정'), ('STEP 4 · 2~4주', '시운전 · 안정화', '현장 시운전 · 알람 기준 설정 · 운영 교육')]
     st = ''.join(f'<div class="fb" style="text-align:left;padding:14px 16px"><span style="color:#E83E30;font-weight:800;font-size:12px">{a}</span><b style="font-size:16px;margin:3px 0 4px">{b}</b><span style="font-size:12.5px;line-height:1.45;display:block">{c}</span></div>' + ('<div class="ar"></div>' if i < 3 else '') for i, (a, b, c) in enumerate(steps))
     return page('Intelligent Control Panel · 도입', '제어반 교체만으로<br><b>데이터 기반 설비 관리를 시작합니다</b>',
-        '<div class="row" style="margin-top:24px">' + stat('24<sup>h</sup>', '설비 상태 기록', '온도 · 전류 · 진동 · 회전속도를<br>자동 수집해 이력으로 보관')
-        + stat('<span style="font-size:34px">알람</span>', '이상 징후 먼저 통보', '기준을 벗어나면 웹 · 모바일로 알려<br>고장으로 번지기 전에 대응')
-        + stat('1<sup>면</sup>', '제어반 하나로', '제어반 교체와 데이터 구축을<br>별도 수집장비 없이 한 번에', True) + '</div>'
-        f'<div class="flow" style="margin-top:20px">{st}<div style="flex:none;width:150px;text-align:center"><div style="font-size:12px;color:#5A6577;font-weight:700">표준 구축 기간</div><div style="font-size:30px;font-weight:800;color:#1857A5">9~15주</div></div></div>'
+        '<div class="row" style="margin-top:24px">' + figstat('record', '24<sup>h</sup>', '설비 상태 기록', '온도 · 전류 · 진동을 자동 수집해 이력으로 보관')
+        + figstat('alarm', '알람', '이상 징후 먼저 통보', '기준을 넘으면 휴대폰으로 알려 고장 전에 대응')
+        + figstat('onepanel', '1<sup>면</sup>', '제어반 하나로', '별도 수집장비 없이 교체와 데이터 구축을 한 번에', True) + '</div>'
+        f'<div class="flow" style="margin-top:20px">{st}<div style="flex:none;width:150px;text-align:center"><div style="font-size:12px;color:#5A6577;font-weight:700">표준 구축 기간</div><div style="font-size:30px;font-weight:800;color:#1857A5">10~12주</div></div></div>'
         '<div class="row" style="margin-top:20px">'
         '<div class="box" style="flex:1;padding:16px 20px"><h3 class="s">구축 방식</h3>' + lis(['<b>클라우드형</b> — 별도 서버 없이 빠르게, 여러 현장을 한 화면에서', '<b>온프레미스형</b> — 고객사 서버 · 사내망, 외부 인터넷 없이 운영']) + '</div>'
         '<div class="box" style="flex:1;padding:16px 20px"><h3 class="s">적용 분야</h3>' + lis(['조선·해양 · 수소·에너지 · 제조 · 데이터센터', '펌프 · 송풍기 · 팬 · 압축기 · 컨베이어 · 크레인']) + '</div>'

@@ -38,3 +38,11 @@
   - 사진: 밥스트 카드 `sales/ref_bobst_nologo.jpg`(BOBST 글자 지움), 경남청정호 `crops/p37_04_photo_clean.jpg`(방송 자막·로고 잘라냄). 연출 사진이 있는 실적 쪽에 "일부 사진은 이해를 돕기 위한 연출 이미지" 각주 추가.
   - SK E&S · 남부발전 카드의 로고 그림 대신 발주처 이름 글자.
 - 2026.12.05 Atlas Copco 사진(✦ 남은 AI 사진·상표 박힌 사진) → 새로 만든 BOG 압축기+제어반 사진 `sales/ref_bog_a01.jpg`·`ref_bog_a01_c.jpg`(원본 회사소개서_새사진/A01). 영업용 3·7쪽, 회사소개서 15쪽, 리플렛 4쪽(xref 172 직접 교체).
+- 2026.12.05 홈페이지 그림(`_src/seo/why_diagrams.py`)을 PDF에도 넣음:
+  - 회사소개서 국문·영문 6쪽 「세 가지 기반」 카드 3장 위에 그림(`patch_p6_diagrams.py KR|EN <입력> <출력>`, `base/`와 배포본 모두).
+  - 영업용 15쪽 숫자 칸 3개를 그림 카드(`figstat()`: record · alarm · onepanel)로 바꿈(`build_sales.py`).
+- 2026.12.05 표준 구축 기간 9~15주 → **10~12주**(홈페이지와 같게):
+  - 회사소개서 국문·영문 20쪽(`patch_leadtime.py KR|EN`), 영업용 15쪽(`build_sales.py`), IT 파트너 제안서 3쪽(`patch_leadtime.py PARTNER`, 배포본 직접 수정).
+  - `build_partner.py`도 고쳤지만, 지금 생성기 결과는 배포본과 표지·2쪽 사진이 달라서 배포본을 다시 만들지 않음.
+- **PDF를 PyMuPDF로 고쳐 저장할 때는 `garbage=1`까지만 씁니다.** `garbage=2` 이상은 그림 번호(xref)를 다시 매겨 `_src/video/build_motion.py`(모션판 `profile.html`)의 사진 번호가 어긋납니다. 번호가 바뀌었으면 쪽 위 사진 위치로 다시 맞춥니다.
+- 글자를 PDF에 직접 써 넣으면(insert_text · TextWriter) 그 쪽의 같은 이름 서브셋 글꼴을 써서 "~" "–"가 깨집니다. Chromium으로 그린 조각 PDF를 바탕색 지우기 뒤에 `show_pdf_page`로 겹칩니다(두 패치 스크립트가 이 방식).
