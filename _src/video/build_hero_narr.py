@@ -1,39 +1,40 @@
-"""메인 첫 화면 국문 나레이션 (video/hero_narr_kr.mp3) 만들기 — 타입캐스트로 읽힌 한 파일을 새 영상(hero_f) 장면에 맞춰 놓는다.
+"""메인 첫 화면 국문 나레이션 (video/hero_narr_kr.mp3) 만들기 — 문장별 타입캐스트 녹음 3개를 영상 장면 시각에 놓는다.
 
-쓰는 법:  python3 _src/video/build_hero_narr.py <타입캐스트 음성 파일(mp3/wav)>
+쓰는 법:  python3 _src/video/build_hero_narr.py <n01.wav> <n02.wav> <n03.wav>
 
-대본 (2026.11.14, 타입캐스트):
-  설비를 움직이는 제어반이, 이제 데이터까지 모읍니다.            → 펌프실 제어반 → 문 연 내부
-  온도와 전류, 진동을 24시간 기록하고, 기준을 벗어나면 바로 알려 드립니다. → 모터 센서 → 엔지니어와 태블릿
-  공장에서 바다 위 선박까지, 동인엔시스 지능형 제어반입니다.      → 공장 야경 → 선박 기관실
+대본 (2026.12.05, 타입캐스트 '필재' tc_68257f68bc6e3c161ab5078d, 1.1배) — 첫 화면 문구 "설비를 제어하고, 데이터를 연결하다."를 풀어 말한다:
+  0.8초  지능형 제어반이 설비를 제어합니다.                          → HMI '운전' 누름 · 펌프
+  6.6초  온도와 전류, 진동 데이터를 모아, 별도 장비 없이 바로 보냅니다.  → 모터 센서 · 제어반 안 PLC·LAN
+  12.9초 공장에서 선박까지, 동인엔시스가 한 화면으로 연결합니다.        → 선박 기관실 · 사무실 모니터
 
-- 읽는 흐름이 끊기지 않게 문장 사이 쉼(무음)에서만 세 덩어리로 자르고, 덩어리마다 장면에 맞는 시각에 놓는다.
-- 음성을 다시 만들면 무음 위치가 달라지므로 CUTS(자를 시각)와 PLACE(말이 시작되는 시각)를 다시 맞춘다.
-  무음 위치 보기: ffmpeg -i 파일 -af silencedetect=noise=-35dB:d=0.08 -f null -
+- 녹음 파일마다 앞 무음을 재서 말이 PLACE 시각에 시작되게 놓는다.
+- 녹음 만들기: python -I ~/.claude/skills/engineering-shorts/scripts/typecast_tts.py make 문장.txt 출력.wav <voice> 1.1 (TC_KEEP_SILENCE=1)
 - 원본 음성 파일은 저장소에 올리지 않는다. 필요한 것: ffmpeg.
 """
-import os, subprocess, sys
+import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = sys.argv[1]
 OUT = os.path.join(ROOT, 'video', 'hero_narr_kr.mp3')
-# 원본에서 자를 구간 (시작, 끝, 그 안에서 말이 시작되는 시각) — 문장 사이 무음 한가운데에서 자른다
-CUTS = [(0.30, 3.245, 0.36),      # 설비를 움직이는 제어반이, 이제 데이터까지 모읍니다.
-        (3.245, 8.34, 3.40),      # 온도와 전류, 진동을 24시간 기록하고, 기준을 벗어나면 바로 알려 드립니다.
-        (8.34, 12.74, 8.63)]      # 공장에서 바다 위 선박까지, 동인엔시스 지능형 제어반입니다.
-# 영상에서 각 덩어리의 말이 시작되는 시각(초). 장면: 0 펌프실 / 3 내부 / 5.5 센서 / 9 엔지니어 / 12 공장 / 14.5 선박
-PLACE = [1.2, 6.2, 12.6]
-FADE = 0.02
+PLACE = [0.8, 6.6, 12.9]
+
+
+def onset(path):
+    r = subprocess.run(['ffmpeg', '-i', path, '-af', 'silencedetect=noise=-40dB:d=0.05', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
+    m = re.search(r'silence_start: 0(?:\.0+)?\s.*?silence_end: ([\d.]+)', r, re.S)
+    return float(m.group(1)) if m else 0.0
 
 
 def main():
-    fc, labels = [], []
-    for i, ((a, b, onset), t) in enumerate(zip(CUTS, PLACE)):
-        d = b - a; delay = round((t - (onset - a)) * 1000)
-        fc.append(f'[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={d - FADE:.3f}:d={FADE},adelay={delay}:all=1[a{i}]')
+    srcs = sys.argv[1:4]
+    assert len(srcs) == 3, '녹음 파일 3개가 필요합니다'
+    fc, labels, args = [], [], []
+    for i, (s, t) in enumerate(zip(srcs, PLACE)):
+        args += ['-i', s]
+        delay = max(0, round((t - onset(s)) * 1000))
+        fc.append(f'[{i}:a]aresample=44100,adelay={delay}:all=1[a{i}]')
         labels.append(f'[a{i}]')
-    fc.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100[o]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-filter_complex', ';'.join(fc), '-map', '[o]',
+    fc.append(''.join(labels) + f'amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100[o]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', ';'.join(fc), '-map', '[o]',
                     '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', OUT], check=True)
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True)
     print(OUT, r.stdout.strip(), '초', os.path.getsize(OUT), 'bytes')
