@@ -1031,3 +1031,28 @@ html[lang="en"] .hsns{display:none}
 @media (prefers-reduced-motion:reduce){.pt-flow,.pt-blink{animation:none}}
 @media (max-width:900px){.ptype{grid-template-columns:1fr}.pt-data{grid-template-columns:1fr;gap:26px;padding:30px 24px}}
 @media (max-width:520px){.pt-body{padding:22px 20px 24px}.pt-fig{padding:16px 12px 10px}.pt-dl{grid-template-columns:1fr;gap:4px}.pt-dl dd{margin-bottom:10px}}
+
+/* AI 페이지 · 제어반을 만드는 회사가 하는 AI (2026.12.05) */
+.aiw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.aiw .pt-body{padding:24px 26px 26px}
+.aiw .pt-body h3{font-size:20px}
+.aiw .pt-one{font-size:15px;color:var(--sub);margin-bottom:18px}
+.aiw-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.aiw-st span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:3px;background:var(--blue-l);color:var(--blue)}
+.aiw-st span.ok{background:#E6F5EC;color:#1E7A48}
+.aiw-st span.pilot{background:#FDECEA;color:var(--red)}
+.aiw-slide{animation:aiwslide 4.5s ease-in-out infinite}
+@keyframes aiwslide{0%,12%{transform:translateX(-60px)}40%,88%{transform:translateX(0)}100%{transform:translateX(-60px)}}
+.aiw-press{margin-top:24px;background:var(--blue-dd);color:#fff;border-radius:10px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px;align-items:center;padding:36px 40px}
+.aiw-press .n{font-size:13px;font-weight:800;color:#FF8A80;letter-spacing:.06em}
+.aiw-press h3{font-size:23px;line-height:1.35;margin:8px 0 10px}
+.aiw-press p{font-size:14.5px;line-height:1.7;color:#C9D7EA}
+.aiw-prs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aiw-pr{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:20px 22px;color:#fff;transition:background .2s,border-color .2s}
+.aiw-pr:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.aiw-pr .d{font-size:13px;font-weight:700;color:#9CC0EE}
+.aiw-pr b{font-size:16px;line-height:1.5;font-weight:700}
+.aiw-pr i{font-style:normal;font-size:14px;font-weight:700;color:#9CC0EE;margin-top:auto}
+@media (prefers-reduced-motion:reduce){.aiw-slide{animation:none}}
+@media (max-width:1000px){.aiw{grid-template-columns:1fr}.aiw-press{grid-template-columns:1fr;gap:22px;padding:30px 24px}}
+@media (max-width:560px){.aiw-prs{grid-template-columns:1fr}}
