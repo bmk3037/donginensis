@@ -15,6 +15,7 @@
 - 보도자료: 국문 `news-*.html`을 올리면 같은 이름의 `en/` 영문판, 국문·영문 보도자료 목록과 메인 미디어 목록(같은 순서), `sitemap.xml`의 hreflang 짝까지 함께 올린다.
 - 커밋 전 확인: `python3 _src/check_ko_en.py` — 페이지 짝, 자료실 파일·건수, 보도자료 순서, 연혁, 회사소개서 장수가 모두 맞아야 한다.
 - 모션 회사소개서: `profile.html`(국문 전용, noindex)은 회사소개서 23장을 회사소개 영상과 같은 연출·나레이션으로 움직이게 보여 주는 페이지다(대표 요청 2026.11.19, 국문 PDF 링크를 대체 — PDF는 페이지 안에서 내려받기). `TTS_ENGINE=files TTS_FILES_DIR=<녹음 폴더> python3 _src/video/build_profile_motion.py --site`로 만들며, 국문 회사소개서 PDF나 `build_motion.py`의 page_groups·나레이션을 바꾸면 영상과 함께 다시 만든다. 영문은 PDF 그대로 둔다.
+- 영문 회사소개서 PDF(`files/DONG-IN-ENSIS_Company-Profile_EN.pdf`)는 홈페이지 어디에도 링크하지 않는다(대표 요청 2026.12.05, 국문·영문 메인·자료실·모션 페이지 모두). 파일은 필요할 때 주소로 열 수 있게 그대로 두고, 국문을 고칠 때 영문 PDF도 계속 함께 고친다.
 - 회사소개 영상: 국문 `video/company-intro_kr.mp4`만 올린다(모션판 `_src/video/build_motion.py`). 영문 영상은 대표 요청으로 내렸다(2026.11.19, 국문만) — 국문·영문 자료실 모두 국문 영상 한 줄만 둔다. 회사소개서 쪽 배치가 바뀌면 `build_motion.py`의 쪽별 좌표(page_groups)도 고친다.
 
 ## 보도자료 (대표 지시, 2026.11.02)
