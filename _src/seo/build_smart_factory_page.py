@@ -60,7 +60,7 @@ KO = dict(
     faq=[('스마트공장 구축은 무엇부터 시작하나요?', '설비 데이터 수집부터 시작하는 것을 권합니다. 현장 분석에서 대상 설비와 수집 포인트를 정하고, 설비 1~2대로 먼저 데이터와 알람을 확인한 뒤 같은 구조로 넓혀 갑니다.'),
          ('오래된 설비도 스마트공장에 연결할 수 있나요?', '네. 신규 설비는 PLC에서 바로 데이터를 보내고, 기존 설비는 Gateway를 거치거나 제어반을 지능형 제어반으로 교체해 같은 데이터 인프라에 연결합니다. 방식은 현장 분석에서 제안합니다.'),
          ('MES와 연동할 수 있나요?', '네. 표준화한 설비 데이터를 API로 MES·ERP·분석 시스템에 제공합니다. 이미 쓰는 MES가 있으면 그 시스템에 맞춰 연동 방식을 협의합니다.'),
-         ('스마트공장 지원사업을 활용할 수 있나요?', '동인엔시스는 스마트공장 공급기업으로 등록되어 있습니다. 활용할 수 있는 지원사업을 상담 시 함께 검토하고, 사업 계획에 맞춘 구성안과 신청에 필요한 기술 자료 준비를 지원합니다. 지원 비율·한도와 일정은 사업별 공고 기준을 따릅니다.'),
+         ('스마트공장 지원사업을 활용할 수 있나요?', '동인엔시스는 스마트공장 공급기업으로 등록되어 있습니다. 2027년 공고 기준으로 정부일반형·제조AI특화 스마트공장과 자동화공정 구축 사업이 2027년 1월까지 신청을 받습니다. 활용할 수 있는 지원사업을 상담 시 함께 검토하고, 사업 계획에 맞춘 구성안과 신청에 필요한 기술 자료 준비를 지원합니다. 지원 비율·한도와 일정은 사업별 공고 기준을 따릅니다.'),
          ('외부 클라우드를 쓸 수 없는 공장도 되나요?', '네. 온프레미스형으로 DataHub와 대시보드를 고객사 서버나 사내망에 설치해 외부 인터넷 연결 없이 운영할 수 있습니다. 두 방식 모두 같은 데이터 구조와 API로 제공됩니다.'),
          ('구축 기간은 얼마나 걸리나요?', '지능형 제어반 표준 일정 기준으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 9~15주가 걸립니다. 현장 조건에 따라 달라질 수 있습니다.'),
          ('AI 예지보전도 함께 할 수 있나요?', '기준값 알람은 도입 직후부터 쓸 수 있습니다. 정상 운전 데이터를 학습하는 AI 이상탐지는 현재 실증(PoC) 단계이며, AI 분석 기업과 협업해 적용할 수도 있습니다.'),
@@ -134,6 +134,51 @@ EN = dict(
            ok='<b>Thank you. We have received your inquiry.</b>We will contact you within 1–2 business days.'),
 )
 
+# 2027 스마트공장 지원사업 안내 (국문만) — 출처: 중소벤처기업부 공고 제2026-620호
+# 「2027년 스마트 제조혁신 지원사업 통합공고」(2026.10.30). 비율·한도·기간은 공고의 '최대' 값이다.
+# 공고 일정이 지나면 SUP27 칸을 빼거나 다음 해 공고로 바꾼다.
+SUP27 = [
+    ('정부일반형 스마트공장', '정부 50~70% · 최대 2억 원 · 최대 9개월',
+     '스마트공장 솔루션과, 솔루션과 연동되는 자동화 장비·제어기·센서 구축을 지원합니다.', '신청 2026.11 ~ 2027.1'),
+    ('제조AI특화 스마트공장', '정부 50~70% · 최대 2억 원 · 최대 9개월',
+     '데이터 수집 체계가 아직 없으면 「데이터 수집·검증」 유형(최대 0.5억 원 · 6개월)을 먼저 지원받고 AI 공장 구축으로 이어 갑니다.', '신청 2026.11 ~ 2027.1'),
+    ('자동화공정 구축', '정부 50% · 최대 9,500만 원 · 최대 8개월',
+     '생산설비 디지털화와 제조데이터 확보를 위한 신규 자동화 설비 구축, 기존 설비 고도화를 지원합니다.', '신청 2026.12 ~ 2027.1'),
+]
+CSS27 = ('<style>.sup27-badge{display:inline-block;margin-bottom:18px;padding:7px 14px;border-radius:30px;background:rgba(232,62,48,.92);color:#fff;font-size:14px;font-weight:700;text-decoration:none}'
+         '.sup27-badge:hover{background:#E83E30}.sup27 .proc-item .w{font-size:13.5px}.sup27 .sup27-n{color:var(--blue);font-weight:700;margin-bottom:8px}</style>')
+BADGE = '<a href="#support-2027" class="sup27-badge">2027 스마트공장 지원사업 · 2027.1까지 신청 →</a>'
+
+
+def sup27_section():
+    cards = ''.join(f'<div class="proc-item"><div class="w">{d}</div><h4>{t}</h4><p class="sup27-n">{n}</p><p>{x}</p></div>' for t, n, x, d in SUP27)
+    return f'''
+<section class="sec sup27" id="support-2027">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">2027 Support Program</div>
+      <h2 class="h2">2027 스마트공장 지원사업,<br><span class="b">지금 신청 기간입니다</span></h2>
+      <p class="lead">중소벤처기업부 「2027년 스마트 제조혁신 지원사업」 통합공고(2026.10.30)가 나왔습니다. 제어반·설비 데이터와 맞닿은 사업은 2027년 1월까지 신청을 받습니다. 동인엔시스는 스마트공장 공급기업으로서 현장 분석, 구성안, 사업계획서에 들어갈 기술 자료를 함께 준비합니다.</p>
+    </div>
+    <div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{cards}</div>
+    <p class="fine2" style="margin-top:14px">※ 지원 비율·한도·기간은 최대 기준입니다. 과제 수, 일정, 신청 자격 등 세부 내용은 사업별 공고(스마트공장 사업관리시스템 smart-factory.kr)를 따릅니다. 신청은 도입하는 제조기업이 하며, 공급기업은 구성안과 기술 자료를 지원합니다.</p>
+    <div class="hero-cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a href="#inquiry" class="btn btn-blue">지원사업 활용 상담 →</a><a href="tel:0518623668" class="btn btn-line">전화 상담 051-862-3668</a></div>
+  </div>
+</section>
+'''
+
+
+def add_2027(path):
+    h = open(path, encoding='utf-8').read()
+    h = h.replace('</head>', CSS27 + '\n</head>', 1)
+    h = h.replace('    <div class="kicker">Smart Factory</div>\n', '    ' + BADGE + '\n    <div class="kicker">Smart Factory</div>\n', 1)
+    h = h.replace('\n<section class="sec prob">', sup27_section() + '\n<section class="sec prob">', 1)
+    assert h.count('id="support-2027"') == 1 and 'sup27-badge{' in h, 'insert failed'
+    open(path, 'w', encoding='utf-8', newline='\n').write(h)
+    print('-> 2027 지원사업 칸 추가', path)
+
+
 if __name__ == '__main__':
     build(KO)
     build(EN)
+    add_2027(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), NAME))
