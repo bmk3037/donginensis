@@ -4,7 +4,7 @@
 문구를 고칠 때는 이 파일을 고치고 다시 실행한다: python3 _src/seo/build_plc_page.py
 사실 확인된 내용만 쓴다(홈페이지·회사소개서에 있는 실적·브랜드·절차). 기종별 대응 여부는 「문의 시 확인」으로 둔다.
 """
-import html, json, os, re
+import html, json, os, re, sys
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NAME = 'plc-programming.html'
@@ -127,7 +127,9 @@ def body(L):
     brands = ''.join(f'<span>{e(b)}</span>' for b in L['brands'])
     proc = ''.join(f'<div class="proc-item"><div class="w">{s}</div><h4>{e(t)}</h4><p>{e(d)}</p></div>' for s, t, d in L['proc'])
     why = ''.join(f'<div class="why-num"><b>{n}</b><span>{e(t)}</span></div>' for n, t in L['why'])
-    why_txt = ''.join(f'<div class="rv"><h4>{e(t)}</h4><p>{e(d)}</p></div>' for t, d in L['why_txt'])
+    # 그림 카드(why_diagrams.py) — 제조·스마트공장·제어반·수소 페이지와 같은 형식
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from why_diagrams import cards
+    why_txt = cards('plc-programming', L['lang'], [(e(t), e(d)) for t, d in L['why_txt']])
     links = ''.join(f'<a href="{h}">{e(t)}</a>' for t, h in L['links'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in L['faq'])
     side = ''.join(f'<li><b>{e(t)}</b>{d}</li>' for t, d in L['iq_side'])
@@ -247,7 +249,7 @@ def body(L):
       <h2 class="h2">{L['why_h']}</h2>
     </div>
     <div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)">{why}</div>{refs}
-    <div class="why-txt">{why_txt}</div>
+    {why_txt}
     <div class="corp rv">{links}</div>
   </div>
 </section>
