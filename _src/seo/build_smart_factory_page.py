@@ -159,7 +159,6 @@ def sup27_section():
     <div class="rv">
       <div class="kicker">2027 Support Program</div>
       <h2 class="h2">2027 스마트공장 지원사업,<br><span class="b">12월 7일부터 1월 6일까지 신청</span></h2>
-      <p class="lead">중소벤처기업부 「2027년 스마트공장 구축지원사업」 모집공고(제2026-637호, 2026.11.23)가 나왔습니다. 정부일반형·제조AI특화 스마트공장은 2026년 12월 7일(월)부터 2027년 1월 6일(수) 17시까지 스마트공장 사업관리시스템(smart-factory.kr)에서 신청을 받습니다. 이번 공고부터 한 회사는 한 사업만 신청할 수 있습니다. 동인엔시스는 스마트공장 공급기업으로서 현장 분석, 구성안, 사업계획서에 들어갈 기술 자료를 함께 준비합니다.</p>
     </div>
     <div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{cards}</div>
     <p class="fine2" style="margin-top:14px">※ 지원 비율·한도·기간은 최대 기준입니다. 과제 수, 일정, 신청 자격 등 세부 내용은 사업별 공고(스마트공장 사업관리시스템 smart-factory.kr)를 따릅니다. 신청은 도입하는 제조기업이 하며, 공급기업은 구성안과 기술 자료를 지원합니다.</p>
