@@ -1126,3 +1126,13 @@ html[lang="en"] .hsns{display:none}
 .sub-hero.has-video::after{background:linear-gradient(90deg,rgba(6,20,44,.9) 0%,rgba(6,20,44,.74) 42%,rgba(6,20,44,.32) 100%)}
 .sub-hero .sh-cap{position:absolute;right:20px;bottom:14px;z-index:1;font-size:12px;color:rgba(255,255,255,.62)}
 @media (max-width:720px){.sub-hero.has-video::after{background:linear-gradient(180deg,rgba(6,20,44,.6),rgba(6,20,44,.82))}}
+/* 메인 비교 그림 · 체크 목록 그림 카드 (2026.12.05) */
+.cmp-fig svg{display:block;width:100%;height:auto;font-family:Pretendard,"Malgun Gothic",sans-serif}
+.cmp-fig .cmp-m{display:none;max-width:420px;margin:0 auto}
+@media (max-width:760px){.cmp-fig .cmp-pc{display:none}.cmp-fig .cmp-m{display:block}}
+.pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.pain{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.pain svg{flex:none;width:60px;height:60px;font-family:Pretendard,"Malgun Gothic",sans-serif}
+.pain p{font-size:15.5px;line-height:1.5;font-weight:600;color:var(--ink);margin:0}
+@media (max-width:1000px){.pain-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pain-grid{grid-template-columns:1fr;gap:10px}.pain{padding:14px 16px}.pain svg{width:52px;height:52px}.pain p{font-size:15px}}
