@@ -1063,3 +1063,46 @@ html[lang="en"] .hsns{display:none}
 .proc-item .cic{width:38px;height:38px;border-radius:10px;margin-bottom:12px}
 .proc-item .cic svg{width:20px;height:20px}
 .why-txt .cic,.model3 .cic{border:0;padding:0;border-radius:12px;background:var(--blue-l)}
+
+/* 제조기업 도입 · 단계적 도입 구간 (2026.12.05) */
+.opt-stack{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);margin-top:40px}
+.opt-p{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 24px 22px;display:flex;flex-direction:column}
+.opt-p.base{border:2px solid var(--blue);box-shadow:0 12px 30px rgba(24,87,165,.10)}
+.opt-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.opt-hd .cic{margin:0}
+.opt-tag{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:20px;background:var(--blue);color:#fff}
+.opt-tag.add{background:var(--blue-l);color:var(--blue)}
+.opt-p h4{font-size:20px;margin:0 0 6px}
+.opt-p p{font-size:14.5px;color:var(--sub);margin:0 0 16px;line-height:1.6}
+.opt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.opt-chips span{font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:4px 10px;border-radius:4px}
+.opt-plus{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--blue)}
+.opt-h{font-size:20px;margin:52px 0 16px}
+.opt-where{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.opt-w{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;height:100%}
+.opt-w .cic{margin:0}
+.opt-wt{font-size:13px;font-weight:800;color:var(--blue)}
+.opt-w h4{font-size:17px;margin:2px 0 12px}
+.opt-or{width:46px;height:46px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--sub)}
+.opt-note{font-size:13px;color:var(--sub);margin:12px 0 0;line-height:1.6}
+.opt-cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:44px}
+.opt-box{border-radius:12px;padding:28px 28px 24px;background:var(--bg2);border:1px solid var(--line)}
+.opt-box h4{font-size:18px;margin:0 0 18px;line-height:1.4}
+.opt-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-f>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center}
+.opt-f .cic{width:38px;height:38px;margin:0;border-radius:10px}
+.opt-f .cic svg{width:20px;height:20px}
+.opt-f p{margin:0}
+.opt-f b{display:block;font-size:15px}
+.opt-f span{font-size:12.5px;color:var(--sub)}
+.opt-box.navy{background:var(--blue-dd);border:0;color:#fff;display:flex;flex-direction:column}
+.opt-box.navy .opt-steps{margin:auto 0}
+.opt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.opt-steps li{counter-increment:s;position:relative;text-align:center;font-size:12.5px;line-height:1.5;color:#C9D7EA;padding-top:46px}
+.opt-steps li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue-dd);font-weight:800;font-size:14px;display:grid;place-items:center;z-index:1}
+.opt-steps li:not(:last-child)::after{content:"";position:absolute;top:16px;left:50%;width:calc(100% + 8px);height:2px;background:rgba(255,255,255,.28)}
+.opt-steps b{display:block;color:#fff;font-size:14.5px;margin-bottom:4px}
+.opt-box.navy .opt-note{color:#9CC0EE;margin-top:24px}
+.opt-box.navy .opt-note a{color:#fff;font-weight:700;white-space:nowrap}
+@media (max-width:900px){.opt-stack{grid-template-columns:1fr}.opt-plus{height:40px}.opt-where{grid-template-columns:1fr}.opt-or{margin:0 auto}.opt-cost{grid-template-columns:1fr}}
+@media (max-width:520px){.opt-f{grid-template-columns:1fr}.opt-steps{grid-template-columns:1fr 1fr;row-gap:20px}.opt-steps li::after{display:none}.opt-box{padding:22px 18px}}
