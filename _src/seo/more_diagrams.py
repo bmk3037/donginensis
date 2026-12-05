@@ -246,7 +246,7 @@ ROLE = {
             pilot='실증 중', up='설비 데이터', down='AI 운전값', fs=14, fsm=11.5,
             cap='경계는 표준 API 한 줄입니다. 현장은 동인엔시스가, 플랫폼은 귀사가 맡습니다.'),
  'en': dict(it='IT PARTNER', it2='Platform · services', me='DONG-IN ENSIS', me2='Field data · OT', top=['MES · ERP · EAM', 'AI analytics · models', 'Digital twin · dashboards', 'Customer platform ops'],
-            api='Standard data model + API', api2='REST · WebSocket', edge='Handoff', bot=['Panel build · start-up', 'PLC · drives · sensors', 'Encrypted link · DataHub', 'AI setpoints to PLC'],
+            api='Standard data model + API', api2='REST · WebSocket', edge='Handoff', bot=['Panel build · start‑up', 'PLC · drives · sensors', 'Encrypted link · DataHub', 'AI setpoints to PLC'],
             pilot='In pilot', up='Equipment data', down='AI setpoints', fs=13, fsm=10,
             cap='The boundary is one standard API: we handle the field, you handle the platform.'),
 }
@@ -295,11 +295,33 @@ def role_m(lang, k='rolm'):
     return f'<svg class="role-m" viewBox="0 0 340 350" aria-hidden="true">{out}</svg>'
 
 
+ICONS.update({
+ 'mesmon': ic(f'<rect x="8" y="12" width="48" height="32" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><text x="32" y="32" font-size="11" font-weight="800" fill="{NAVY}" text-anchor="middle">MES</text>'
+              f'<rect x="28" y="44" width="8" height="6" fill="{NAVY}"/><rect x="20" y="50" width="24" height="4" rx="1" fill="{NAVY}"/>'),
+ 'aichip': ic(f'<rect x="18" y="18" width="28" height="28" rx="4" fill="{NAVY}"/>' + ''.join(f'<line x1="{23 + i * 9}" y1="11" x2="{23 + i * 9}" y2="18" stroke="{NAVY}" stroke-width="2"/><line x1="{23 + i * 9}" y1="46" x2="{23 + i * 9}" y2="53" stroke="{NAVY}" stroke-width="2"/><line x1="11" y1="{23 + i * 9}" x2="18" y2="{23 + i * 9}" stroke="{NAVY}" stroke-width="2"/><line x1="46" y1="{23 + i * 9}" x2="53" y2="{23 + i * 9}" stroke="{NAVY}" stroke-width="2"/>' for i in range(3))
+              + '<text x="32" y="36.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">AI</text>'),
+ 'aiplc': ic(f'<rect x="7" y="8" width="22" height="22" rx="4" fill="{NAVY}"/><text x="18" y="23" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">AI</text>'
+             f'<path d="M30 19 H42 V30" fill="none" stroke="{RED}" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M37 27 l5 6 l5 -6" fill="none" stroke="{RED}" stroke-width="2.4"/>'
+             f'<rect x="26" y="36" width="32" height="20" rx="3" fill="#fff" stroke="{BLUE}" stroke-width="2"/><text x="42" y="50" font-size="9.5" font-weight="800" fill="{BLUE}" text-anchor="middle">PLC</text>'),
+})
+ROLE_ICONS = {'me': ['newpanel', 'vfd', 'cloudup', 'aiplc'], 'it': ['mesmon', 'aichip', 'h2data', 'crew']}
+
+
 def role_block(lang):
+    """좌: 동인엔시스(현장 OT) · 가운데: 표준 API 다리 · 우: IT기업(플랫폼). HTML 카드 + 아이콘"""
     L = ROLE[lang]
-    label = e(f"{L['it']}({L['it2']}): {', '.join(L['top'])} / {L['api']} / {L['me']}({L['me2']}): {', '.join(L['bot'])} ({L['pilot']})", quote=True)
-    return (f'<!--wd:role--><div class="role-fig rv" role="img" aria-label="{label}">{role_pc(lang)}{role_m(lang)}'
-            f'<p class="role-cap">{e(L["cap"])}</p></div><!--/wd:role-->')
+    tiles = lambda names, labels, pilot=None: ''.join(
+        f'<li>{ICONS[n]}<span>{e(t)}</span>' + (f'<em>{e(pilot)}</em>' if pilot and j == 3 else '') + '</li>' for j, (n, t) in enumerate(zip(names, labels)))
+    arrow_r = '<svg viewBox="0 0 120 16" aria-hidden="true"><line x1="2" y1="8" x2="110" y2="8" stroke="#1857A5" stroke-width="2.4"/><path d="M104 2 L116 8 L104 14" fill="none" stroke="#1857A5" stroke-width="2.4"/></svg>'
+    arrow_l = '<svg viewBox="0 0 120 16" aria-hidden="true"><line x1="10" y1="8" x2="118" y2="8" stroke="#0A2A55" stroke-width="2" stroke-dasharray="5 4"/><path d="M16 2 L4 8 L16 14" fill="none" stroke="#0A2A55" stroke-width="2.2"/></svg>'
+    label = e(f"{L['me']}({L['me2']}): {', '.join(L['bot'])} ↔ {L['api']} ↔ {L['it']}({L['it2']}): {', '.join(L['top'])}", quote=True)
+    return (f'<!--wd:role--><div class="role-fig rv" role="img" aria-label="{label}"><div class="r2">'
+            f'<div class="r2-side r2-me"><h4>{L["me"]}</h4><h3>{e(L["me2"])}</h3><ul>{tiles(ROLE_ICONS["me"], L["bot"], L["pilot"])}</ul></div>'
+            f'<div class="r2-bridge"><div class="r2-ar"><span>{e(L["up"])}</span>{arrow_r}</div>'
+            f'<div class="r2-api"><b>{e(L["api"])}</b><small>{e(L["api2"])}</small></div>'
+            f'<div class="r2-ar r2-back">{arrow_l}<span>{e(L["down"])}</span></div></div>'
+            f'<div class="r2-side r2-it"><h4>{L["it"]}</h4><h3>{e(L["it2"])}</h3><ul>{tiles(ROLE_ICONS["it"], L["top"])}</ul></div>'
+            f'</div><p class="role-cap">{e(L["cap"])}</p></div><!--/wd:role-->')
 
 
 ROLE_RE = r'<!--wd:role-->.*?<!--/wd:role-->|<div class="role rv"[^>]*>.*?</ul>\s*</div>\s*<div[^>]*>.*?</ul>\s*</div>\s*</div>'

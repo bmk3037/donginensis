@@ -1137,8 +1137,28 @@ html[lang="en"] .hsns{display:none}
 @media (max-width:1000px){.pain-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.pain-grid{grid-template-columns:1fr;gap:10px}.pain{padding:14px 16px}.pain svg{width:52px;height:52px}.pain p{font-size:15px}}
 /* IT 협업 역할 분담 그림 · 휴대폰 표 밀어보기 안내 · JSON 줄바꿈 (2026.12.05) */
-.role-fig{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 22px 16px;color:var(--ink)}
-.role-fig svg{display:block;width:100%;height:auto;font-family:Pretendard,"Malgun Gothic",sans-serif}
-.role-fig .role-m{display:none;max-width:420px;margin:0 auto}
-.role-cap{margin:12px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink)}
-@media (max-width:760px){.role-fig{padding:14px 10px 12px}.role-fig .role-pc{display:none}.role-fig .role-m{display:block}.role-cap{font-size:14px}.ref-wrap::before,.tblw::before,div[style*="overflow-x:auto"]:has(>table)::before{content:"← 좌우로 밀어서 보기";display:block;position:sticky;left:0;font-size:12.5px;font-weight:700;color:var(--blue);padding:8px 12px 0}html[lang="en"] .ref-wrap::before,html[lang="en"] .tblw::before,html[lang="en"] div[style*="overflow-x:auto"]:has(>table)::before{content:"← Swipe to see more"}.api-box{white-space:pre-wrap;word-break:break-word}}
+@media (max-width:760px){.ref-wrap::before,.tblw::before,div[style*="overflow-x:auto"]:has(>table)::before{content:"← 좌우로 밀어서 보기";display:block;position:sticky;left:0;font-size:12.5px;font-weight:700;color:var(--blue);padding:8px 12px 0}html[lang="en"] .ref-wrap::before,html[lang="en"] .tblw::before,html[lang="en"] div[style*="overflow-x:auto"]:has(>table)::before{content:"← Swipe to see more"}.api-box{white-space:pre-wrap;word-break:break-word}}
+.role-fig{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 26px 20px;color:var(--ink)}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:stretch}
+.r2-side{border-radius:10px;padding:24px 22px}
+.r2-me{background:#0A2A55}
+.r2-it{background:#F5F8FC;border:1px solid var(--line)}
+.r2-side h4{font-size:13px;font-weight:800;letter-spacing:.02em;margin:0;color:#9CC0EE}
+.r2-it h4{color:var(--sub)}
+.r2-side h3{font-size:21px;margin:4px 0 16px;color:var(--ink)}
+.r2-me h3{color:#fff}
+.r2-side ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r2-side li{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border-radius:8px;padding:10px 12px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.r2-it li{border:1px solid var(--line)}
+.r2-side li svg{flex:none;width:42px;height:42px;font-family:Pretendard,"Malgun Gothic",sans-serif}
+.r2-side li em{position:absolute;top:-9px;right:8px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:2px 9px;border-radius:10px}
+.r2-bridge{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 14px}
+.r2-ar{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--blue);text-align:center}
+.r2-back{color:#0A2A55}
+.r2-ar svg{display:block;width:100%;height:14px}
+.r2-api{background:var(--blue);color:#fff;border-radius:12px;padding:14px 10px;text-align:center}
+.r2-api b{display:block;font-size:15px;line-height:1.35}
+.r2-api small{display:block;font-size:11.5px;color:#CFE0F5;margin-top:4px}
+.role-cap{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink)}
+@media (max-width:1000px){.r2{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}.r2-side ul{grid-template-columns:1fr}}
+@media (max-width:760px){.role-fig{padding:14px}.r2{grid-template-columns:1fr}.r2-side{padding:18px 14px}.r2-side h3{font-size:18px;margin-bottom:12px}.r2-side ul{grid-template-columns:1fr 1fr;gap:8px}.r2-side li{flex-direction:column;text-align:center;gap:6px;padding:12px 6px;font-size:13px}.r2-side li svg{width:36px;height:36px}.r2-bridge{flex-direction:row;align-items:center;padding:10px 0;gap:6px}.r2-ar{flex:1;font-size:11.5px}.r2-ar svg{width:38px;height:14px;transform:rotate(90deg);margin:12px 0}.r2-back{flex-direction:column-reverse}.r2-api{flex:2;padding:10px 6px}.r2-api b{font-size:12.5px;word-break:keep-all}.role-cap{font-size:14px}}
