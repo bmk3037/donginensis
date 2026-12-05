@@ -330,5 +330,166 @@ def apply(site):
             print('바꿈', f)
 
 
+# ================= 2차: IT기업 협업 모델 · 회사소개 세 가지 기반 · 스마트공장 패키지 =================
+def d_ot(L, k):
+    chips = lambda xs, y, fill, col: ''.join(f'<rect x="{40 + i * 98}" y="{y}" width="86" height="22" rx="4" fill="{fill}"/>' + T(83 + i * 98, y + 15, s, 10.5, 700, col) for i, s in enumerate(xs))
+    return (f'<rect x="14" y="10" width="332" height="66" rx="8" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>' + T(28, 30, L['it'], 11, 700, SUB, 'start')
+            + chips(L['itc'], 42, LIGHT, SUB)
+            + flow('M180 76 V106') + pill(250, 91, L['aw'], L['api'], '#fff', BLUE, 10)
+            + f'<rect x="14" y="106" width="332" height="74" rx="8" fill="{NAVY}"/>' + T(28, 127, L['me'], 11, 800, '#fff', 'start')
+            + chips(L['mec'], 142, '#fff', NAVY))
+
+
+def d_api(L, k):
+    rows = ''.join(f'<rect x="262" y="{42 + i * 30}" width="84" height="24" rx="4" fill="{LIGHT}"/>' + T(304, 58 + i * 30, s, 10.5, 700, BLUE) for i, s in enumerate(L['plat']))
+    return (panel(14, 40) + T(44, 166, L['panel'], 11.5)
+            + flow('M74 92 H118') + f'<rect x="118" y="70" width="104" height="44" rx="22" fill="{NAVY}"/>' + T(170, 89, L['api'], 12, 800, '#fff') + T(170, 105, 'REST · WebSocket', 9, 600, '#9CC0EE')
+            + flow('M222 92 H252')
+            + f'<rect x="252" y="20" width="104" height="138" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.8"/>' + T(304, 34, L['you'], 10.5, 800, INK)
+            + rows + T(304, 178, L['cap'], 10.5, 700, BLUE))
+
+
+def d_joint(L, k):
+    box = lambda x, t, s, dark: (f'<rect x="{x}" y="14" width="140" height="52" rx="8" fill="{NAVY if dark else "#fff"}" stroke="{NAVY}" stroke-width="1.5"/>'
+                                 + T(x + 70, 36, t, 12, 800, '#fff' if dark else NAVY) + T(x + 70, 54, s, 10, 600, '#9CC0EE' if dark else SUB))
+    return (box(14, L['me'], L['me2'], True) + box(206, L['it'], L['it2'], False)
+            + flow('M84 66 C84 100 150 96 166 118') + flow('M276 66 C276 100 210 96 194 118')
+            + ic_plant(156, 112, 1.0) + T(180, 176, L['cust'], 12, 800, INK)
+            + pill(70, 140, L['pw'], L['prog'], '#E6F5EC', '#1E7A48', 10) + pill(292, 140, L['dw'], L['demo'], '#FDECEA', RED, 10))
+
+
+def d_fab(L, k):
+    out = ''
+    for i, s in enumerate(L['fabs']):
+        x = 26 + i * 116
+        out += ic_plant(x + 18, 8, 1.3) + T(x + 50, 88, s, 11, 700, INK)
+        out += flow(f'M{x + 50} 94 C{x + 50} 108 180 104 180 116')
+    return (out + f'<rect x="60" y="116" width="240" height="60" rx="9" fill="{NAVY}"/>' + T(180, 141, L['fat'], 13, 800, '#fff') + T(180, 161, L['ce'], 10.5, 600, '#9CC0EE'))
+
+
+def d_field(L, k):
+    icons = [ic_station, ic_rig, ic_ship]
+    out = (f'<path d="M180 8 L208 18 V40 C208 58 196 68 180 74 C164 68 152 58 152 40 V18 Z" fill="{NAVY}"/>'
+           + f'<path d="M168 40 l8 8 l16 -16" fill="none" stroke="#fff" stroke-width="3"/>' + T(240, 40, L['safe'], 11, 800, NAVY, 'start'))
+    for i, (s, ic) in enumerate(zip(L['sites'], icons)):
+        cx = 64 + i * 116
+        out += flow(f'M180 76 C180 96 {cx} 90 {cx} 102')
+        out += f'<circle cx="{cx}" cy="134" r="31" fill="#fff" stroke="{BLUE}" stroke-width="1.8"/>' + ic(cx - 22, 112, 0.92)
+        out += T(cx, 183, s, 11, 700, INK)
+    return out
+
+
+def d_rnd(L, k):
+    sat = [(76, 30, L['p1w'], L['p1']), (290, 30, 112, L['p2']), (180, 168, L['p3w'], L['p3'])]
+    out = ''
+    for cx, cy, w, s in sat:
+        out += flow(f'M180 98 L{cx} {cy}')
+    out += f'<rect x="104" y="72" width="152" height="54" rx="9" fill="{NAVY}"/>' + T(180, 95, L['lab'], 12, 800, '#fff') + T(180, 113, L['lab2'], 10, 600, '#9CC0EE')
+    for cx, cy, w, s in sat:
+        out += f'<rect x="{cx - w / 2}" y="{cy - 12}" width="{w}" height="24" rx="12" fill="#fff" stroke="{BLUE}" stroke-width="1.5"/>' + T(cx, cy + 4, s, 10.5, 700, BLUE)
+    return out
+
+
+TX.update({
+ 'ot': {'ko': dict(it='귀사 플랫폼 (IT기업)', itc=['MES · ERP', 'AI 분석', '디지털트윈'], api='표준 API', aw=78, me='동인엔시스 · OT 구간 전담', mec=['제어반', 'PLC 연동', '현장 설치']),
+        'en': dict(it='Your platform (IT partner)', itc=['MES · ERP', 'AI analytics', 'Digital twin'], api='Standard API', aw=96, me='DONG-IN ENSIS · OT scope', mec=['Panels', 'PLC link', 'Installation'])},
+ 'api': {'ko': dict(panel='지능형 제어반', api='표준 API', you='귀사 플랫폼', plat=['MES', 'AI', '디지털트윈', '대시보드'], cap='연동 코드 그대로'),
+         'en': dict(panel='Smart panel', api='Standard API', you='Your platform', plat=['MES', 'AI', 'Digital twin', 'Dashboard'], cap='Same integration code')},
+ 'joint': {'ko': dict(me='동인엔시스', me2='제어반 · 시연 장비', it='IT기업', it2='플랫폼 · 솔루션', cust='제조 고객', prog='지원사업 공동 참여', pw=112, demo='시연 공동 영업', dw=92),
+           'en': dict(me='DONG-IN ENSIS', me2='Panels · demo kit', it='IT partner', it2='Platform · software', cust='Manufacturer', prog='Joint program bids', pw=112, demo='Joint demos', dw=82)},
+ 'fab': {'ko': dict(fabs=['양산 1공장', '양산 2공장', '기장공장'], fat='FAT 전용 테스트 라인', ce='CE·UL 기준 설계·제작'),
+         'en': dict(fabs=['Yangsan 1', 'Yangsan 2', 'Gijang'], fat='Dedicated FAT test line', ce='Built to CE · UL standards')},
+ 'field': {'ko': dict(safe='높은 안전 기준', sites=['액화수소충전소', 'FGSS 시험설비', '친환경 선박']),
+           'en': dict(safe='Strict safety', sites=['LH2 stations', 'FGSS test rigs', 'Green ships'])},
+ 'rnd': {'ko': dict(lab='친환경기술연구소', lab2='데이터 · 예측제어', p1='특허 등록 2 · 출원 3', p1w=128, p2='해수부 과제', p3='한국해양대 공동연구', p3w=136),
+         'en': dict(lab='Eco-Tech R&D Center', lab2='Data · predictive control', p1='Patents: 2 granted · 3 filed', p1w=148, p2='National R&D', p3='KMOU joint research', p3w=136)},
+})
+DRAW.update({'ot': d_ot, 'api': d_api, 'joint': d_joint, 'fab': d_fab, 'field': d_field, 'rnd': d_rnd})
+
+
+def list_cards(names, lang, items, kp):
+    """items = [(꼬리표, 제목, 설명, ul 안쪽 HTML)] → 목록까지 있는 그림 카드 줄"""
+    out = []
+    for i, (name, (tag, h, p, ul)) in enumerate(zip(names, items)):
+        label = html.escape(html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', f'{h}: {p}'))).strip(), quote=True)
+        out.append(f'<article class="pt-card rv"><div class="pt-fig" role="img" aria-label="{label}">{svg(name, lang, f"{kp}{i}")}</div>'
+                   f'<div class="pt-body"><div class="n">{tag}</div><h3>{h}</h3><p class="pt-one">{p}</p><ul class="pt-list">{ul}</ul></div></article>')
+    return '<div class="aiw">' + ''.join(out) + '</div>'
+
+
+PKG = {'ko': dict(head='필요한 만큼 단계적으로', steps=[('Basic', '처음 도입하는 기업', ['설비 데이터 수집', '모니터링 · 알람']),
+                                                  ('Standard', 'MES·ERP 연계 기업', ['+ 데이터 표준화', '+ DataHub · API', '+ MES · ERP 연계']),
+                                                  ('AI Advanced', '제조 AI 활용 기업', ['+ AI 이상감지', '+ 디지털트윈 연계'])], pilot='AI 이상감지 실증(PoC) 중', piw=150),
+       'en': dict(head='Grow one step at a time', steps=[('Basic', 'First smart factory', ['Equipment data', 'Monitoring · alarms']),
+                                                     ('Standard', 'Need MES/ERP links', ['+ Data standards', '+ DataHub · API', '+ MES · ERP link']),
+                                                     ('AI Advanced', 'Using manufacturing AI', ['+ AI anomaly detection', '+ Digital twin link'])], pilot='AI detection in pilot (PoC)', piw=150)}
+
+
+def pkg_svg(lang):
+    L = PKG[lang]
+    out = T(14, 26, L['head'], 13, 800, BLUE, 'start')
+    fills, tcol, scol = [LIGHT, '#D3E2F5', NAVY], [NAVY, NAVY, '#fff'], [SUB, SUB, '#9CC0EE']
+    for i, (t, who, items) in enumerate(L['steps']):
+        x, top = 10 + i * 170, 132 - i * 48
+        out += f'<rect x="{x}" y="{top}" width="164" height="{236 - top}" rx="6" fill="{fills[i]}" stroke="{BLUE}" stroke-width="1.2"/>'
+        out += T(x + 14, top + 26, t, 15, 800, tcol[i], 'start') + T(x + 14, top + 44, who, 10.5, 600, scol[i], 'start')
+        out += ''.join(T(x + 14, top + 68 + j * 18, s, 11.5, 700, tcol[i], 'start') for j, s in enumerate(items))
+        if i == 2:
+            out += f'<rect x="{x + 12}" y="{top + 112}" width="{L["piw"]}" height="22" rx="11" fill="{RED}"/>' + T(x + 12 + L['piw'] / 2, top + 127, L['pilot'], 10, 700, '#fff')
+    return f'<svg class="pkg-pc" viewBox="0 0 520 240" aria-hidden="true">{out}</svg>'
+
+
+def pkg_svg_m(lang):
+    """휴대폰용: 세 단을 위아래로 쌓은 계단 (글자가 작아지지 않게)"""
+    L = PKG[lang]
+    out = T(10, 20, L['head'], 13, 800, BLUE, 'start')
+    fills, tcol, scol = [LIGHT, '#D3E2F5', NAVY], [NAVY, NAVY, '#fff'], [SUB, SUB, '#9CC0EE']
+    for i, (t, who, items) in enumerate(L['steps']):
+        x, y = 10 + i * 30, 228 - i * 96
+        its = [s.lstrip('+ ') for s in items]
+        out += f'<rect x="{x}" y="{y}" width="270" height="90" rx="6" fill="{fills[i]}" stroke="{BLUE}" stroke-width="1.2"/>'
+        out += T(x + 14, y + 25, t, 15, 800, tcol[i], 'start') + T(x + 256, y + 24, who, 10.5, 600, scol[i], 'end')
+        lines = [' · '.join(its[:2]), ' · '.join(its[2:])]
+        out += ''.join(T(x + 14, y + 52 + j * 20, s, 12, 700, tcol[i], 'start') for j, s in enumerate(lines) if s)
+        if i == 2:
+            out += f'<rect x="{x + 12}" y="{y + 62}" width="{L["piw"]}" height="20" rx="10" fill="{RED}"/>' + T(x + 12 + L['piw'] / 2, y + 76, L['pilot'], 10, 700, '#fff')
+    return f'<svg class="pkg-m" viewBox="0 0 340 324" aria-hidden="true">{out}</svg>'
+
+
+def pkg_block(lang):
+    L = PKG[lang]
+    label = html.escape(' · '.join(f'{t}: {", ".join(s.lstrip("+ ") for s in items)}' for t, _, items in L['steps']) + ' — ' + L['pilot'], quote=True)
+    return f'<!--wd:pkg--><div class="pkg-fig" role="img" aria-label="{label}">{pkg_svg(lang)}{pkg_svg_m(lang)}</div><!--/wd:pkg-->'
+
+
+def apply2(site):
+    for lang, pre in (('ko', ''), ('en', 'en/')):
+        # IT기업 협업 · 세 가지 방식
+        f = os.path.join(site, pre + 'partner.html'); t = open(f, encoding='utf-8', newline='').read()
+        m = re.search(r'<!--wd:model-->.*?<!--/wd:model-->|<div class="model3"><!--ic:model3:0-->.*?</ul></div>\s*</div>(?=\s*<div class="photo-row)', t, re.S)
+        src = m.group(0)
+        items = re.findall(r'<small>(.*?)</small><h4>(.*?)</h4><p>(.*?)</p><ul>(.*?)</ul>', src, re.S) or \
+                re.findall(r'<div class="n">(.*?)</div><h3>(.*?)</h3><p class="pt-one">(.*?)</p><ul class="pt-list">(.*?)</ul>', src, re.S)
+        t = t[:m.start()] + '<!--wd:model-->' + list_cards(['ot', 'api', 'joint'], lang, items, 'wdpm') + '<!--/wd:model-->' + t[m.end():]
+        open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
+        # 회사소개 · 세 가지 기반
+        f = os.path.join(site, pre + 'company.html'); t = open(f, encoding='utf-8', newline='').read()
+        m = re.search(r'<!--wd:base-->.*?<!--/wd:base-->|<div class="base-grid"><!--ic:base-grid:0-->.*?</ul>\s*</div>\s*</div>(?=\s*</div>\s*</section>)', t, re.S)
+        src = m.group(0)
+        items = re.findall(r'<div class="n">(.*?)</div>\s*<h4>(.*?)</h4>\s*<p>(.*?)</p>\s*<ul>(.*?)</ul>', src, re.S) or \
+                re.findall(r'<div class="n">(.*?)</div><h3>(.*?)</h3><p class="pt-one">(.*?)</p><ul class="pt-list">(.*?)</ul>', src, re.S)
+        assert len(items) == 3, f
+        t = t[:m.start()] + '<!--wd:base-->' + list_cards(['fab', 'field', 'rnd'], lang, items, 'wdcb') + '<!--/wd:base-->' + t[m.end():]
+        open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
+        # 스마트공장 · 단계별 구축 패키지 (꼬리표 줄 + 설명 문단 → 계단 그림)
+        f = os.path.join(site, pre + 'smart-factory.html'); t = open(f, encoding='utf-8', newline='').read()
+        m = re.search(r'<!--wd:pkg-->.*?<!--/wd:pkg-->|(?<=</h2>)\s*<div class="data" style="margin-top:28px"><span>Basic.*?</div>\s*<p class="fine2" style="margin-top:14px">.*?</p>', t, re.S)
+        lead = re.match(r'\s*', m.group(0)).group(0)
+        t = t[:m.start()] + lead + pkg_block(lang) + t[m.end():]
+        open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
+
+
 if __name__ == '__main__':
-    apply(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+    apply(root)
+    apply2(root)

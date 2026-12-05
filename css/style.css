@@ -1054,6 +1054,15 @@ html[lang="en"] .hsns{display:none}
 .aiw-pr b{font-size:16px;line-height:1.5;font-weight:700}
 .aiw-pr i{font-style:normal;font-size:14px;font-weight:700;color:#9CC0EE;margin-top:auto}
 @media (prefers-reduced-motion:reduce){.aiw-slide{animation:none}}
+/* 그림 카드 목록 · 스마트공장 패키지 계단 그림 (2026.12.05) */
+.pt-list{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.pt-list li{position:relative;font-size:14px;line-height:1.55;color:#324055;padding:3px 0 3px 14px}
+.pt-list li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.pt-list a{color:var(--blue);font-weight:700}
+.pkg-fig{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px}
+.pkg-fig svg{display:block;width:100%;height:auto;font-family:Pretendard,"Malgun Gothic",sans-serif}
+.pkg-fig .pkg-m{display:none}
+@media (max-width:640px){.pkg-fig{padding:14px 12px 10px}.pkg-fig .pkg-pc{display:none}.pkg-fig .pkg-m{display:block}}
 @media (max-width:1000px){.aiw{grid-template-columns:1fr}.aiw-press{grid-template-columns:1fr;gap:22px;padding:30px 24px}}
 @media (max-width:560px){.aiw-prs{grid-template-columns:1fr}}
 /* 공통 카드 아이콘 (2026.12.05) */
