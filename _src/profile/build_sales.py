@@ -148,7 +148,7 @@ def glance():
     return page('At a Glance', '1991년부터, 제어반을<br><b>직접 설계하고 직접 만들어 왔습니다</b>',
         '<p class="lead">선박 기관실 보기 설비부터 해외 생산라인, 수소충전소 전원설비까지. 동인엔시스는 전기 설계 · 판넬 제작 · PLC 프로그램 · 공장검사 · 현장 시운전을 한 회사에서 수행합니다.</p>'
         '<div class="row">' + stat('35<sup>+</sup>', 'Years', '1991년 설립 · 제어기기 공급에서<br>제어시스템 설계·제작으로') + stat('750<sup>+</sup>', 'Projects', '선박 · 에너지 · 플랜트<br>제어시스템 프로젝트 수행')
-        + stat('3<sup>개</sup>', 'Factories', '양산 1공장 · 양산 2공장<br>기장공장') + stat('40<sup>+</sup>', 'CE · UL', 'CE · UL 기준<br>설계·제작 솔루션', True) + '</div>'
+        + stat('3<sup>개</sup>', 'Factories', '양산 1공장 · 양산 2공장<br>기장공장') + stat('40<sup>+</sup>', 'CE · UL', 'CE · UL 인증<br>프로젝트', True) + '</div>'
         '<div style="margin-top:22px">' + ''.join(f'<span class="pill">{x}</span>' for x in ['설계 · 제작 · PLC · FAT · 시운전 일괄 수행', 'ABS · NK · KR · DNV · LR · BV 선급 선박 공급', '7개국 생산라인 제어', 'Schneider Electric 공식 SI 파트너', '혁신프리미어 1000 (2026)', '지능형 제어반 — 제어 + 데이터 수집']) + '</div>'
         f'<div class="row" style="margin-top:14px"><img class="ph" src="{X("fac_yangsan2.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("svc_mfg1.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("ship_engroom.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("ref_hmg1.jpg")}" style="flex:1;height:200px;object-position:center top"></div>',
         '생산공장 · 판넬 제작 · 선박 기관실 제어반 · 해외 생산라인 제어반')
@@ -198,7 +198,7 @@ def factory():
         '<div class="cap">판넬 배선 · 판넬 제작 · 공장검사(FAT) · 추진시스템 시험</div></div>'
         '<div class="col" style="flex:1;gap:20px">'
         + blk('생산 거점', ['양산 1공장 · 양산 2공장 (2023년 준공) · 기장공장', '본사 · 친환경기술연구소 — 부산 양정동 (엔에스타워)'])
-        + blk('품질 체계', ['FAT 전용 테스트 라인 — 출하 전 공장검사 후 현장 설치', 'CE · UL 기준 설계·제작 체계 · 40+ CE·UL 솔루션', 'ISO 9001 품질 · ISO 14001 환경 · ISO 45001 안전보건'])
+        + blk('품질 체계', ['FAT 전용 테스트 라인 — 출하 전 공장검사 후 현장 설치', 'CE · UL 기준 설계·제작 체계 · 40+ CE·UL 인증 프로젝트', 'ISO 9001 품질 · ISO 14001 환경 · ISO 45001 안전보건'])
         + blk('선박 · 해외 대응', ['ABS · NK · KR · DNV · LR · BV 선급 선박 제어시스템 공급', '중국 · 일본 조선소 신조선 FGSS 제어 공급', '미국 · 베트남 · 유럽 · 동남아 생산라인 공급'])
         + blk('부품 · 기술 파트너', ['Schneider Electric 공식 SI 파트너', 'ABB · Fuji Electric · Eaton · Danfoss'])
         + '</div></div>')

@@ -46,3 +46,7 @@
   - `build_partner.py`도 고쳤지만, 지금 생성기 결과는 배포본과 표지·2쪽 사진이 달라서 배포본을 다시 만들지 않음.
 - **PDF를 PyMuPDF로 고쳐 저장할 때는 `garbage=1`까지만 씁니다.** `garbage=2` 이상은 그림 번호(xref)를 다시 매겨 `_src/video/build_motion.py`(모션판 `profile.html`)의 사진 번호가 어긋납니다. 번호가 바뀌었으면 쪽 위 사진 위치로 다시 맞춥니다.
 - 글자를 PDF에 직접 써 넣으면(insert_text · TextWriter) 그 쪽의 같은 이름 서브셋 글꼴을 써서 "~" "–"가 깨집니다. Chromium으로 그린 조각 PDF를 바탕색 지우기 뒤에 `show_pdf_page`로 겹칩니다(두 패치 스크립트가 이 방식).
+- 2026.12.05 홈페이지 검수 2차 표현에 맞춤(`patch_wording.py KR|EN|PARTNER`, 원래 글줄 기준선에 맞춰 Chromium 조각을 얹음):
+  - 회사소개서 2쪽: 제목 "35년 제어 한길을 걸어온 회사가,"(영문 "After 35 years in industrial control, we are turning panels into data infrastructure."), 40+ "CE·UL 인증 프로젝트"(영문 "certified projects").
+  - 영업용 2·13쪽 "CE·UL 인증 프로젝트"(`build_sales.py`). IT 파트너 제안서 7쪽 제목 · "생산라인 제어시스템 공급" · 수소전문기업 칸과 알약 "수소 인프라·선박 제어 특허 등록 2건 · 출원 3건"(배포본 직접, `build_partner.py` 제목도).
+  - 홈페이지 `why_diagrams.py` 글자 최소 10.5 반영해 6쪽·영업용 15쪽 그림도 다시 그림.

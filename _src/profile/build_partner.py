@@ -122,7 +122,7 @@ def models():
 
 def trust():
     pills = ['설계 · 제작 · PLC · FAT · 시운전 일괄 수행', '양산 1 · 2공장 · 기장공장 · FAT 테스트 라인', 'ISO 9001 · 14001 · 45001', 'Schneider Electric 공식 SI 파트너', 'ABB · Fuji Electric · Eaton · Danfoss 공급', '액화수소충전소 제어시스템 특허 5건 (특허청)']
-    return page('Why DONG-IN ENSIS', '35년간 제어반을 만든 회사가<br><b>현장 데이터를 책임집니다</b>',
+    return page('Why DONG-IN ENSIS', '35년 제어 한길을 걸어온 회사가<br><b>현장 데이터를 책임집니다</b>',
         '<div class="row six" style="margin-top:22px">' + bs.STATS6 + '</div>'
         '<div style="margin-top:18px">' + ''.join(f'<span class="pill">{x}</span>' for x in pills) + '</div>'
         f'<div class="row" style="margin-top:12px"><img class="ph" src="{X("fac_yangsan2.jpg")}" style="flex:1;height:210px"><img class="ph" src="{X("ship_engroom.jpg")}" style="flex:1;height:210px"><img class="ph" src="{X("ref_hmg1.jpg")}" style="flex:1;height:210px;object-position:center top"><img class="ph" src="{SITE}/img/sites/lh2-panel-overview.jpg" style="flex:1;height:210px"></div>',
