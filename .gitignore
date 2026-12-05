@@ -1,3 +1,5 @@
 __pycache__/
 _src/video/bgm/
 _src/video/out/
+_src/video/sales/tts/
+_src/video/sales/tts_raw/
