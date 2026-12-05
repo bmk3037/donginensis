@@ -39,6 +39,9 @@ var TXT = IS_EN ? {
   var v=document.getElementById('heroVideo');
   if(v&&v.dataset.srcPc){var vm=window.innerWidth<768;if(vm&&v.dataset.posterM)v.poster=v.dataset.posterM;v.src=vm?v.dataset.srcM:v.dataset.srcPc;var p=v.play();if(p&&p.catch)p.catch(function(){});}
 
+  // 상세 페이지 첫 칸 배경 영상 (스마트공장): 화면 폭에 맞는 영상을 고르고, 움직임 줄이기 설정이면 포스터만
+  Array.prototype.forEach.call(document.querySelectorAll('video.sh-video'),function(s){var m=window.innerWidth<768;if(m&&s.dataset.posterM)s.poster=s.dataset.posterM;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.src=m?s.dataset.srcM:s.dataset.srcPc;var p=s.play();if(p&&p.catch)p.catch(function(){});});
+
   // 첫 화면 나레이션 (기본 무음): 버튼을 누르면 영상을 처음으로 돌리고 나레이션을 한 번 읽음. 다시 누르면 멈춤
   // 배경음악은 2026.11에 뺐다(반복이 귀에 걸려서). 나레이션이 없는 영문에는 버튼을 두지 않는다
   var sb=document.getElementById('sndBtn'), narr=document.getElementById('heroNarr');

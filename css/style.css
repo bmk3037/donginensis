@@ -1111,3 +1111,9 @@ html[lang="en"] .hsns{display:none}
 .photo-row .prod-img{margin:0}
 .photo-row img{aspect-ratio:16/9;height:auto;object-fit:cover}
 @media (max-width:720px){.photo-row{grid-template-columns:1fr;gap:16px;margin-top:28px}}
+/* 스마트공장 페이지 첫 칸 배경 영상 (실사 사진 5장, 2026-12-05) */
+.sub-hero .sh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sub-hero.has-video::before{display:none}
+.sub-hero.has-video::after{background:linear-gradient(90deg,rgba(6,20,44,.9) 0%,rgba(6,20,44,.74) 42%,rgba(6,20,44,.32) 100%)}
+.sub-hero .sh-cap{position:absolute;right:20px;bottom:14px;z-index:1;font-size:12px;color:rgba(255,255,255,.62)}
+@media (max-width:720px){.sub-hero.has-video::after{background:linear-gradient(180deg,rgba(6,20,44,.6),rgba(6,20,44,.82))}}
