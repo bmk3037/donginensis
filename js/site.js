@@ -168,17 +168,18 @@ var TXT = IS_EN ? {
 
 // 메인 주요 실적: 휴대폰에서는 3건만 보이고 나머지는 '더 보기'로 펼침
 (function(){
-  var box=document.querySelector('.home-refs'), small=window.matchMedia&&matchMedia('(max-width:600px)').matches;
-  if(!box||!small) return;
-  var rows=[].slice.call(box.querySelectorAll('.ref-tbl tbody tr')), LIMIT=3;
+  // 메인 주요 실적: 앞 2줄(삼성중공업 FGSS까지)만 보이고 나머지는 '펼쳐보기'로 (PC·휴대폰 모두, 2026.12.05 대표 요청)
+  var box=document.querySelector('.home-refs');
+  if(!box) return;
+  var rows=[].slice.call(box.querySelectorAll('.ref-tbl tbody tr')), LIMIT=2;
   if(rows.length<=LIMIT) return;
-  var en=document.documentElement.lang==='en', wrap=box.querySelector('.tblw');
-  rows.slice(LIMIT).forEach(function(r){ r.hidden=true; });
+  var en=document.documentElement.lang==='en', wrap=box.querySelector('.tblw'), open=false;
   var btn=document.createElement('button');
   btn.type='button'; btn.className='press-more';
-  btn.textContent=(en?'More references':'실적 더 보기')+' ('+(rows.length-LIMIT)+')';
-  btn.setAttribute('aria-expanded','false');
-  btn.addEventListener('click',function(){ rows.forEach(function(r){ r.hidden=false; }); btn.remove(); });
+  var label=function(){ btn.textContent=open?(en?'Show less':'접기'):(en?'Show more':'펼쳐보기')+' ('+(rows.length-LIMIT)+')'; btn.setAttribute('aria-expanded',open?'true':'false'); };
+  rows.slice(LIMIT).forEach(function(r){ r.hidden=true; });
+  label();
+  btn.addEventListener('click',function(){ open=!open; rows.slice(LIMIT).forEach(function(r){ r.hidden=!open; }); label(); });
   wrap.parentNode.insertBefore(btn,wrap.nextSibling);
 })();
 

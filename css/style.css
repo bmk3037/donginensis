@@ -978,9 +978,10 @@ html[lang="en"] .hsns{display:none}
   .hero::after{background:linear-gradient(90deg,rgba(3,10,28,.9) 0%,rgba(3,10,28,.74) 46%,rgba(3,10,28,.22) 70%,rgba(3,10,28,.04) 100%)}
   .hero h1,.hero p{text-shadow:0 2px 22px rgba(3,10,28,.6)}
 }
-/* 메인 주요 실적: 휴대폰에서 접어 둔 줄은 숨김 */
+/* 메인 주요 실적: 앞 2줄만 보이고 나머지는 '펼쳐보기'로 접어 둠 */
 .home-refs .ref-tbl tbody tr[hidden]{display:none}
-@media (max-width:600px){.home-refs .press-more{margin-top:6px}.home-refs .ref-tbl tbody tr:nth-child(3):not(:last-child){border-bottom:1px solid var(--line)}}
+.home-refs .ref-tbl tbody tr:nth-child(2) td{border-bottom:1px solid var(--line)}
+@media (max-width:600px){.home-refs .press-more{margin-top:6px}.home-refs .ref-tbl tbody tr:nth-child(2):not(:last-child){border-bottom:1px solid var(--line)}}
 /* 연결 구조 구간: 채도 높은 파랑 대신 첫 화면과 같은 계열의 남색 (파랑은 버튼·강조에만) */
 .arch{background:linear-gradient(180deg,#0C2F60 0%,#0A2650 100%)}
 .arch .h2 .b{color:#A9CCF7}
