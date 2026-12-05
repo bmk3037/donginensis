@@ -1,12 +1,12 @@
 # 회사소개 영상 원본 (소스)
 
-`video/company-intro_kr.mp4`(2분 30초, 1080p)와 미리보기 `.jpg`를 만드는 생성기입니다. 영문 영상은 대표 요청으로 내렸다(2026.11.19, 국문만 올림). `build_intro.py en`은 다시 필요할 때를 위해 남겨 둔다.
+`video/company-intro_kr.mp4`(2분 30초, 1080p)와 미리보기 `.jpg`를 만드는 생성기입니다. ※ 2026.12.05부터 회사소개 영상(MP4)은 홈페이지에 올리지 않습니다(대표 요청, HTML판 `profile.html`만). 영문 영상은 대표 요청으로 내렸다(2026.11.19, 국문만 올림). `build_intro.py en`은 다시 필요할 때를 위해 남겨 둔다.
 
 | 결과물 | 생성 명령 | 방식 |
 |---|---|---|
 | `video/company-intro_kr.mp4` + `.jpg` | `python3 _src/video/build_motion.py` | 모션판 — 제목·사진·카드·숫자·연혁이 나레이션에 맞춰 차례로 등장 |
 | (영문, 내림) | `python3 _src/video/build_intro.py en` | 쪽 전체가 천천히 확대·이동 — 2026.11.19 홈페이지에서 내림 |
-| `profile.html` + `img/profile-motion/` · `video/profile-narr_kr.mp3` · `video/profile-cover.mp4` | `TTS_ENGINE=files TTS_FILES_DIR=<녹음 폴더> python3 _src/video/build_profile_motion.py --site` (빼면 `out/profile_motion/` 시안) | 모션 회사소개서(웹) — 영상과 같은 page_groups 연출을 브라우저에서 재생 |
+| `profile.html` + `img/profile-motion/` · `video/profile-narr_kr.mp3` | `TTS_ENGINE=files TTS_FILES_DIR=<녹음 폴더> python3 _src/video/build_profile_motion.py --site` (빼면 `out/profile_motion/` 시안) | 모션 회사소개서(웹) — 영상과 같은 page_groups 연출을 브라우저에서 재생 |
 | 앞 N장면 시안 | `python3 _src/video/build_motion.py --scenes 5` → `_src/video/out/motion_sample_kr.mp4` | |
 | 정지 화면 점검 | `python3 _src/video/build_motion.py --test 5:0.7,2.0` → `_src/video/out/motion_test/` | |
 

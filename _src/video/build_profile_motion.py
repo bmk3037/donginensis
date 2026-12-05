@@ -123,11 +123,11 @@ def slides_html(pages, cover):
             k = html.escape(cover['kicker']); t1, t2 = (html.escape(x) for x in cover['title'])
             out.append(f'''<section class="sl cover" id="p1" data-p="1">
   <div class="stage cvr">
-    <video class="bgv" src="video/profile-cover.mp4?v={VER}" poster="img/profile-motion/cover.jpg?v={VER}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <img class="bgv" src="img/profile-motion/cover.webp?v={VER}" width="1920" height="1080" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
     <img class="lg2 an a-logo" src="img/logo_white.png" alt="(주)동인엔시스" width="600" height="110">
     <p class="kk an a-kk">{k}</p>
     <h1 class="tt"><span class="ln"><span class="an a-t1">{t1}</span></span><span class="ln"><span class="an a-t2">{t2}</span></span></h1>
-    <span class="cap">연출 영상</span>
+    <span class="cap">연출 이미지</span>
     <button type="button" class="go an a-go" data-narr>▶ 나레이션과 함께 보기 · 2분 30초</button>
   </div>
   <p class="pn">1 / {n}</p>
@@ -169,17 +169,13 @@ def build(outdir, site_mode):
     fc.append(''.join(f'[n{i}]' for i in range(len(scenes))) + f'amix=inputs={len(scenes)}:normalize=0:dropout_transition=0,apad=whole_dur={total:.3f},loudnorm=I=-16:LRA=9:TP=-1.5[a]')
     B.run([B.FF, '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[a]', '-t', f'{total:.3f}', '-ac', '1', '-ar', '44100',
            '-c:a', 'libmp3lame', '-b:a', '64k', f'{viddir}/profile-narr_kr.mp3'])
-    # 표지 배경: 회사소개 영상 첫 장면과 같은 제어반 장면 — 앞으로 갔다 뒤로 돌아와 끊김 없이 반복 (화면은 자르지 않음)
-    cov = B.ensure_cover()
-    B.run([B.FF, '-v', 'error', '-y', '-i', cov, '-filter_complex', '[0:v]scale=1280:720:flags=lanczos,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[v]',
-           '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{viddir}/profile-cover.mp4'])
-    B.run([B.FF, '-v', 'error', '-y', '-i', cov, '-frames:v', '1', '-vf', 'scale=1280:720', '-q:v', '4', f'{imgdir}/cover.jpg'])
+    # 표지 배경: 영상(mp4) 대신 회사소개서 1쪽 새 표지 사진 `img/profile-motion/cover.webp`(1920x1080, 고정 파일)을 CSS로 천천히 확대 (2026.12.05 대표 요청)
     data = dict(ver=VER, total=r1(total), pages=pages, timeline=timeline)
     tpl = open(f'{HERE}/profile_motion_template.html', encoding='utf-8').read()
     page_html = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('<!--SLIDES-->', slides_html(pages, timeline[0]))
     open(f'{outdir}/profile.html', 'w', encoding='utf-8').write(page_html)
     sz = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(imgdir) for f in fs)
-    print(f'-> {outdir}/profile.html | 그림 {sz / 1e6:.1f} MB | 나레이션 {os.path.getsize(viddir + "/profile-narr_kr.mp3") / 1e6:.1f} MB | 표지 {os.path.getsize(viddir + "/profile-cover.mp4") / 1e6:.1f} MB')
+    print(f'-> {outdir}/profile.html | 그림 {sz / 1e6:.1f} MB | 나레이션 {os.path.getsize(viddir + "/profile-narr_kr.mp3") / 1e6:.1f} MB')
 
 
 if __name__ == '__main__':

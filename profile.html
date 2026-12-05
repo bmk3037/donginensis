@@ -64,7 +64,10 @@ a{color:inherit}
 .cnt{font-family:Pretendard,sans-serif;font-weight:800;line-height:1;white-space:nowrap}
 /* 표지 (홈페이지 첫 화면과 같은 제어반 장면) */
 .cvr{background:#050b16}
-.cvr .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050b16}
+.cvr{overflow:hidden}
+.cvr .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#050b16;transform-origin:72% 55%;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.cvr .bgv{animation:none}}
 .cvr .lg2{position:absolute;left:7.8125%;top:27.78%;height:5.37%;width:auto}
 .cvr .kk{position:absolute;left:7.708%;top:36.2%;margin:0;font-size:1.302cqw;font-weight:700;letter-spacing:.3125cqw;line-height:1.3;color:#8FC1FF}
 .cvr .tt{position:absolute;left:7.708%;top:40.2%;margin:0;font-size:4.01cqw;font-weight:800;line-height:1.195;letter-spacing:-.05cqw;color:#fff}
@@ -127,11 +130,11 @@ body.pv-on{overflow:hidden}
 <main id="deck">
 <section class="sl cover" id="p1" data-p="1">
   <div class="stage cvr">
-    <video class="bgv" src="video/profile-cover.mp4?v=20261119" poster="img/profile-motion/cover.jpg?v=20261205" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <img class="bgv" src="img/profile-motion/cover.webp?v=20261205" width="1920" height="1080" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
     <img class="lg2 an a-logo" src="img/logo_white.png" alt="(주)동인엔시스" width="600" height="110">
     <p class="kk an a-kk">COMPANY PROFILE 2026</p>
     <h1 class="tt"><span class="ln"><span class="an a-t1">설비를 제어하고,</span></span><span class="ln"><span class="an a-t2">데이터를 연결하다.</span></span></h1>
-    <span class="cap">연출 영상</span>
+    <span class="cap">연출 이미지</span>
     <button type="button" class="go an a-go" data-narr>▶ 나레이션과 함께 보기 · 2분 30초</button>
   </div>
   <p class="pn">1 / 23</p>
