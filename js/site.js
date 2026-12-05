@@ -292,10 +292,8 @@ function popStack(){
   p.className='prof-pop'; p.setAttribute('aria-label',en?'Company profile':'회사소개서');
   p.innerHTML='<button type="button" class="pp-x" aria-label="'+(en?'Close':'닫기')+'">×</button>'+
     '<a class="pp-th" href="#profile"><img src="'+th.getAttribute('src')+'" alt=""></a>'+
-    '<div class="pp-tx"><small>COMPANY PROFILE 2026</small><b>'+(en?'Company profile':'회사소개서')+'</b><span>'+(pn?(en?pn+' pages · PDF':pn+'장 · PDF'):'PDF')+'</span>'+
-    '<div class="pp-btns"><a href="'+links[0].getAttribute('href')+'" target="_blank" rel="noopener">'+(en?'English':'국문')+'</a>'+
-    '<a href="'+links[1].getAttribute('href')+'" target="_blank" rel="noopener">'+(en?'Korean':'영문')+'</a>'+
-    (links[2]?'<a href="'+links[2].getAttribute('href')+'" target="_blank" rel="noopener">'+(en?'Hydrogen':'수소전문기업')+'</a>':'')+'</div></div>';
+    '<div class="pp-tx"><small>COMPANY PROFILE 2026</small><b>'+(en?'Company profile':'회사소개서')+'</b><span>'+(pn?(en?pn+' pages':pn+'장 · 모션·PDF'):'PDF')+'</span>'+
+    '<div class="pp-btns">'+[].map.call(links,function(a){ return '<a href="'+a.getAttribute('href')+'" target="_blank" rel="noopener">'+(a.getAttribute('data-pp')||a.textContent.replace(/[▶↗]/g,'').trim())+'</a>'; }).join('')+'</div></div>';
   popStack().appendChild(p);
   function close(){ p.classList.remove('on'); setTimeout(function(){ p.remove(); },400); }
   p.querySelector('.pp-x').addEventListener('click',close);
