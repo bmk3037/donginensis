@@ -239,6 +239,82 @@ def pain_grid(page, texts):
     return f'<!--wd:pain--><div class="pain-grid rv">{cells}</div><!--/wd:pain-->'
 
 
+# ---------- IT 협업 역할 분담 (위: IT기업 플랫폼 / 가운데: 표준 API 경계 / 아래: 동인엔시스 OT) ----------
+ROLE = {
+ 'ko': dict(it='IT PARTNER', it2='플랫폼 · 서비스', me='DONG-IN ENSIS', me2='현장 데이터 · OT', top=['MES · ERP · EAM', 'AI 분석 · 예지보전', '디지털트윈 · 대시보드', '고객 플랫폼 운영'],
+            api='표준 데이터 모델 + API', api2='REST · WebSocket', edge='역할 경계', bot=['제어반 제작 · 시운전', 'PLC · 인버터 · 센서', '암호화 전송 · DataHub', 'AI 운전값 PLC 반영'],
+            pilot='실증 중', up='설비 데이터', down='AI 운전값', fs=14, fsm=11.5,
+            cap='경계는 표준 API 한 줄입니다. 현장은 동인엔시스가, 플랫폼은 귀사가 맡습니다.'),
+ 'en': dict(it='IT PARTNER', it2='Platform · services', me='DONG-IN ENSIS', me2='Field data · OT', top=['MES · ERP · EAM', 'AI analytics · models', 'Digital twin · dashboards', 'Customer platform ops'],
+            api='Standard data model + API', api2='REST · WebSocket', edge='Handoff', bot=['Panel build · start-up', 'PLC · drives · sensors', 'Encrypted link · DataHub', 'AI setpoints to PLC'],
+            pilot='In pilot', up='Equipment data', down='AI setpoints', fs=13, fsm=10,
+            cap='The boundary is one standard API: we handle the field, you handle the platform.'),
+}
+
+
+def role_pc(lang, k='rolp'):
+    L = ROLE[lang]
+    out = defs(k)
+    out += T(10, 56, L['it'], 13, 800, SUB, 'start') + T(10, 76, L['it2'], 15, 800, INK, 'start')
+    out += T(10, 166, L['edge'], 13, 800, RED, 'start')
+    out += T(10, 256, L['me'], 13, 800, BLUE, 'start') + T(10, 276, L['me2'], 15, 800, BLUE, 'start')
+    out += f'<rect x="190" y="20" width="900" height="80" rx="10" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>'
+    out += f'<rect x="190" y="220" width="900" height="80" rx="10" fill="{NAVY}"/>'
+    for i in range(4):
+        x = 204 + i * 222
+        out += f'<rect x="{x}" y="40" width="206" height="40" rx="6" fill="{LIGHT}"/>' + T(x + 103, 65, L['top'][i], L['fs'], 700, NAVY)
+        out += f'<rect x="{x}" y="240" width="206" height="40" rx="6" fill="#fff"/>' + T(x + 103, 265, L['bot'][i], L['fs'], 700, NAVY)
+    out += f'<rect x="{204 + 3 * 222 + 140}" y="230" width="62" height="20" rx="10" fill="{RED}"/>' + T(204 + 3 * 222 + 171, 244, L['pilot'], 10.5, 800, '#fff')
+    out += (f'<line x1="190" y1="160" x2="1090" y2="160" stroke="{RED}" stroke-width="1.2" stroke-dasharray="5 5"/>'
+            f'<rect x="440" y="138" width="400" height="44" rx="22" fill="{BLUE}"/>' + T(640, 158, L['api'], 15, 800, '#fff') + T(640, 174, L['api2'], 10.5, 600, '#CFE0F5'))
+    for y1, y2 in ((216, 186), (134, 104)):
+        out += f'<line x1="330" y1="{y1}" x2="330" y2="{y2}" stroke="{BLUE}" stroke-width="2.2" marker-end="url(#{k}b)"/>'
+        out += f'<line x1="950" y1="{y2}" x2="950" y2="{y1}" stroke="{NAVY}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#{k}n)"/>'
+    out += T(342, 124, L['up'], 12, 700, BLUE, 'start') + T(938, 124, L['down'], 12, 700, NAVY, 'end')
+    return f'<svg class="role-pc" viewBox="0 0 1100 310" aria-hidden="true">{out}</svg>'
+
+
+def role_m(lang, k='rolm'):
+    L = ROLE[lang]
+    out = defs(k)
+    out += T(14, 16, f"{L['it']} · {L['it2']}", 12, 800, SUB, 'start')
+    out += f'<rect x="6" y="26" width="328" height="100" rx="8" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>'
+    out += f'<rect x="6" y="222" width="328" height="100" rx="8" fill="{NAVY}"/>'
+    for i in range(4):
+        x, dy = 16 + (i % 2) * 158, (i // 2) * 44
+        out += f'<rect x="{x}" y="{36 + dy}" width="150" height="36" rx="5" fill="{LIGHT}"/>' + T(x + 75, 58 + dy, L['top'][i], L['fsm'], 700, NAVY)
+        out += f'<rect x="{x}" y="{232 + dy}" width="150" height="36" rx="5" fill="#fff"/>' + T(x + 75, 254 + dy, L['bot'][i], L['fsm'], 700, NAVY)
+    out += f'<rect x="{174 + 92}" y="{232 + 44 + 27}" width="60" height="18" rx="9" fill="{RED}"/>' + T(174 + 122, 232 + 44 + 39.5, L['pilot'], 9.5, 800, '#fff')
+    out += (f'<line x1="6" y1="174" x2="334" y2="174" stroke="{RED}" stroke-width="1.2" stroke-dasharray="5 5"/>'
+            f'<rect x="40" y="152" width="260" height="44" rx="22" fill="{BLUE}"/>' + T(170, 171, L['api'], 13, 800, '#fff') + T(170, 187, L['api2'], 9.5, 600, '#CFE0F5'))
+    for y1, y2 in ((218, 200), (148, 130)):
+        out += f'<line x1="22" y1="{y1}" x2="22" y2="{y2}" stroke="{BLUE}" stroke-width="2" marker-end="url(#{k}b)"/>'
+        out += f'<line x1="318" y1="{y2}" x2="318" y2="{y1}" stroke="{NAVY}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#{k}n)"/>'
+    out += T(30, 143, L['up'], 10, 700, BLUE, 'start') + T(310, 143, L['down'], 10, 700, NAVY, 'end')
+    out += T(14, 340, f"{L['me']} · {L['me2']}", 12, 800, BLUE, 'start')
+    return f'<svg class="role-m" viewBox="0 0 340 350" aria-hidden="true">{out}</svg>'
+
+
+def role_block(lang):
+    L = ROLE[lang]
+    label = e(f"{L['it']}({L['it2']}): {', '.join(L['top'])} / {L['api']} / {L['me']}({L['me2']}): {', '.join(L['bot'])} ({L['pilot']})", quote=True)
+    return (f'<!--wd:role--><div class="role-fig rv" role="img" aria-label="{label}">{role_pc(lang)}{role_m(lang)}'
+            f'<p class="role-cap">{e(L["cap"])}</p></div><!--/wd:role-->')
+
+
+ROLE_RE = r'<!--wd:role-->.*?<!--/wd:role-->|<div class="role rv"[^>]*>.*?</ul>\s*</div>\s*<div[^>]*>.*?</ul>\s*</div>\s*</div>'
+
+
+def apply_role(site):
+    for lang, pre in (('ko', ''), ('en', 'en/')):
+        for page in ('index', 'partner'):
+            f = os.path.join(site, pre + page + '.html'); t = open(f, encoding='utf-8', newline='').read()
+            m = re.search(ROLE_RE, t, re.S)
+            if m:
+                t = t[:m.start()] + role_block(lang) + t[m.end():]
+                open(f, 'w', encoding='utf-8', newline='').write(t); print('역할 그림', f)
+
+
 def apply(site):
     for lang, pre in (('ko', ''), ('en', 'en/')):
         f = os.path.join(site, pre + 'index.html'); t = open(f, encoding='utf-8', newline='').read()
@@ -255,4 +331,6 @@ def apply(site):
 
 
 if __name__ == '__main__':
-    apply(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+    _root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+    apply(_root)
+    apply_role(_root)

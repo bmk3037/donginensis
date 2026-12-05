@@ -13,7 +13,11 @@ INK, SUB, BLUE, NAVY, LIGHT, LINE, RED, GREEN = '#111B2E', '#5A6577', '#1857A5',
 e = html.escape
 
 
+MIN_FS = 10.5  # 그림 속 보조 글자가 휴대폰에서 너무 작아지지 않게
+
+
 def T(x, y, s, size=12, w=700, fill=INK, anchor='middle'):
+    size = max(size, MIN_FS)
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}">{e(s)}</text>'
 
 
@@ -272,8 +276,8 @@ TX = {
           'en': dict(ai='AI decision', ai2='Best setpoint', plc2='Control + data', eq='Equipment', run='Run', data='Data', set='Setpoint')},
  'station': {'ko': dict(sys='제어시스템', chips=['VFD 인버터', 'PLC 제어', 'UPS 비상전원'], st='상용 액화수소충전소', op='공급 · 운영 실증'),
              'en': dict(sys='Control system', chips=['VFD drives', 'PLC control', 'UPS backup'], st='Commercial LH2 station', op='Supplied · in operation')},
- 'patent': {'ko': dict(ship='수소추진선박 실증', ship2='해양수산부 과제', pat='특허', g='등록 2건', f='출원 3건', tech='통합제어 기술'),
-            'en': dict(ship='H2 vessel project', ship2='National R&D', pat='PATENT', g='2 granted', f='3 filed', tech='Integrated control')},
+ 'patent': {'ko': dict(ship='수소 인프라 · 선박', ship2='해수부 실증 과제', pat='특허', g='등록 2건', f='출원 3건', tech='제어 · 전력 · 안전'),
+            'en': dict(ship='H2 infra · vessels', ship2='National R&D', pat='PATENT', g='2 granted', f='3 filed', tech='Control · power · safety')},
  'lng': {'ko': dict(know='제어 경험', pw=84, l1='선박 LNG FGSS', l2='BOG 압축기 제어', r1='수소 설비', r2='충전소 · 선박'),
          'en': dict(know='Know-how', pw=84, l1='Marine LNG FGSS', l2='BOG compressors', r1='Hydrogen systems', r2='Stations · vessels')},
 }
@@ -305,8 +309,13 @@ def cards(page, lang, texts):
         label = re.sub('<[^>]+>', ' ', f'{h}: {p}')
         label = html.escape(html.unescape(re.sub(r'\s+', ' ', label)).strip(), quote=True)
         out.append(f'<article class="pt-card rv"><div class="pt-fig" role="img" aria-label="{label}">{svg(name, lang, key)}</div>'
-                   f'<div class="pt-body"><div class="n">{tag}</div><h3>{h}</h3><p class="pt-one">{p}</p></div></article>')
+                   f'<div class="pt-body"><div class="n">{tag}</div><h3>{h}</h3><p class="pt-one">{p}</p>{STATUS.get(p, "")}</div></article>')
     return '<div class="aiw">' + ''.join(out) + '</div>'
+
+
+# 설명 문장 뒤에 붙이는 '실증 중' 표시
+STATUS = {'제어와 데이터 수집을 한 제어반에서. AI 판단을 설비 운전으로 옮기는 것도 PLC의 일입니다.': '<div class="aiw-st"><span class="pilot">실증 중</span><span>AI 운전값 연동</span></div>',
+          'Control and data in one panel. Turning AI decisions into equipment operation is PLC work too.': '<div class="aiw-st"><span class="pilot">In pilot</span><span>AI setpoint link</span></div>'}
 
 
 BLOCK = re.compile(r'<div class="(?:why-txt|benefit-grid)"><!--ic:(?:why-txt|benefit-grid):0-->.*?</div>\s*</div>(?=\s*<div class="(?:data|corp|photo-row))', re.S)
