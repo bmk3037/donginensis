@@ -1056,3 +1056,10 @@ html[lang="en"] .hsns{display:none}
 @media (prefers-reduced-motion:reduce){.aiw-slide{animation:none}}
 @media (max-width:1000px){.aiw{grid-template-columns:1fr}.aiw-press{grid-template-columns:1fr;gap:22px;padding:30px 24px}}
 @media (max-width:560px){.aiw-prs{grid-template-columns:1fr}}
+/* 공통 카드 아이콘 (2026.12.05) */
+.cic{width:46px;height:46px;border-radius:12px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex:none}
+.cic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cic.r{background:#FDECEA;color:var(--red)}
+.proc-item .cic{width:38px;height:38px;border-radius:10px;margin-bottom:12px}
+.proc-item .cic svg{width:20px;height:20px}
+.why-txt .cic,.model3 .cic{border:0;padding:0;border-radius:12px;background:var(--blue-l)}
