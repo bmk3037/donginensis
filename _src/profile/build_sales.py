@@ -84,6 +84,9 @@ table.sm{{font-size:12.6px}} table.sm td{{padding:6px 12px}} table.sm th{{paddin
 .logos{{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}}
 .logos div{{width:308.5px;height:92px;border:1px solid #E2E7EE;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;padding:16px 26px}}
 .logos img{{max-width:100%;max-height:54px;object-fit:contain}}
+.logos.ctx div{{flex-direction:column;gap:5px;text-align:center}}
+.logos.ctx b{{font-size:19px;font-weight:800;color:#0F3F7E;line-height:1.25}}
+.logos.ctx span{{font-size:12.5px;color:#5A6577;font-weight:600}}
 .spec{{font-size:12.5px;color:#0F3F7E;background:#EAF1FA;border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.5;font-weight:600}}
 .flow{{display:flex;align-items:center;gap:10px;margin-top:18px}} .fb{{flex:1;border:1px solid #E2E7EE;border-radius:10px;padding:12px 10px;text-align:center;background:#fff}}
 .fb b{{display:block;font-size:14.5px}} .fb span{{font-size:11.5px;color:#5A6577}} .fb.dark{{background:#1857A5;border-color:#1857A5;color:#fff}} .fb.dark span{{color:#D6E4F5}}
@@ -135,7 +138,7 @@ def glance():
         '<p class="lead">선박 기관실 보기 설비부터 해외 생산라인, 수소충전소 전원설비까지. 동인엔시스는 전기 설계 · 판넬 제작 · PLC 프로그램 · 공장검사 · 현장 시운전을 한 회사에서 수행합니다.</p>'
         '<div class="row">' + stat('35<sup>+</sup>', 'Years', '1991년 설립 · 제어기기 공급에서<br>제어시스템 설계·제작으로') + stat('750<sup>+</sup>', 'Projects', '선박 · 에너지 · 플랜트<br>제어시스템 프로젝트 수행')
         + stat('3<sup>개</sup>', 'Factories', '양산 1공장 · 양산 2공장<br>기장공장') + stat('40<sup>+</sup>', 'CE · UL', 'CE · UL 기준<br>설계·제작 솔루션', True) + '</div>'
-        '<div style="margin-top:22px">' + ''.join(f'<span class="pill">{x}</span>' for x in ['설계 · 제작 · PLC · FAT · 시운전 일괄 수행', 'ABS · NK · KR · DNV · LR · BV 선급 선박 공급', '해외 7개국 생산라인 제어', 'Schneider Electric 공식 SI 파트너', '혁신프리미어 1000 (2026)', '지능형 제어반 — 제어 + 데이터 수집']) + '</div>'
+        '<div style="margin-top:22px">' + ''.join(f'<span class="pill">{x}</span>' for x in ['설계 · 제작 · PLC · FAT · 시운전 일괄 수행', 'ABS · NK · KR · DNV · LR · BV 선급 선박 공급', '7개국 생산라인 제어', 'Schneider Electric 공식 SI 파트너', '혁신프리미어 1000 (2026)', '지능형 제어반 — 제어 + 데이터 수집']) + '</div>'
         f'<div class="row" style="margin-top:14px"><img class="ph" src="{X("fac_yangsan2.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("svc_mfg1.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("ship_engroom.jpg")}" style="flex:1;height:200px"><img class="ph" src="{X("ref_hmg1.jpg")}" style="flex:1;height:200px;object-position:center top"></div>',
         '생산공장 · 판넬 제작 · 선박 기관실 제어반 · 해외 생산라인 제어반')
 
@@ -200,19 +203,30 @@ HL = dict(
     bog=(X('ref_atlas1.jpg'), 'OEM · COMPRESSOR', 'Atlas Copco · SB선보', 'LNG BOG 압축기 제어시스템'),
     ccus=(X('ref_ccus1.jpg'), 'POWER PLANT', '연료전지 발전소 CCUS', 'BOP 제어시스템 · SK에코플랜트'),
     mastc=(X('ref_mastc.jpg'), 'TEST FACILITY', '해양실증기술센터(MASTC)', '추진모터 드라이브 · 주배전반 · PMS'),
-    servo=(X('ref_bobst1.jpg'), 'MACHINE · SERVO', '밥스트코리아 (BOBST)', '포장기계 특수 기계 제어시스템'),
+    servo=(X('ref_bobst_nologo.jpg'), 'MACHINE · SERVO', '밥스트코리아 (BOBST)', '포장기계 특수 기계 제어시스템'),
     smr=(X('ref_smr.jpg'), 'NUCLEAR · SERVO', '파워엠엔씨 SMR 연료교체기', 'M580 PLC · 서보 3축 · 감시 PC'))
 
 
 def highlights(v):
     t = ''.join(f'<div class="ht"><img src="{e[0]}" style="{e[4] if len(e) > 4 else ""}"><div class="sh"></div><div class="tx"><div class="k">{e[1]}</div><div class="t">{e[2]}</div><div class="d">{e[3]}</div></div></div>' for e in (HL[k] for k in v['hl']))
     return page('Reference Highlights', '국내외 대표 현장에서<br><b>검증된 제어시스템</b>', f'<div class="hl">{t}</div>',
-        '※ 750건 이상의 제어시스템 프로젝트 중 대표 실적 · 상세 내용은 다음 페이지부터 이어집니다.')
+        '※ 750건 이상의 제어시스템 프로젝트 중 대표 실적 · 상세 내용은 다음 페이지부터 이어집니다. 일부 사진은 이해를 돕기 위한 연출 이미지입니다.')
+
+
+# 고객 (로고 대신 글자 · 실적 쪽에 나오는 고객만, 2026.12.05 대외 발송 검토 반영)
+CUSTOMERS = [('현대자동차그룹', '미국 전기차 생산라인'), ('SK E&amp;S', '액화수소충전소'), ('Atlas Copco', 'LNG BOG 압축기'), ('SB선보', 'LNG 운반선 BOG 압축기'),
+             ('KOS · 고려제강', '7개국 생산라인'), ('밥스트코리아 (BOBST)', '포장기계'), ('NTS · Namura · GSI', 'FGSS 신조선'), ('삼성중공업', 'FGSS 시험설비'),
+             ('한국남부발전', '연료전지 CCUS 설비'), ('해양수산부 · KIMST', '친환경 선박 R&amp;D'), ('대한화섬', '자동 도퍼'), ('파워엠엔씨', 'SMR 연료교체기'),
+             ('SK에코플랜트', 'CCUS BOP 제어'), ('KSB', '선박 제어 콘솔'), ('충청남도 · 경상남도', '하이브리드 추진 선박')]
+
+
+def cust_tiles(items, cls=''):
+    return f'<div class="logos ctx{cls}">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in items) + '</div>'
 
 
 def ref_green():
     ships = [(I('p39_04_photo.jpg'), I('p40_06_logo.jpg'), '충청남도', '충남병원선 · G/T 330톤급', ['디젤엔진 + 전기모터 하이브리드 추진', '추진시스템 · 통합제어·감시시스템 공급', '2023년 8월 취항 · 친환경 선박 건조 공로 표창']),
-             (I('p37_04_photo.jpg'), I('p37_06_logo.jpg'), '경상남도', '경남청정호 · G/T 120톤급 환경정화선', ['디젤엔진 + 전기모터 하이브리드 추진', '추진시스템 · 통합제어·감시시스템 공급', '2023년 4월 취항']),
+             (I('p37_04_photo_clean.jpg'), I('p37_06_logo.jpg'), '경상남도', '경남청정호 · G/T 120톤급 환경정화선', ['디젤엔진 + 전기모터 하이브리드 추진', '추진시스템 · 통합제어·감시시스템 공급', '2023년 4월 취항']),
              (I('p36_04_photo.jpg'), I('p36_10_logo.jpg'), '해양수산부 여수지방해양수산청', 'G/T 280톤급 항만청소선', ['디젤 · LNG 엔진 하이브리드 추진', '연료가스공급시스템(FGSS) 제어시스템 공급', 'LNG 연료 선박의 가스 안전 제어'])]
     return page('Major Reference · Green Ship', '친환경 선박 하이브리드 추진,<br><b>통합제어·감시시스템을 공급했습니다</b>',
         '<div class="row">' + ''.join(card(p, t, l, 230, own=(lg, o), badge=b) for (p, lg, o, t, l), b in zip(ships, ['2023 취항', '2023 취항', 'LNG 하이브리드'])).replace('height:230px','height:280px') + '</div>',
@@ -234,8 +248,8 @@ def ref_fgss():
 
 def ref_energy():
     return page('Major Reference · Energy', '수소충전소 · 발전소 · 시험설비,<br><b>에너지 설비 제어를 공급했습니다</b>', '<div class="row">'
-        + card(X('ref_ske_station.jpg'), 'SK E&amp;S 액화수소충전소', ['VFD · PLC · UPS 제어시스템 공급 (2024)', '상용 충전소 운영 실증', '수소 제어·전력 기술 특허 5건'], 300, own=(I('p20_04_logo.jpg'), ''), badge='2024 · 액화수소')
-        + card(X('ref_ccus1.jpg'), '연료전지 발전소 CCUS BOP 제어', ['한국남부발전 연료전지 발전소', '탄소 포집·활용·저장(CCUS) 설비 BOP 제어시스템', 'SK에코플랜트'], 300, own=(I('p21_06_logo.jpg'), ''))
+        + card(X('ref_ske_station.jpg'), 'SK E&amp;S 액화수소충전소', ['VFD · PLC · UPS 제어시스템 공급 (2024)', '상용 액화수소충전소 전원 · 제어 설비'], 300, own=(None, 'SK E&amp;S'), badge='2024 · 액화수소')
+        + card(X('ref_ccus1.jpg'), '연료전지 발전소 CCUS BOP 제어', ['한국남부발전 연료전지 발전소', '탄소 포집·활용·저장(CCUS) 설비 BOP 제어시스템', 'SK에코플랜트'], 300, own=(None, '한국남부발전 · SK에코플랜트'))
         + card(X('ref_mastc.jpg'), '해양실증기술센터(MASTC) 시험설비', ['친환경 선박 추진시스템 시험설비', '400kW급 추진모터 드라이브 · 주배전반 · PMS', '로드뱅크 · 배터리 충방전(DC/DC) · HiL'], 300, own=(None, '한국해양대학교 · 한국선급 · KOMERI'))
         + '</div>')
 
@@ -246,16 +260,16 @@ def ref_plant():
         + card(X('ref_kiswire.jpg'), 'KOS · 고려제강(Kiswire)', ['신선기 · 연선기 · 도금 · 열처리 라인', '한국 · 베트남 · 미국 · 체코 · 헝가리 · 말레이시아 · 중국'], 250, 'PLANT · 7 COUNTRIES')
         + card(X('ref_atlas2.jpg'), 'Atlas Copco', ['LNG 밸류체인용 고성능 BOG 압축기', '제어시스템 엔지니어링 · 글로벌 지원'], 250, 'OEM · COMPRESSOR')
         + card(X('ref_sb_bog.jpg'), 'SB선보', ['LNG 운반선용 BOG 압축기', '제어시스템 설계 · 공급 · 시운전'], 250, 'OEM · COMPRESSOR')
-        + '</div>')
+        + '</div>', '※ 일부 사진은 이해를 돕기 위한 연출 이미지입니다.')
 
 
 def ref_servo():
     return page('Major Reference · Servo &amp; Motion', '다축 서보 · 모션 제어,<br><b>특수기계 제어시스템</b>', '<div class="row">'
-        + card(X('ref_bobst1.jpg'), '밥스트코리아 (BOBST)', ['포장기계', '특수 기계 제어시스템 엔지니어링 · 공급'], 228, 'PACKAGING', spec='서보 · 모션 제어')
+        + card(X('ref_bobst_nologo.jpg'), '밥스트코리아 (BOBST)', ['포장기계', '특수 기계 제어시스템 엔지니어링 · 공급'], 228, 'PACKAGING', spec='서보 · 모션 제어')
         + card(X('ref_doffer2.jpg'), '대한화섬 자동 도퍼', ['섬유 공정 Auto Doffer', 'PLC · HMI 제어시스템'], 228, 'TEXTILE', spec='M340 PLC · 서보 8축(CANopen)<br>ATV312 인버터 2대 · HMI')
         + card(X('ref_smr.jpg'), '파워엠엔씨 SMR 연료교체기', ['소형모듈원자로 연료교체기', 'PLC · 감시 PC 제어시스템'], 228, 'NUCLEAR', spec='M580 PLC · 서보 3축<br>ATV930 인버터 · 감시 PC', pos='center 35%', badge='SMR')
         + card(X('ref_dms.jpg'), 'DMS 고밀도 세정기', ['High Density Cleaner', '분산 제어 · HMI'], 228, 'CLEANER', spec='분산 PLC 5대 · 서보(CANopen)<br>Modbus TCP · HMI')
-        + '</div>', '※ IGis 단열 스페이서(Thermal Plastic Spacer) 생산설비 — M262 모션 컨트롤러 · 서보 13축(Sercos III) · 인버터 2축 제어 · Schneider Electric 플랫폼 기준')
+        + '</div>', '※ IGis 단열 스페이서(Thermal Plastic Spacer) 생산설비 — M262 모션 컨트롤러 · 서보 13축(Sercos III) · 인버터 2축 제어 · Schneider Electric 플랫폼 기준 · 일부 사진은 이해를 돕기 위한 연출 이미지입니다.')
 
 
 REFS = dict(green=ref_green, fgss=ref_fgss, energy=ref_energy, plant=ref_plant, servo=ref_servo)
@@ -284,24 +298,23 @@ def ref_list():
 
 
 def customers():
-    L = [LG(x) for x in ['atlas.svg', 'bobst.svg', 'hhitm.svg', 'sunbo.png', 'oriental.svg', 'hiair.svg', 'nikkiso.svg', 'skens.svg', 'kiswire.svg', 'kos.svg', 'kte.svg', 'wilo.svg']]
-    return page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', '<div class="logos">' + ''.join(f'<div><img src="{x}"></div>' for x in L) + '</div>'
-        '<div class="row six" style="margin-top:20px">' + STATS6 + '</div>')
+    return page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', cust_tiles(CUSTOMERS[:12]) +
+        '<div class=\"row six\" style="margin-top:20px">' + STATS6 + '</div>')
 
 
 # 고객 페이지 하단 타일 6개 (영업용 · 통합본 공통)
 STATS6 = (stat('750<sup>+</sup>', '제어시스템 프로젝트', '선박 · 에너지 · 플랜트<br>특수기계')
-          + stat('7<sup>개국</sup>', '해외 생산라인 공급', '한국 · 베트남 · 미국 · 체코<br>헝가리 · 말레이시아 · 중국')
+          + stat('7<sup>개국</sup>', '생산라인 제어시스템 공급', '한국 · 베트남 · 미국 · 체코<br>헝가리 · 말레이시아 · 중국')
           + stat('6<sup>개</sup>', '선급 선박 공급', 'ABS · NK · KR · DNV · LR · BV<br>중국 · 일본 조선소 신조선')
           + stat('2026', '혁신프리미어 1000', '산업통상자원부 선정', True)
-          + stat('<span style="font-size:26px">수소전문기업</span>', '산업통상자원부 지정', '수소 제어·전력 기술<br>특허 5건 등록', True)
+          + stat('<span style="font-size:26px">수소전문기업</span>', '산업통상자원부 지정', '액화수소충전소 · 수소선박<br>제어시스템 공급', True)
           + stat('<span style="font-size:26px">스마트공장</span>', '공급기업', '스마트공장 지원사업 연계<br>구성안 · 신청 자료 지원', True))
 
 
 def icp():
     gen = '<div class="flow" style="margin-top:8px"><div class="fb"><b>설비 · 센서</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>제어 PLC</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb" style="border:2px dashed #E83E30"><b style="color:#E83E30">별도 게이트웨이 · 산업용 PC</b><span>추가 장비 · 설치 · 관리</span></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>서버</b></div></div>'
     our = ('<div class="flow" style="margin-top:8px"><div class="fb"><b>설비 · 센서</b><span>모터 · 펌프 · 팬</span></div><div class="ar"></div><div class="fb dark" style="flex:1.5"><b>지능형 제어반</b><span>PLC 제어 + 데이터 수집</span></div><div class="ar"></div>'
-           '<div class="fb"><b>MQTT · TLS</b><span>암호화 전송</span></div><div class="ar"></div><div class="fb"><b>DataHub</b><span>클라우드 / 사내 서버</span></div><div class="ar"></div><div class="fb"><b>대시보드 · API</b><span>MES · AI 연동</span></div></div>')
+           '<div class="fb"><b>MQTT · TLS</b><span>암호화 전송</span></div><div class="ar"></div><div class="fb"><b>DataHub</b><span>클라우드 / 사내 서버</span></div><div class="ar"></div><div class="fb"><b>대시보드 · API</b><span>MES · 상위 시스템 연동</span></div></div>')
     pts = ['모터 권선온도 U·V·W', '베어링 온도', '회전속도', '전압 · 전류 · 전력량', '진동', '대기 온습도', '운전 상태신호']
     return page('Intelligent Control Panel', '35년 제어반 기술 위에,<br><b>설비 데이터를 더했습니다</b>', '<div class="row top" style="margin-top:22px"><div style="flex:1">'
         '<p class="lead" style="margin-top:0;font-size:16px">지능형 제어반은 PLC로 설비를 제어하면서 운전 데이터를 함께 수집하고, 별도 수집장비 없이 클라우드나 고객사 서버까지 안전하게 연결합니다. 기존 제어반과 같은 방식으로 설계·제작하며, 필요한 현장에 선택 적용합니다.</p>'
@@ -310,7 +323,7 @@ def icp():
         '<div style="margin-top:16px">' + ''.join(f'<span class="pill">{x}</span>' for x in pts) + '</div>'
         '<div class="grid2" style="margin-top:6px">'
         '<div class="gc"><h3>제어 권한은 현장 PLC에</h3><p>인터록과 최종 제어는 PLC가 보유하고, 서버는 설비를 직접 제어하지 않습니다.</p></div>'
-        '<div class="gc"><h3>표준 데이터 구조 · REST API</h3><p>설비가 늘어나도 같은 구조로 저장하고, MES · AI · 디지털트윈에 바로 연동합니다.</p></div></div></div>'
+        '<div class="gc"><h3>표준 데이터 구조 · REST API</h3><p>설비가 늘어나도 같은 구조로 저장하고, MES · ERP 등 상위 시스템에 연동합니다.</p></div></div></div>'
         f'<div style="width:420px"><img class="ph" src="{X("icp_panel.jpg")}" style="width:420px;height:470px;object-position:center"><div class="cap">펌프실에 설치된 지능형 제어반 · 이해를 돕기 위한 연출 이미지</div></div></div>')
 
 
@@ -327,7 +340,7 @@ def icp2():
         '<div class="box" style="flex:1;padding:16px 20px"><h3 class="s">구축 방식</h3>' + lis(['<b>클라우드형</b> — 별도 서버 없이 빠르게, 여러 현장을 한 화면에서', '<b>온프레미스형</b> — 고객사 서버 · 사내망, 외부 인터넷 없이 운영']) + '</div>'
         '<div class="box" style="flex:1;padding:16px 20px"><h3 class="s">적용 분야</h3>' + lis(['조선·해양 · 수소·에너지 · 제조 · 데이터센터', '펌프 · 송풍기 · 팬 · 압축기 · 컨베이어 · 크레인']) + '</div>'
         '<div class="box navy" style="flex:1;padding:16px 20px"><h3 class="s" style="color:#8FC1FF">단계 도입 · 지원사업</h3>' + lis(['설비 1~2대로 시작해 같은 구조로 확대', '스마트공장 공급기업 — 구성안 · 신청 자료 지원']) + '</div></div>',
-        '※ 기준값 알람은 도입 직후부터 사용합니다. 정상 운전 데이터를 학습하는 AI 이상탐지는 PoC 단계(2026)이며, 실데이터 기반 예지보전으로 고도화할 계획입니다(2027). 구축 기간은 현장 조건에 따라 달라질 수 있습니다.')
+        '※ 기준값 알람은 도입 직후부터 사용합니다. 구축 기간은 현장 조건에 따라 달라질 수 있습니다.')
 
 
 def history():
@@ -345,7 +358,7 @@ def history():
           ('ISO 9001 · 14001 · 45001', '품질 · 환경 · 안전보건 경영시스템', 0), ('기업부설연구소', '친환경기술연구소 · 2020', 0), ('벤처 · 이노비즈 · 메인비즈', '중소벤처기업부 · 2025', 0),
           ('국가대표 혁신기업', '해양수산부 · 2022', 0), ('지역특화 레전드50+', '부산광역시 · 2024', 0), ('전략산업 선도기업', '부산광역시 · 융합부품소재 · 2027', 0),
           ('히든챔피언', '부산광역시 · 2023', 0), ('서비스 강소기업', '부산광역시 · 2023', 0), ('강소기업', '고용노동부 · 2024', 0),
-          ('우수기술기업 T-4', '기술신용평가(TCB) · 2022', 0), ('특허 등록 5건', '특허청 · 액화수소충전소 제어시스템', 0), ('수소동맹 참여기업', '부산광역시 · 2022', 0)]
+          ('우수기술기업 T-4', '기술신용평가(TCB) · 2022', 0), ('산학협력 가족회사', '국립한국해양대학교 · 2024', 0), ('수소동맹 참여기업', '부산광역시 · 2022', 0)]
     tl = '<div class="tl tl2">' + ''.join(f'<div class="r"><div class="y">{y}</div><div class="t">{"<br>".join(t)}</div></div>' for y, t in J) + '</div>'
     g = '<div class="grid3">' + ''.join(f'<div class="gc{" dark" if d else ""}"><h3>{a}</h3><p>{b}</p></div>' for a, b, d in Cs) + '</div>'
     return page('History · Certification', '연혁 · 인증', f'<div class="row top" style="margin-top:20px"><div style="flex:1">{tl}</div><div style="width:600px">{g}</div></div>',

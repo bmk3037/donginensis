@@ -25,7 +25,7 @@ I, X, LG, card, stat, page = bs.I, bs.X, bs.LG, bs.card, bs.stat, bs.page
 def ref_green():   # 영문은 글이 길어 사진 높이를 국문(280)보다 조금 낮춤(250)
     ships = [(I('p39_04_photo.jpg'), I('p40_06_logo.jpg'), 'Chungcheongnam-do', 'Chungnam Hospital Ship · G/T 330 t',
               ['Diesel engine + electric motor hybrid propulsion', 'Propulsion system · integrated control &amp; monitoring', 'In service Aug 2023 · green-ship commendation']),
-             (I('p37_04_photo.jpg'), I('p37_06_logo.jpg'), 'Gyeongsangnam-do', 'Gyeongnam Cheongjeong · G/T 120 t environmental cleanup ship',
+             (I('p37_04_photo_clean.jpg'), I('p37_06_logo.jpg'), 'Gyeongsangnam-do', 'Gyeongnam Cheongjeong · G/T 120 t environmental cleanup ship',
               ['Diesel engine + electric motor hybrid propulsion', 'Propulsion system · integrated control &amp; monitoring', 'In service Apr 2023']),
              (I('p36_04_photo.jpg'), I('p36_10_logo.jpg'), 'Ministry of Oceans and Fisheries, Yeosu', 'Harbor cleaning ship · G/T 280 t',
               ['Diesel · LNG engine hybrid propulsion', 'Fuel gas supply system (FGSS) control system', 'Gas safety control on an LNG-fuelled vessel'])]
@@ -49,8 +49,8 @@ def ref_fgss():
 
 def ref_energy():
     return page('Major Reference · Energy', 'Hydrogen stations, power plants and test facilities:<br><b>control systems for energy facilities</b>', '<div class="row">'
-        + card(X('ref_ske_station.jpg'), 'SK E&amp;S liquid hydrogen station', ['VFD · PLC · UPS control system (2024)', 'Proven in commercial operation', '5 patents on hydrogen control &amp; power'], 280, own=(I('p20_04_logo.jpg'), ''), badge='2024 · Liquid hydrogen')
-        + card(X('ref_ccus1.jpg'), 'Fuel cell plant CCUS BOP control', ['KOSPO fuel cell power plant', 'BOP control for carbon capture (CCUS) facilities', 'SK ecoplant'], 280, own=(I('p21_06_logo.jpg'), ''))
+        + card(X('ref_ske_station.jpg'), 'SK E&amp;S liquid hydrogen station', ['VFD · PLC · UPS control system (2024)', 'Power and control for a commercial liquid hydrogen station'], 280, own=(None, 'SK E&amp;S'), badge='2024 · Liquid hydrogen')
+        + card(X('ref_ccus1.jpg'), 'Fuel cell plant CCUS BOP control', ['KOSPO fuel cell power plant', 'BOP control for carbon capture (CCUS) facilities', 'SK ecoplant'], 280, own=(None, 'KOSPO · SK ecoplant'))
         + card(X('ref_mastc.jpg'), 'MASTC marine test facility', ['Propulsion test facility for green ships', '400 kW propulsion drive · main switchboard · PMS', 'Load bank · battery charge/discharge (DC/DC) · HiL'], 280, own=(None, 'KMOU · Korean Register · KOMERI'))
         + '</div>')
 
@@ -61,16 +61,16 @@ def ref_plant():
         + card(X('ref_kiswire.jpg'), 'KOS · Kiswire', ['Wire drawing · stranding · plating · heat treatment lines', 'Korea · Vietnam · USA · Czechia · Hungary · Malaysia · China'], 250, 'PLANT · 7 COUNTRIES')
         + card(X('ref_atlas2.jpg'), 'Atlas Copco', ['High-performance BOG compressors for the LNG value chain', 'Control system engineering · global support'], 250, 'OEM · COMPRESSOR')
         + card(X('ref_sb_bog.jpg'), 'SB Sunbo', ['BOG compressors for LNG carriers', 'Control system design · supply · commissioning'], 250, 'OEM · COMPRESSOR')
-        + '</div>')
+        + '</div>', '※ Some photos are illustrations.')
 
 
 def ref_servo():
     return page('Major Reference · Servo &amp; Motion', 'Multi-axis servo and motion control,<br><b>control systems for special machines</b>', '<div class="row">'
-        + card(X('ref_bobst1.jpg'), 'BOBST Korea', ['Packaging machinery', 'Special machine control engineering · supply'], 228, 'PACKAGING', spec='Servo · motion control')
+        + card(X('ref_bobst_nologo.jpg'), 'BOBST Korea', ['Packaging machinery', 'Special machine control engineering · supply'], 228, 'PACKAGING', spec='Servo · motion control')
         + card(X('ref_doffer2.jpg'), 'Daehan Synthetic Fiber auto doffer', ['Auto doffer for the textile process', 'PLC · HMI control system'], 228, 'TEXTILE', spec='M340 PLC · 8 servo axes (CANopen)<br>2 × ATV312 drives · HMI')
         + card(X('ref_smr.jpg'), 'Power MnC SMR refueling machine', ['Refueling machine for small modular reactors', 'PLC · monitoring PC control system'], 228, 'NUCLEAR', spec='M580 PLC · 3 servo axes<br>ATV930 drive · monitoring PC', pos='center 35%', badge='SMR')
         + card(X('ref_dms.jpg'), 'DMS high-density cleaner', ['High Density Cleaner', 'Distributed control · HMI'], 228, 'CLEANER', spec='5 distributed PLCs · servo (CANopen)<br>Modbus TCP · HMI')
-        + '</div>', '※ IGis thermal plastic spacer production line: M262 motion controller · 13 servo axes (Sercos III) · 2 drive axes · Schneider Electric platform')
+        + '</div>', '※ IGis thermal plastic spacer production line: M262 motion controller · 13 servo axes (Sercos III) · 2 drive axes · Schneider Electric platform · Some photos are illustrations.')
 
 
 def ref_list():
@@ -97,17 +97,23 @@ def ref_list():
 
 # 고객 페이지 하단 타일 6개 (국문 build_sales.STATS6과 같은 내용)
 STATS6 = (stat('750<sup>+</sup>', 'Control system projects', 'Marine · energy · plant<br>special machines')
-          + stat('7<sup> countries</sup>', 'Overseas production lines', 'Korea · Vietnam · USA · Czechia<br>Hungary · Malaysia · China')
+          + stat('7<sup> countries</sup>', 'Production line control systems', 'Korea · Vietnam · USA · Czechia<br>Hungary · Malaysia · China')
           + stat('6<sup> classes</sup>', 'Class-approved vessels', 'ABS · NK · KR · DNV · LR · BV<br>Newbuilds in China · Japan')
           + stat('2026', 'Innovation Premier 1000', 'Selected by MOTIE', True)
-          + stat('<span style="font-size:18px;line-height:1.2;display:block">Hydrogen Specialized Company</span>', 'Designated by MOTIE', 'Hydrogen control · power tech<br>5 registered patents', True)
+          + stat('<span style="font-size:18px;line-height:1.2;display:block">Hydrogen Specialized Company</span>', 'Designated by MOTIE', 'Control systems for liquid hydrogen stations · hydrogen vessels', True)
           + stat('<span style="font-size:18px;line-height:1.2;display:block">Smart Factory</span>', 'Registered supplier', 'Linked to smart factory programs<br>Proposal · application support', True))
 
 
+# Customers as text tiles (no logos) — only customers that appear on the reference pages (2026.12.05)
+CUSTOMERS = [('Hyundai Motor Group', 'EV plant · USA'), ('SK E&amp;S', 'Liquid hydrogen station'), ('Atlas Copco', 'LNG BOG compressors'), ('SB Sunbo', 'LNG carrier BOG compressors'),
+             ('KOS · Kiswire', 'Lines in 7 countries'), ('BOBST Korea', 'Packaging machinery'), ('NTS · Namura · GSI', 'FGSS newbuilds'), ('Samsung Heavy Industries', 'FGSS test rig'),
+             ('KOSPO', 'Fuel cell CCUS plant'), ('MOF · KIMST', 'Green ship R&amp;D'), ('Daehan Synthetic Fiber', 'Auto doffer'), ('Power MNC', 'SMR refueling machine'),
+             ('SK ecoplant', 'CCUS BOP control'), ('KSB', 'Marine control consoles'), ('Chungnam · Gyeongnam', 'Hybrid propulsion ships')]
+
+
 def customers_profile():
-    L = [LG(x) for x in r.CUSTOMER_LOGOS]
-    return page('Customers', 'Building sites together with<br><b>customers in Korea and abroad</b>', '<div class="logos p5">' + ''.join(f'<div><img src="{x}"></div>' for x in L) + '</div>'
-        '<div class="row six" style="margin-top:20px">' + STATS6 + '</div>')
+    return page('Customers', 'Building sites together with<br><b>customers in Korea and abroad</b>', bs.cust_tiles(CUSTOMERS, ' p5') +
+        '<div class=\"row six\" style="margin-top:20px">' + STATS6 + '</div>')
 
 
 def build():

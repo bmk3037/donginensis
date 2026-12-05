@@ -30,9 +30,8 @@ CUSTOMER_LOGOS = ['atlas.svg', 'bobst.svg', 'hhitm.svg', 'sunbo.png', 'oriental.
 
 
 def customers_profile():
-    L = [bs.LG(x) for x in CUSTOMER_LOGOS]
-    return bs.page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', '<div class="logos p5">' + ''.join(f'<div><img src="{x}"></div>' for x in L) + '</div>'
-        '<div class="row six" style="margin-top:20px">' + bs.STATS6 + '</div>')
+    return bs.page('Customers', '국내외 고객과 함께<br><b>현장을 만들어 왔습니다</b>', bs.cust_tiles(bs.CUSTOMERS, ' p5') +
+        '<div class=\"row six\" style="margin-top:20px">' + bs.STATS6 + '</div>')
 
 
 def build():
