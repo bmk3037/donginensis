@@ -121,7 +121,7 @@ def page2():
 <div class="sec"><h2>6. 샘플 데이터 · 관련 자료</h2><ul>
 <li><b>sample_payload.json</b> — 설비 1대(센서 6종)의 실시간 데이터 예시</li>
 <li><b>sample_timeseries.csv</b> — 펌프 1대, 24시간 · 10분 간격 시계열 예시 (진동 경고 구간 포함)</li>
-<li><b>IT 파트너 제안서 (PDF, 8장)</b> — 역할 분담 · 연결 구조 · 협업 모델 · 진행 절차</li></ul>
+<li><b>IT 파트너 제안서 (8장)</b> — 역할 분담 · 연결 구조 · 협업 모델 · 진행 절차</li></ul>
 <div class="dl">내려받기: donginensis.com/partner.html#dev</div>
 <p class="note">※ 본 문서와 샘플 데이터는 구조 설명을 위한 예시이며, 실제 항목과 값은 현장과 프로젝트에 따라 달라질 수 있습니다.</p>
 <div class="ct">문의 051-862-3668 · dongin@donginmne.com · donginensis.com</div></div>
