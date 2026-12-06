@@ -25,7 +25,7 @@ import pymupdf as fitz
 SITE = B.SITE
 LANG = 'kr'
 PDF = B.PDF[LANG]
-VER = '20261205e'
+VER = '20261206p'
 SC = M.SC                                  # 쪽 좌표 1440×810 → 1920×1080
 
 

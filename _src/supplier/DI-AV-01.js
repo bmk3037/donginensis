@@ -82,7 +82,7 @@ require('./common')({ DOC_NO: 'DI-AV-01', REV: 'Rev.00', TITLE: 'AI바우처 공
         flowBox('설비 · 센서', 'Motor / Pump / Compressor / Fan · 전류 · 전력 · 온도 · 진동 · RPM'),
         arrowRow(),
         flowBox('지능형 제어반 · PLC · DAQ', '실시간 제어 · 데이터 수집 · 엣지 추론'),
-        arrowRow('MQTT / TLS'),
+        arrowRow('MQTT / HTTPS'),
         flowBox('DataHub', '시계열 저장 · 표준화 · Feature 생성'),
         arrowRow(),
         flowBox('AI Engine', '비지도 학습 이상탐지 · Anomaly Score · Health Index', true),
@@ -143,7 +143,7 @@ require('./common')({ DOC_NO: 'DI-AV-01', REV: 'Rev.00', TITLE: 'AI바우처 공
     ], { keyCol: true }),
 
     h1('12. 보안 및 데이터 관리'),
-    half(['설비 제어 권한은 현장 PLC가 유지 (AI는 설비를 직접 제어하지 않음)', 'TLS 암호화 기반 MQTT 전송', '클라우드 또는 고객사 서버 중 저장 위치 선택'],
+    half(['설비 제어 권한은 현장 PLC가 유지 (AI는 설비를 직접 제어하지 않음)', 'TLS 암호화 기반 MQTT·HTTPS 전송', '클라우드 또는 고객사 서버 중 저장 위치 선택'],
       ['수집 데이터와 학습 결과의 소유권은 수요기업에 귀속', '접근 권한 계정별 관리', '네트워크·보안 구성은 현장 환경에 맞춰 설계']),
 
     h1('13. 유지보수 및 모델 관리'),

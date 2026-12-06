@@ -15,11 +15,11 @@ CMP = {
  'ko': dict(cols=['현장 설비', '제어', '데이터 수집', '서버'], old='일반적인 구성', old2='PLC + 별도 수집장비', new='지능형 제어반', new2='동인엔시스',
             o=['설비 · 센서', '제어 PLC', '별도 게이트웨이', '클라우드'], gw2='추가 장비 · 설치 · 관리', same='그대로',
             merge='둘을 하나로', panel='지능형 제어반', chips=['설비 제어', '운전 데이터 수집'], cloud='클라우드 · 사내 서버', cloud2='DataHub · API 연동',
-            n_old='2대', n_old2='현장 장비', n_new='1면', n_new2='현장 장비', nogw='별도 수집장비 없음', lc='제어 신호', ld='데이터 흐름', mq='MQTT · TLS'),
+            n_old='2대', n_old2='현장 장비', n_new='1면', n_new2='현장 장비', nogw='별도 수집장비 없음', lc='제어 신호', ld='데이터 흐름', mq='MQTT · HTTPS'),
  'en': dict(cols=['Field', 'Control', 'Data collection', 'Server'], old='Typical setup', old2='PLC + extra gateway', new='Intelligent panel', new2='DONG-IN ENSIS',
             o=['Equipment', 'Control PLC', 'Separate gateway', 'Cloud'], gw2='Extra box · upkeep', same='Unchanged',
             merge='Two become one', panel='Intelligent Control Panel', chips=['Equipment control', 'Data collection'], cloud='Cloud · server', cloud2='DataHub · API',
-            n_old='2', n_old2='devices on site', n_new='1', n_new2='panel on site', nogw='No extra gateway', lc='Control signal', ld='Data flow', mq='MQTT/TLS'),
+            n_old='2', n_old2='devices on site', n_new='1', n_new2='panel on site', nogw='No extra gateway', lc='Control signal', ld='Data flow', mq='MQTT · HTTPS'),
 }
 
 
@@ -65,7 +65,7 @@ def cmp_pc(lang, k='cmpp'):
     # 선: 제어 신호(점선, 왼쪽으로) · 데이터(실선, 오른쪽으로)
     out += (f'<line x1="376" y1="278" x2="336" y2="278" stroke="{NAVY}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#{k}n)"/>'
             f'<line x1="334" y1="302" x2="374" y2="302" stroke="{BLUE}" stroke-width="2" marker-end="url(#{k}b)"/>'
-            f'<line x1="724" y1="290" x2="774" y2="290" stroke="{BLUE}" stroke-width="2" marker-end="url(#{k}b)"/>' + T(749, 280, L['mq'], 9.5, 700, BLUE))
+            f'<line x1="724" y1="290" x2="774" y2="290" stroke="{BLUE}" stroke-width="2" marker-end="url(#{k}b)"/>' + T(749, 268, L['mq'].split(' · ')[0], 9.5, 700, BLUE) + T(749, 280, L['mq'].split(' · ')[-1], 9.5, 700, BLUE))
     out += (f'<rect x="575" y="346" width="150" height="26" rx="13" fill="#E6F5EC"/>'
             f'<path d="M589 359 l4 4 l8 -8" fill="none" stroke="#1E7A48" stroke-width="2"/>' + T(658, 363.5, L['nogw'], 11.5, 800, '#1E7A48'))
     # 오른쪽 숫자

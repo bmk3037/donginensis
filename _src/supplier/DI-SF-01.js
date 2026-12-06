@@ -82,7 +82,7 @@ require('./common')({ DOC_NO: 'DI-SF-01', REV: 'Rev.00', TITLE: '스마트공장
     h2('Level 2. OT Connectivity'),
     p('산업설비와 데이터 플랫폼을 연결한다.'),
     table([2400, W - 2400], null, [
-      ['지원 통신', 'Modbus TCP, Modbus RTU, MQTT, OPC UA, Ethernet 기반 산업통신'],
+      ['지원 통신', 'Modbus TCP, Modbus RTU, MQTT, HTTPS, Ethernet 기반 산업통신'],
       ['신규설비', [chain(['PLC', 'MQTT', 'DataHub'])]],
       ['기존설비', [chain(['PLC / Legacy Equipment', 'Gateway', 'MQTT', 'DataHub'])]],
     ], { keyCol: true }),
@@ -121,7 +121,7 @@ require('./common')({ DOC_NO: 'DI-SF-01', REV: 'Rev.00', TITLE: '스마트공장
         flowBox('제조설비', 'Motor / Pump / Compressor / Production Equipment'),
         arrowRow(),
         flowBox('제어·계측', 'PLC / VFD / EOCR / Sensor'),
-        arrowRow('Modbus TCP / MQTT / OPC UA'),
+        arrowRow('Modbus TCP / MQTT / HTTPS'),
         flowBox('OT Connectivity', null, true),
         arrowRow(),
         flowBox('Energient Industrial DataHub', '수집 → 정제 → 표준화 → 저장 → 데이터 품질관리', true),

@@ -56,7 +56,7 @@ require('./common')({ DOC_NO: 'DI-DS-01', REV: 'Rev.00', TITLE: '산업설비 OT
     table([2400, W - 2400], ['구분', '항목'], [
       ['제어기기', 'PLC, VFD, EOCR, HMI, 계측기'],
       ['센서 데이터', '전류, 전압, 전력, 회전수(RPM), 온도, 압력, 진동, 운전상태, Alarm/Event, 운전시간'],
-      ['주요 통신', 'Modbus TCP/RTU, MQTT, OPC UA, Ethernet 기반 산업통신'],
+      ['주요 통신', 'Modbus TCP/RTU, MQTT, HTTPS, Ethernet 기반 산업통신'],
     ], { keyCol: true }),
   
     h1('5. 서비스 수행범위'),
@@ -123,7 +123,7 @@ require('./common')({ DOC_NO: 'DI-DS-01', REV: 'Rev.00', TITLE: '산업설비 OT
       width: { size: 6400, type: WidthType.DXA }, columnWidths: [6400], alignment: AlignmentType.CENTER,
       rows: [
         flowBox('산업설비', 'PLC / VFD / EOCR / Sensor'),
-        arrowRow('Modbus TCP / MQTT / OPC UA'),
+        arrowRow('Modbus TCP / MQTT / HTTPS'),
         flowBox('DONG-IN ENSIS OT Data Engineering', '수집 → 정제 → 가공 → Tag Mapping → 표준화 → 품질검증', true),
         arrowRow(),
         flowBox('Energient Industrial DataHub', 'Database / REST API'),

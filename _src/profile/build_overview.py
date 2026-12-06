@@ -69,9 +69,9 @@ def diagram():
             '<div class="rw"><div class="bx"><b>설비 · 센서</b><span>모터 · 펌프 · 인버터 · 온도 · 진동 · 전력</span></div><div class="ar"></div>'
             '<div class="bx dk" style="flex:1.3"><b>지능형 제어반</b><span>PLC 실시간 제어 + 데이터 수집 · 단절 시 보관 · 재전송</span></div></div>'
             '<div class="rw"><div class="bx"><b>기존 · 타사 PLC</b><span>미쓰비시 · LS · 지멘스 등 설치된 설비</span></div><div class="ar"></div>'
-            '<div class="bx ds" style="flex:1.3"><b>읽기 전용 연동</b><span>OPC UA → Modbus TCP → 전용 프로토콜(게이트웨이)</span></div></div>'
+            '<div class="bx ds" style="flex:1.3"><b>읽기 전용 연동</b><span>Modbus TCP → 전용 프로토콜(게이트웨이)</span></div></div>'
             '<div class="cap">※ 신규 설비는 별도 게이트웨이 · 산업용 PC 없이 직접 연결 · 인터록과 최종 제어는 현장 PLC 보유</div></div>'
-            '<div class="arl"><span>MQTT · TLS</span><div class="ar"></div><span style="color:#5A6577;font-weight:600">암호화 전송</span></div>'
+            '<div class="arl"><span>MQTT·HTTPS</span><div class="ar"></div><span style="color:#5A6577;font-weight:600">암호화 전송</span></div>'
             '<div class="hub"><div class="bx rd"><b>DataHub</b><span>표준 구조 · 시계열 저장<br>클라우드 / 고객사 서버</span></div></div>'
             '<div class="arl b"><span>REST API</span><div class="ar"></div><span>WebSocket</span></div>'
             '<div class="pan it"><div class="lb">클라우드 · 연동 (IT)</div>'
@@ -87,9 +87,9 @@ def page1():
 <p class="lead">이 문서는 지능형 제어반이 수집한 설비 데이터를 귀사 플랫폼(MES · AI · 디지털트윈 등)과 연동할 때의 구조와 방식을 소개합니다. 필드 이름 · 갱신 주기 · 인증 방식 등 세부 규격은 기술 미팅(필요 시 NDA)에서 프로젝트별로 협의해 제공합니다.</p>
 <div class="sec"><h2>1. 연결 구조</h2>{diagram()}
 <ul>
-<li>지능형 제어반의 PLC가 설비를 제어하면서 운전 데이터를 수집하고, MQTT 방식으로 클라우드 · 고객사 서버에 전송합니다. 통신 구간은 TLS로 암호화됩니다.</li>
+<li>지능형 제어반의 PLC가 설비를 제어하면서 운전 데이터를 수집하고, MQTT·HTTPS로 클라우드 · 고객사 서버에 전송합니다. 통신 구간은 TLS로 암호화됩니다.</li>
 <li><b>신규 설비</b>는 별도 수집 게이트웨이나 산업용 PC 없이 직접 연결합니다.</li>
-<li><b>기존 · 타사 PLC</b>(미쓰비시 · LS · 지멘스 등)는 데이터를 읽기만 하며, OPC UA → Modbus TCP → 제조사 전용 프로토콜(게이트웨이) 순으로 현장에 맞는 방식을 정합니다. 기종과 통신 방식은 현장 분석에서 확인해 프로젝트별로 제안합니다.</li>
+<li><b>기존 · 타사 PLC</b>(미쓰비시 · LS · 지멘스 등)는 데이터를 읽기만 하며, Modbus TCP 또는 제조사 전용 프로토콜(게이트웨이) 중 현장에 맞는 방식을 정합니다. 기종과 통신 방식은 현장 분석에서 확인해 프로젝트별로 제안합니다.</li>
 <li>서버는 설비를 직접 제어하지 않으며, 인터록과 최종 제어 권한은 현장 PLC가 보유합니다.</li>
 <li><b>통신 단절 시</b>에도 설비 제어는 현장 PLC가 계속합니다. 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 오래된 순서대로 자동 재전송하며, 측정 시각은 현장에서 기록하고 메시지마다 순번을 붙여 서버에서 중복과 누락을 가려냅니다.</li>
 <li><b>구축 방식</b>: 클라우드형(동인엔시스 클라우드) 또는 온프레미스형(고객사 서버 · 사내망에 DataHub · 대시보드 설치) 중 선택할 수 있으며, 두 방식 모두 같은 데이터 구조와 API로 제공됩니다.</li>
@@ -110,7 +110,7 @@ def page2():
 {tbl([('방식', '90px'), ('용도', '70px'), ('내용', None)], [('REST API', '조회', '설비 · 센서 목록, 최신값, 기간별 이력, 알람 이력 조회'), ('WebSocket', '실시간', '측정값 · 상태 변경을 실시간으로 수신'), ('파일(CSV)', '일괄 확인', '기간별 이력 내보내기 (테스트 · 분석용)')], kcol=False)}
 <p class="note">※ 엔드포인트 주소, 인증 방식(API Key 등), 호출 한도, 갱신 주기는 기술 미팅에서 협의합니다. MQTT 토픽 구조 · 메시지 형식 · 표준 Tag 이름 규칙을 정한 동인엔시스 OT 데이터 규격(버전 관리)은 NDA 체결 후 제공합니다.</p></div>
 <div class="sec"><h2>4. 보안</h2><ul>
-<li>현장–클라우드 구간 TLS 암호화 통신 (MQTT)</li>
+<li>현장–클라우드 구간 TLS 암호화 통신 (MQTT · HTTPS)</li>
 <li>제어 권한은 현장 PLC에 유지 — 클라우드에서 설비를 직접 제어하지 않음</li>
 <li>현장 통신 환경에 따라 LTE 회선으로 사내망과 분리 구성 가능</li>
 <li>온프레미스형은 외부 인터넷 연결 없이 고객사 사내망 안에서 운영 가능 (서버는 고객사 보유 서버 활용 또는 동인엔시스 공급)</li>

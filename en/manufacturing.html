@@ -163,12 +163,12 @@
     </div>
     <div class="secnet rv" aria-label="Network diagram">
       <div class="zone"><span class="zt">Customer site</span><div class="nodes"><div class="nd">Machines · sensors</div><div class="ar">→</div><div class="nd key">Intelligent Control Panel<small>PLC control · data collection</small></div></div></div>
-      <div class="link"><b>MQTT · TLS</b><span>Encrypted</span></div>
+      <div class="link"><b>MQTT · HTTPS</b><span>Encrypted</span></div>
       <div class="zone"><span class="zt">Cloud or your own server</span><div class="nodes"><div class="nd key">DataHub<small>Storage · management</small></div><div class="ar">→</div><div class="nd">Dashboard · API<small>Customer · partner systems</small></div></div></div>
     </div>
     <ul class="api-points sec-points rv">
       <li><i>01</i><b>Control stays on site</b><span>Interlocks and final control remain with the on-site PLC; the server never controls machines directly.</span></li>
-      <li><i>02</i><b>Encrypted transfer</b><span>MQTT traffic between site and cloud (or your own server) is encrypted with TLS.</span></li>
+      <li><i>02</i><b>Encrypted transfer</b><span>MQTT and HTTPS traffic between site and cloud (or your own server) is encrypted with TLS.</span></li>
       <li><i>03</i><b>No external network required</b><span>The on-premise option runs on your own server with no external internet connection; the cloud option can use LTE, separate from your plant network.</span></li>
       <li><i>04</i><b>Access and data use</b><span>User accounts, permissions, data use and retention are defined in the project contract.</span></li>
     </ul>

@@ -76,14 +76,14 @@ def roles():
 def connect():
     flow = ('<div class="flow" style="margin-top:6px"><div class="fb"><b>설비 · 센서</b><span>모터 · 펌프 · 팬 · 압축기</span></div><div class="ar"></div>'
             '<div class="fb dark" style="flex:1.4"><b>지능형 제어반</b><span>PLC 실시간 제어 + 데이터 수집</span></div><div class="ar"></div>'
-            '<div class="fb red"><b>MQTT · TLS</b><span>암호화 전송</span></div><div class="ar"></div>'
+            '<div class="fb red"><b>MQTT · HTTPS</b><span>암호화 전송</span></div><div class="ar"></div>'
             '<div class="fb"><b>DataHub</b><span>표준 구조 · 시계열 저장</span></div><div class="ar"></div>'
             '<div class="fb"><b>REST API · WebSocket</b><span>귀사 MES · AI · 디지털트윈</span></div></div>')
     return page('How It Connects', '설비에서 귀사 플랫폼까지,<br><b>끊김 없이 연결합니다</b>',
         '<p class="lead">신규 설비는 지능형 제어반의 PLC가 데이터를 바로 보내고, 이미 설치된 설비도 같은 데이터 구조로 들어옵니다.</p>' + flow +
         '<div class="row" style="margin-top:22px">'
         '<div class="box" style="flex:1"><div class="tag">NEW EQUIPMENT</div><h3>신규 설비 — 게이트웨이 없이</h3>' + lis(['지능형 제어반의 PLC가 제어하면서 운전 데이터를 수집', 'MQTT로 클라우드 · 고객사 서버에 직접 전송', '수집장비 · 산업용 PC 추가 없음']) + '</div>'
-        '<div class="box" style="flex:1"><div class="tag">EXISTING · 3RD-PARTY PLC</div><h3>기존 · 타사 PLC — 읽기 전용 연결</h3>' + lis(['미쓰비시 · LS · 지멘스 등 이미 설치된 PLC는 데이터를 읽기만 함', 'OPC UA → Modbus TCP → 제조사 전용 프로토콜(게이트웨이) 순으로 선택', '기종 · 통신 방식은 현장 분석에서 확인해 프로젝트별 제안']) + '</div>'
+        '<div class="box" style="flex:1"><div class="tag">EXISTING · 3RD-PARTY PLC</div><h3>기존 · 타사 PLC — 읽기 전용 연결</h3>' + lis(['미쓰비시 · LS · 지멘스 등 이미 설치된 PLC는 데이터를 읽기만 함', 'Modbus TCP 또는 제조사 전용 프로토콜(게이트웨이) 순으로 선택', '기종 · 통신 방식은 현장 분석에서 확인해 프로젝트별 제안']) + '</div>'
         '<div class="box navy" style="flex:1"><div class="tag">SECURITY</div><h3>보안과 구축 방식</h3>' + lis(['현장 – 서버 구간 TLS 암호화', '클라우드형 또는 온프레미스형(고객사 서버 · 사내망)', '네트워크 구성은 고객사 보안 정책에 맞춰 협의']) + '</div></div>'
         '<div style="margin-top:18px;font-size:13px;font-weight:700;color:#8A94A6">참고 — 일반적인 데이터 수집 구성 (업체 여러 곳이 나눠 맡는 구조)</div>'
         '<div class="flow" style="margin-top:6px"><div class="fb"><b>설비 · 센서</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>제어 PLC</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb" style="border:2px dashed #E83E30"><b style="color:#E83E30">별도 게이트웨이 · 산업용 PC</b><span>추가 장비 · 설치 · 관리 지점</span></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>SCADA · 서버</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>귀사 플랫폼</b></div></div>')

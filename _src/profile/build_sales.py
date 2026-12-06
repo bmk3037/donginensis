@@ -327,7 +327,7 @@ STATS6 = (stat('750<sup>+</sup>', '제어시스템 프로젝트', '선박 · 에
 def icp():
     gen = '<div class="flow" style="margin-top:8px"><div class="fb"><b>설비 · 센서</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>제어 PLC</b></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb" style="border:2px dashed #E83E30"><b style="color:#E83E30">별도 게이트웨이 · 산업용 PC</b><span>추가 장비 · 설치 · 관리</span></div><div class="ar" style="border-left-color:#B8C2D0"></div><div class="fb"><b>서버</b></div></div>'
     our = ('<div class="flow" style="margin-top:8px"><div class="fb"><b>설비 · 센서</b><span>모터 · 펌프 · 팬</span></div><div class="ar"></div><div class="fb dark" style="flex:1.5"><b>지능형 제어반</b><span>PLC 제어 + 데이터 수집</span></div><div class="ar"></div>'
-           '<div class="fb"><b>MQTT · TLS</b><span>암호화 전송</span></div><div class="ar"></div><div class="fb"><b>DataHub</b><span>클라우드 / 사내 서버</span></div><div class="ar"></div><div class="fb"><b>대시보드 · API</b><span>MES · 상위 시스템 연동</span></div></div>')
+           '<div class="fb"><b>MQTT · HTTPS</b><span>암호화 전송</span></div><div class="ar"></div><div class="fb"><b>DataHub</b><span>클라우드 / 사내 서버</span></div><div class="ar"></div><div class="fb"><b>대시보드 · API</b><span>MES · 상위 시스템 연동</span></div></div>')
     pts = ['모터 권선온도 U·V·W', '베어링 온도', '회전속도', '전압 · 전류 · 전력량', '진동', '대기 온습도', '운전 상태신호']
     return page('Intelligent Control Panel', '35년 제어반 기술 위에,<br><b>설비 데이터를 더했습니다</b>', '<div class="row top" style="margin-top:22px"><div style="flex:1">'
         '<p class="lead" style="margin-top:0;font-size:16px">지능형 제어반은 PLC로 설비를 제어하면서 운전 데이터를 함께 수집하고, 별도 수집장비 없이 클라우드나 고객사 서버까지 안전하게 연결합니다. 기존 제어반과 같은 방식으로 설계·제작하며, 필요한 현장에 선택 적용합니다.</p>'
@@ -342,7 +342,7 @@ def icp():
 
 def icp2():
     steps = [('STEP 1 · 1주', '현장 분석', '대상 설비 · 기존 제어반 · 수집 포인트 확인'), ('STEP 2 · 5주', '제어반 제작', '설계 · 제작 · 배선 · PLC 프로그램 · 공장검사'),
-             ('STEP 3 · 2주', '서버 구성', 'MQTT/TLS 연결 · DataHub · 대시보드 설정'), ('STEP 4 · 2~4주', '시운전 · 안정화', '현장 시운전 · 알람 기준 설정 · 운영 교육')]
+             ('STEP 3 · 2주', '서버 구성', 'MQTT·HTTPS · DataHub · 대시보드 설정'), ('STEP 4 · 2~4주', '시운전 · 안정화', '현장 시운전 · 알람 기준 설정 · 운영 교육')]
     st = ''.join(f'<div class="fb" style="text-align:left;padding:14px 16px"><span style="color:#E83E30;font-weight:800;font-size:12px">{a}</span><b style="font-size:16px;margin:3px 0 4px">{b}</b><span style="font-size:12.5px;line-height:1.45;display:block">{c}</span></div>' + ('<div class="ar"></div>' if i < 3 else '') for i, (a, b, c) in enumerate(steps))
     return page('Intelligent Control Panel · 도입', '제어반 교체만으로<br><b>데이터 기반 설비 관리를 시작합니다</b>',
         '<div class="row" style="margin-top:24px">' + figstat('record', '24<sup>h</sup>', '설비 상태 기록', '온도 · 전류 · 진동을 자동 수집해 이력으로 보관')

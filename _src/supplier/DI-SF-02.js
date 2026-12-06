@@ -118,7 +118,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
     p('● 포함   △ 부분 포함 또는 선택   — 미포함'),
     cmpTable([
       ['PLC 데이터 수집', 'PLC·VFD·EOCR·센서의 운전 데이터 자동 수집', 'O', 'O', 'O'],
-      ['Multi-Vendor 수집', '제조사가 다른 PLC·기기 공통 수집 (Modbus·MQTT·OPC UA)', 'D', 'O', 'O'],
+      ['Multi-Vendor 수집', '제조사가 다른 PLC·기기 공통 수집 (Modbus·MQTT·HTTPS)', 'D', 'O', 'O'],
       ['기존 설비 Gateway 연동', 'Legacy 설비를 Gateway로 연결', 'D', 'O', 'O'],
       ['설비 Monitoring', '설비 운전상태·실시간 Trend 화면', 'O', 'O', 'O'],
       ['Historical Data', '운전 데이터 시계열 저장·과거 조회', 'O', 'O', 'O'],
@@ -187,7 +187,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
       target: '스마트공장 고도화 제조기업. 설비 데이터가 일부 수집되고 있으나 제조사별 Tag·단위·통신이 달라 통합·활용이 어렵고, MES·ERP·품질 시스템과 연계가 필요한 현장.',
       precond: ['대상 설비·라인의 PLC 및 데이터 Source 목록 확정 가능', '연계 대상 MES·ERP 등 상위 시스템과 인터페이스 협의 가능', '고객 서버 또는 클라우드 중 DataHub 설치 위치 결정'],
       goal: ['설비·제조사별로 다른 데이터를 공통 데이터 구조로 표준화', 'DataHub에서 수집·정제·표준화·저장·품질관리 일원화', 'REST API로 MES·ERP·고객 시스템에 표준 데이터 제공', 'AI·Digital Twin이 사용할 수 있는 제조데이터 자산 확보'],
-      incl: ['Basic 전체 범위', 'Multi-Vendor OT 데이터 자동수집 (Modbus TCP/RTU·MQTT·OPC UA)', '기존 설비 Gateway 연동', 'Tag Mapping·표준 Tag Dictionary·표준 데이터 구조', 'Energient Industrial DataHub 구축', 'PWA Dashboard (PC·Tablet·Mobile)', 'REST API 제공 및 MES/ERP 연계 1종', '데이터 품질관리 (수집률·누락률·정합성)', '관리자 교육'],
+      incl: ['Basic 전체 범위', 'Multi-Vendor OT 데이터 자동수집 (Modbus TCP/RTU·MQTT·HTTPS)', '기존 설비 Gateway 연동', 'Tag Mapping·표준 Tag Dictionary·표준 데이터 구조', 'Energient Industrial DataHub 구축', 'PWA Dashboard (PC·Tablet·Mobile)', 'REST API 제공 및 MES/ERP 연계 1종', '데이터 품질관리 (수집률·누락률·정합성)', '관리자 교육'],
       excl: ['Feature Engineering·AI 이상감지', 'Condition Monitoring·Health Index', 'Digital Twin 연계 (데이터 제공 범위는 협의)', 'MES/ERP 자체 개발·개조', 'PLC·센서·제어반 하드웨어, 현장 공사', '클라우드 사용료'],
       comp: [
         ['현장 (Level 1·2)', '신규 설비: PLC → MQTT 직접 전송 · 기존 설비: Gateway → MQTT · 통신 2종 이상 혼용'],
@@ -202,7 +202,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
       steps: [
         ['STEP 1 현장진단', '수행', '공정·설비·PLC·네트워크 현황, 데이터 활용목적·KPI 정의'],
         ['STEP 2 To-Be 설계', '수행', 'Architecture, 수집범위, Tag List, 통신 설계, 데이터 표준 정의'],
-        ['STEP 3 설비연동', '수행', 'PLC·VFD·Sensor·Gateway 연결, MQTT/Modbus/OPC UA 연계'],
+        ['STEP 3 설비연동', '수행', 'PLC·VFD·Sensor·Gateway 연결, MQTT/Modbus/HTTPS 연계'],
         ['STEP 4 DataHub 구축', '수행', 'DataHub 구축, Tag Mapping, 표준화, Historical Data 관리'],
         ['STEP 5 Visualization', '수행', 'PWA Dashboard, Trend, Monitoring, Alarm/Event'],
         ['STEP 6 AI 활용', '미수행', '— (AI Advanced에서 수행)'],
