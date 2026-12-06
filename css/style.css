@@ -1217,3 +1217,12 @@ html[lang="en"] .hsns{display:none}
 .sfig a{cursor:pointer}.sfig a:hover rect{stroke:var(--blue)}
 .arch .sfig{margin:32px 0 8px;border:0}
 @media (max-width:760px){.sfig{padding:18px 14px 16px;margin-top:28px}.sfig .sf-pc{display:none}.sfig .sf-m{display:block}}
+
+/* 카드 안 두 번째 링크 (2026-12-06) */
+.cat2{position:relative}
+.cat2 .cat-lk::after{content:"";position:absolute;inset:0;z-index:1}
+.cat2 .more-row{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.cat2 .more-row .more{margin-top:0}
+.cat2 .more-b{position:relative;z-index:2;font-size:13.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:20px;padding:4px 12px;transition:background .2s,color .2s}
+.cat2 .more-b:hover{background:var(--blue);color:#fff}
+@media (max-width:600px){.cat2{flex-direction:row}.cat2 .ci{flex:none;width:36%;aspect-ratio:auto}.cat2 .cb{padding:14px 16px}.cat2 h3{font-size:18px;margin:3px 0}.cat2 p{font-size:14px}.cat2 ul{display:none}.cat2 .more-row{margin-top:8px;gap:6px 10px}.cat2 .more-row .more{font-size:13.5px}.cat2 .more-b{font-size:12.5px;padding:3px 10px}}
