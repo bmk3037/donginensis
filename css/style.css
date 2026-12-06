@@ -1226,3 +1226,19 @@ html[lang="en"] .hsns{display:none}
 .cat2 .more-b{position:relative;z-index:2;font-size:13.5px;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:20px;padding:4px 12px;transition:background .2s,color .2s}
 .cat2 .more-b:hover{background:var(--blue);color:#fff}
 @media (max-width:600px){.cat2{flex-direction:row}.cat2 .ci{flex:none;width:36%;aspect-ratio:auto}.cat2 .cb{padding:14px 16px}.cat2 h3{font-size:18px;margin:3px 0}.cat2 p{font-size:14px}.cat2 ul{display:none}.cat2 .more-row{margin-top:8px;gap:6px 10px}.cat2 .more-row .more{font-size:13.5px}.cat2 .more-b{font-size:12.5px;padding:3px 10px}}
+
+/* 파트너 · 데이터 섹션: 페인포인트와 같은 밝은 카드 디자인 */
+.sec.data-sec{background:var(--bg2)}
+.data-sec .sfig{margin:36px 0 0;border-radius:10px}
+.data-sec .api-wrap{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;align-items:stretch}
+.data-sec .dpts{margin-top:0}
+.data-sec .dpts .pain{align-items:flex-start;gap:16px;padding:20px 22px}
+.data-sec .pain .num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;font-weight:800}
+.data-sec .pain b{display:block;font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.data-sec .pain span{display:block;font-size:14.5px;line-height:1.6;color:var(--sub);font-weight:400}
+.data-sec .pain code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--blue-d);background:var(--blue-l);padding:1px 6px;border-radius:4px}
+.data-sec .api-box{box-shadow:none;border:1px solid var(--line);border-radius:10px;padding:22px 26px;font-size:clamp(12px,1.15vw,13.5px)}
+.data-sec .api-box .c{display:block;font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:15px;font-weight:800;color:var(--blue);margin-bottom:12px}
+.data-sec .api-box .w{color:#B87800}
+.data-sec .api-note{color:var(--sub)}
+@media (max-width:1000px){.data-sec .dpts{grid-template-columns:minmax(0,1fr)}}
