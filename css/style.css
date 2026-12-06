@@ -1273,3 +1273,8 @@ html[lang="en"] .hsns{display:none}
 .dk-c{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:800;color:#8A5A00}
 .dk-m{font-size:13px;color:var(--sub)}
 @media (max-width:760px){.dk-h{flex-wrap:wrap;gap:10px 12px}.dk-ic{width:42px;height:42px}.dk-ic svg{width:42px;height:42px}.dk-tt{flex:1 1 calc(100% - 120px)}.dk-st{padding:5px 12px;font-size:13px}.dk-th .lg{display:none}.dk-th .sh{display:inline}.dk-tt b{font-size:18px}.dk-s p span{display:none}.dk-g{grid-template-columns:1fr 1fr;gap:8px}.dk-t{padding:12px}.dk-th span{font-size:13px}.dk-t em{font-size:12px}.dk-t b{font-size:22px}.dk-t b small{font-size:13px}.dk-c{font-size:14px;align-items:flex-start}}
+
+/* 파트너 · 협업 절차 단계별 결과 */
+.proc-item:has(.proc-get){display:flex;flex-direction:column}.proc-item:has(.proc-get) p:not(.proc-get){margin-bottom:14px}
+.proc-item .proc-get{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:700;color:var(--blue)}
+.proc-sum a{font-weight:700;color:var(--blue);margin-left:4px}
