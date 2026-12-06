@@ -235,8 +235,7 @@ def d_patent(L, k):
             + f'<rect x="222" y="24" width="84" height="104" rx="4" fill="#fff" stroke="{INK}" stroke-width="2"/>' + T(264, 54, L['pat'], 13, 800, NAVY)
             + ''.join(f'<line x1="234" y1="{70 + i * 11}" x2="{294 - (i % 2) * 16}" y2="{70 + i * 11}" stroke="{LINE}" stroke-width="2"/>' for i in range(3))
             + f'<circle cx="290" cy="110" r="9" fill="{RED}"/>'
-            + f'<rect x="204" y="140" width="66" height="22" rx="11" fill="{NAVY}"/>' + T(237, 155, L['g'], 10.5, 700, '#fff')
-            + f'<rect x="276" y="140" width="66" height="22" rx="11" fill="{LIGHT}"/>' + T(309, 155, L['f'], 10.5, 700, BLUE)
+            + f'<rect x="228" y="140" width="90" height="22" rx="11" fill="{NAVY}"/>' + T(273, 155, L['g'], 10.5, 700, '#fff')
             + T(273, 182, L['tech'], 10, 600, SUB))
 
 
@@ -276,8 +275,8 @@ TX = {
           'en': dict(ai='AI decision', ai2='Best setpoint', plc2='Control + data', eq='Equipment', run='Run', data='Data', set='Setpoint')},
  'station': {'ko': dict(sys='제어시스템', chips=['VFD 인버터', 'PLC 제어', 'UPS 비상전원'], st='상용 액화수소충전소', op='공급 · 운영 실증'),
              'en': dict(sys='Control system', chips=['VFD drives', 'PLC control', 'UPS backup'], st='Commercial LH2 station', op='Supplied · in operation')},
- 'patent': {'ko': dict(ship='수소 인프라 · 선박', ship2='해수부 실증 과제', pat='특허', g='등록 2건', f='출원 3건', tech='제어 · 전력 · 안전'),
-            'en': dict(ship='H2 infra · vessels', ship2='National R&D', pat='PATENT', g='2 granted', f='3 filed', tech='Control · power · safety')},
+ 'patent': {'ko': dict(ship='수소 인프라 · 선박', ship2='해수부 실증 과제', pat='특허', g='등록 5건', tech='제어 · 전력 · 안전'),
+            'en': dict(ship='H2 infra · vessels', ship2='National R&D', pat='PATENT', g='5 granted', tech='Control · power · safety')},
  'lng': {'ko': dict(know='제어 경험', pw=84, l1='선박 LNG FGSS', l2='BOG 압축기 제어', r1='수소 설비', r2='충전소 · 선박'),
          'en': dict(know='Know-how', pw=84, l1='Marine LNG FGSS', l2='BOG compressors', r1='Hydrogen systems', r2='Stations · vessels')},
 }
@@ -410,8 +409,8 @@ TX.update({
          'en': dict(fabs=['Yangsan 1', 'Yangsan 2', 'Gijang'], fat='Dedicated FAT test line', ce='Built to CE · UL standards')},
  'field': {'ko': dict(safe='높은 안전 기준', sites=['액화수소충전소', 'FGSS 시험설비', '친환경 선박']),
            'en': dict(safe='Strict safety', sites=['LH2 stations', 'FGSS test rigs', 'Green ships'])},
- 'rnd': {'ko': dict(lab='친환경기술연구소', lab2='데이터 · 예측제어', p1='특허 등록 2 · 출원 3', p1w=128, p2='해수부 과제', p3='한국해양대 공동연구', p3w=136),
-         'en': dict(lab='Eco-Tech R&D Center', lab2='Data · predictive control', p1='Patents: 2 granted · 3 filed', p1w=148, p2='National R&D', p3='KMOU joint research', p3w=136)},
+ 'rnd': {'ko': dict(lab='친환경기술연구소', lab2='데이터 · 예측제어', p1='특허 등록 5건', p1w=128, p2='해수부 과제', p3='한국해양대 공동연구', p3w=136),
+         'en': dict(lab='Eco-Tech R&D Center', lab2='Data · predictive control', p1='Patents: 5 granted', p1w=148, p2='National R&D', p3='KMOU joint research', p3w=136)},
 })
 DRAW.update({'ot': d_ot, 'api': d_api, 'joint': d_joint, 'fab': d_fab, 'field': d_field, 'rnd': d_rnd})
 
