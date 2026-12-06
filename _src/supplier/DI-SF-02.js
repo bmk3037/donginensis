@@ -119,7 +119,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
     cmpTable([
       ['PLC 데이터 수집', 'PLC·VFD·EOCR·센서의 운전 데이터 자동 수집', 'O', 'O', 'O'],
       ['Multi-Vendor 수집', '제조사가 다른 PLC·기기 공통 수집 (Modbus·MQTT·HTTPS)', 'D', 'O', 'O'],
-      ['기존 설비 Gateway 연동', 'Legacy 설비를 Gateway로 연결', 'D', 'O', 'O'],
+      ['기존 설비 Master PLC 연동', 'Legacy 설비를 Master PLC로 수집', 'D', 'O', 'O'],
       ['설비 Monitoring', '설비 운전상태·실시간 Trend 화면', 'O', 'O', 'O'],
       ['Historical Data', '운전 데이터 시계열 저장·과거 조회', 'O', 'O', 'O'],
       ['Alarm / Event', '기준값 초과·이상상태 Alarm 생성 및 이력', 'O', 'O', 'O'],
@@ -147,9 +147,9 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
       precond: ['대상 설비에 PLC 또는 통신 가능한 제어기기(VFD·EOCR 등)가 있을 것', '설비와 서버(또는 클라우드) 사이 네트워크 연결이 가능할 것', '대상 설비·기종 2종 이하 권장 (초과 시 Standard)'],
       goal: ['수기 기록을 없애고 설비 운전 데이터 자동 수집', '설비 운전상태와 주요 값을 화면에서 실시간 확인', '기준값 초과·이상 시 Alarm 발생과 이력 보관', '상위 패키지 확장을 위한 데이터 축적 시작'],
       incl: ['PLC·VFD·EOCR 데이터 자동 수집 (단일 통신 방식)', '설비 운전상태·실시간 Trend Monitoring', 'Historical Data 시계열 저장·조회', '기준값 Alarm / Event 생성·이력', '기본 Dashboard (설비 상태·Trend·Alarm)', '통신·수집 시험, 사용자 교육'],
-      excl: ['Tag 표준화·Standard Tag Dictionary', 'Energient Industrial DataHub', 'REST API·MES/ERP 연계', 'Multi-Vendor·Gateway 다수 연동', 'AI 이상감지·Health Index', 'PLC·센서·제어반 하드웨어, 현장 공사'],
+      excl: ['Tag 표준화·Standard Tag Dictionary', 'Energient Industrial DataHub', 'REST API·MES/ERP 연계', 'Multi-Vendor·기존 설비 다수 연동', 'AI 이상감지·Health Index', 'PLC·센서·제어반 하드웨어, 현장 공사'],
       comp: [
-        ['현장 (Level 1·2)', 'PLC·VFD·EOCR 등 기존 제어기기 활용 · 필요 시 지능형 제어반 또는 데이터 수집 Gateway 1식'],
+        ['현장 (Level 1·2)', 'PLC·VFD·EOCR 등 기존 제어기기 활용 · 필요 시 지능형 제어반(Master PLC) 1식'],
         ['통신', 'Modbus TCP 또는 MQTT 중 1종 (현장 기기에 맞춰 선정)'],
         ['데이터 저장 (Level 3 기본)', '시계열 DB (고객 서버 또는 클라우드) · Raw Data 저장'],
         ['화면 (Level 4 기본)', '설비 상태 화면, 실시간·과거 Trend, Alarm 목록 (PC 기준, 모바일 열람 가능)'],
@@ -187,10 +187,10 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
       target: '스마트공장 고도화 제조기업. 설비 데이터가 일부 수집되고 있으나 제조사별 Tag·단위·통신이 달라 통합·활용이 어렵고, MES·ERP·품질 시스템과 연계가 필요한 현장.',
       precond: ['대상 설비·라인의 PLC 및 데이터 Source 목록 확정 가능', '연계 대상 MES·ERP 등 상위 시스템과 인터페이스 협의 가능', '고객 서버 또는 클라우드 중 DataHub 설치 위치 결정'],
       goal: ['설비·제조사별로 다른 데이터를 공통 데이터 구조로 표준화', 'DataHub에서 수집·정제·표준화·저장·품질관리 일원화', 'REST API로 MES·ERP·고객 시스템에 표준 데이터 제공', 'AI·Digital Twin이 사용할 수 있는 제조데이터 자산 확보'],
-      incl: ['Basic 전체 범위', 'Multi-Vendor OT 데이터 자동수집 (Modbus TCP/RTU·MQTT·HTTPS)', '기존 설비 Gateway 연동', 'Tag Mapping·표준 Tag Dictionary·표준 데이터 구조', 'Energient Industrial DataHub 구축', 'PWA Dashboard (PC·Tablet·Mobile)', 'REST API 제공 및 MES/ERP 연계 1종', '데이터 품질관리 (수집률·누락률·정합성)', '관리자 교육'],
+      incl: ['Basic 전체 범위', 'Multi-Vendor OT 데이터 자동수집 (Modbus TCP/RTU·MQTT·HTTPS)', '기존 설비 Master PLC 연동', 'Tag Mapping·표준 Tag Dictionary·표준 데이터 구조', 'Energient Industrial DataHub 구축', 'PWA Dashboard (PC·Tablet·Mobile)', 'REST API 제공 및 MES/ERP 연계 1종', '데이터 품질관리 (수집률·누락률·정합성)', '관리자 교육'],
       excl: ['Feature Engineering·AI 이상감지', 'Condition Monitoring·Health Index', 'Digital Twin 연계 (데이터 제공 범위는 협의)', 'MES/ERP 자체 개발·개조', 'PLC·센서·제어반 하드웨어, 현장 공사', '클라우드 사용료'],
       comp: [
-        ['현장 (Level 1·2)', '신규 설비: PLC → MQTT 직접 전송 · 기존 설비: Gateway → MQTT · 통신 2종 이상 혼용'],
+        ['현장 (Level 1·2)', '신규 설비: PLC → MQTT 직접 · 기존 설비: Master PLC → MQTT · 통신 2종 이상 혼용'],
         ['DataHub (Level 3)', 'Energient Industrial DataHub: 실시간 수집, Raw 저장, Tag Mapping, 정제, 표준화, Timestamp·Quality 관리, 시계열 저장, Equipment 관리, Alarm/Event, REST API'],
         ['화면 (Level 4)', 'PWA Dashboard: 설비·라인별 상태, 실시간·과거 Trend, Alarm/Event, 운전시간, 데이터 품질 현황'],
         ['연계', 'REST API Specification 제공 · MES/ERP 연계 1종 (추가 연계는 협의)'],
@@ -202,7 +202,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
       steps: [
         ['STEP 1 현장진단', '수행', '공정·설비·PLC·네트워크 현황, 데이터 활용목적·KPI 정의'],
         ['STEP 2 To-Be 설계', '수행', 'Architecture, 수집범위, Tag List, 통신 설계, 데이터 표준 정의'],
-        ['STEP 3 설비연동', '수행', 'PLC·VFD·Sensor·Gateway 연결, MQTT/Modbus/HTTPS 연계'],
+        ['STEP 3 설비연동', '수행', 'PLC·VFD·Sensor·Master PLC 연결, MQTT/Modbus/HTTPS 연계'],
         ['STEP 4 DataHub 구축', '수행', 'DataHub 구축, Tag Mapping, 표준화, Historical Data 관리'],
         ['STEP 5 Visualization', '수행', 'PWA Dashboard, Trend, Monitoring, Alarm/Event'],
         ['STEP 6 AI 활용', '미수행', '— (AI Advanced에서 수행)'],
@@ -297,7 +297,7 @@ require('./common')({ DOC_NO: 'DI-SF-02', REV: 'Rev.00', TITLE: '스마트공장
     table([2400, W - 2400], null, [
       ['가격유형', '주문협의제 (패키지별 기본 범위 + 산정 요소에 따른 견적)'],
       ['공통 산정 요소', '대상 설비 수량, PLC 및 데이터 Source 수, PLC 기종 수, Tag 수, 데이터 수집주기, 화면 수, 프로젝트 수행기간'],
-      ['Standard 추가 요소', '표준화 Tag 수, 연계 시스템 수 (MES·ERP 등), Gateway 수, DataHub 설치 형태'],
+      ['Standard 추가 요소', '표준화 Tag 수, 연계 시스템 수 (MES·ERP 등), 연결 설비 수, DataHub 설치 형태'],
       ['AI Advanced 추가 요소', 'AI 대상 설비 수, Feature 수, 센서·DAQ 추가 여부, 학습 데이터 축적 기간, 공급 형태(On-Premise·Cloud·Edge)'],
       ['세부 단가', 'DONG-IN ENSIS 「가격정책 및 단가표 (DI-DS-02)」를 기준으로 산정하며, 정부 지원사업 적용 시 해당 사업의 공급 단가 기준을 따른다.'],
     ], { keyCol: true }),

@@ -84,7 +84,7 @@ require('./common')({ DOC_NO: 'DI-SF-01', REV: 'Rev.00', TITLE: '스마트공장
     table([2400, W - 2400], null, [
       ['지원 통신', 'Modbus TCP, Modbus RTU, MQTT, HTTPS, Ethernet 기반 산업통신'],
       ['신규설비', [chain(['PLC', 'MQTT', 'DataHub'])]],
-      ['기존설비', [chain(['PLC / Legacy Equipment', 'Gateway', 'MQTT', 'DataHub'])]],
+      ['기존설비', [chain(['PLC / Legacy Equipment', 'Master PLC', 'MQTT', 'DataHub'])]],
     ], { keyCol: true }),
   
     h2('Level 3. Energient Industrial DataHub'),
@@ -203,7 +203,7 @@ require('./common')({ DOC_NO: 'DI-SF-01', REV: 'Rev.00', TITLE: '스마트공장
       ['OT Engineering 역량', '일반 IT 공급기업과 달리 PLC, VFD, 제어반, Motor 및 산업용 제어설비를 직접 이해하고 현장 데이터 Source부터 접근할 수 있다.'],
       ['제어와 데이터를 동시에 수행', 'Control Engineering + Data Engineering을 단일 공급기업이 수행할 수 있다.'],
       ['Multi-Vendor 대응', '다양한 산업제어기기의 데이터를 공통 데이터 구조로 통합할 수 있도록 설계한다.'],
-      ['신규설비와 기존설비 모두 적용', '신규설비는 PLC에서 직접 데이터를 전송하고, 기존설비는 Gateway를 활용하여 데이터 인프라에 연결할 수 있다.'],
+      ['신규설비와 기존설비 모두 적용', '신규설비는 PLC에서 직접 데이터를 전송하고, 기존설비는 지능형 제어반의 Master PLC가 받아 데이터 인프라로 한 번에 전송한다.'],
       ['AI 활용을 고려한 데이터 구조', '단순 Dashboard 구축이 아니라 AI·Digital Twin이 사용할 수 있는 데이터 구조를 구축한다.'],
       ['제조업 중심 산업경험', '조선·해양, 수소·에너지, 산업기계 및 플랜트 제어분야의 현장 엔지니어링 경험을 기반으로 제조현장에 적용한다.'],
     ], { keyCol: true }),
