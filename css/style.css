@@ -1230,15 +1230,14 @@ html[lang="en"] .hsns{display:none}
 /* 파트너 · 데이터 섹션: 페인포인트와 같은 밝은 카드 디자인 */
 .sec.data-sec{background:var(--bg2)}
 .data-sec .sfig{margin:36px 0 0;border-radius:10px}
-.data-sec .api-wrap{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;align-items:stretch}
-.data-sec .dpts{margin-top:0}
-.data-sec .dpts .pain{align-items:flex-start;gap:16px;padding:20px 22px}
-.data-sec .pain .num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;font-weight:800}
+.data-sec .sfig .dpts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.data-sec .sfig .dpts .pain{border:0;border-radius:0;background:none;align-items:flex-start;gap:14px;padding:0 22px}
+.data-sec .sfig .dpts .pain:first-child{padding-left:0}.data-sec .sfig .dpts .pain+.pain{border-left:1px solid var(--line)}
+.data-sec .pain .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;font-weight:800}
 .data-sec .pain b{display:block;font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
 .data-sec .pain span{display:block;font-size:14.5px;line-height:1.6;color:var(--sub);font-weight:400}
 .data-sec .pain code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--blue-d);background:var(--blue-l);padding:1px 6px;border-radius:4px}
-.data-sec .api-box{box-shadow:none;border:1px solid var(--line);border-radius:10px;padding:22px 26px;font-size:clamp(12px,1.15vw,13.5px)}
-.data-sec .api-box .c{display:block;font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:15px;font-weight:800;color:var(--blue);margin-bottom:12px}
-.data-sec .api-box .w{color:#B87800}
-.data-sec .api-note{color:var(--sub)}
-@media (max-width:1000px){.data-sec .dpts{grid-template-columns:minmax(0,1fr)}}
+.jprev{margin-top:20px}.jprev .api-box{box-shadow:none;border:1px solid var(--line);border-radius:10px;padding:22px 26px;font-size:clamp(12px,1.15vw,13.5px)}
+.jprev .api-box .c{display:block;font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:15px;font-weight:800;color:var(--blue);margin-bottom:12px}
+.jprev .api-box .w{color:#B87800}
+@media (max-width:1000px){.data-sec .sfig .dpts{grid-template-columns:minmax(0,1fr);gap:16px}.data-sec .sfig .dpts .pain{padding:0}.data-sec .sfig .dpts .pain+.pain{border-left:0;border-top:1px solid var(--line);padding-top:16px}}
