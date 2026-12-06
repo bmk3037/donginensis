@@ -119,7 +119,7 @@ def page2():
 <div class="sec"><h2>5. 연동 진행 절차</h2>
 {tbl([('단계', '110px'), ('내용', None)], [('1. 협업 문의', '귀사 솔루션과 대상 프로젝트 공유'), ('2. 기술 미팅', '연동 범위 · 역할 분담 협의, 세부 규격 제공 (필요 시 NDA)'), ('3. 시연 · 테스트', '시연 장비와 테스트 데이터로 연동 검증'), ('4. 공동 프로젝트', '고객 현장 적용, 공동 제안 · 수행')], kcol=False)}</div>
 <div class="sec"><h2>6. 샘플 데이터 · 관련 자료</h2><ul>
-<li><b>sample_payload.json</b> — 설비 1대(센서 3종)의 실시간 데이터 예시</li>
+<li><b>sample_payload.json</b> — 설비 1대(센서 6종)의 실시간 데이터 예시</li>
 <li><b>sample_timeseries.csv</b> — 펌프 1대, 24시간 · 10분 간격 시계열 예시 (진동 경고 구간 포함)</li>
 <li><b>IT 파트너 제안서 (PDF, 8장)</b> — 역할 분담 · 연결 구조 · 협업 모델 · 진행 절차</li></ul>
 <div class="dl">내려받기: donginensis.com/partner.html#dev</div>

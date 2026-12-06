@@ -38,6 +38,35 @@
         "warning": 4.5,
         "alarm": 7.1
       }
+    },
+    {
+      "id": "voltage",
+      "type": "voltage",
+      "value": 380,
+      "unit": "V",
+      "status": "normal",
+      "threshold": {
+        "warning": 418,
+        "alarm": 437
+      }
+    },
+    {
+      "id": "motor_load",
+      "type": "load",
+      "value": 62,
+      "unit": "%",
+      "status": "normal",
+      "threshold": {
+        "warning": 85,
+        "alarm": 100
+      }
+    },
+    {
+      "id": "run_hours",
+      "type": "runtime",
+      "value": 1284,
+      "unit": "h",
+      "status": "normal"
     }
   ]
 }
