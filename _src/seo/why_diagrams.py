@@ -138,7 +138,7 @@ def d_oneteam(L, k):
 def d_retrofit(L, k):
     m = ''.join(motor(16 + i * 88, 100, 52, 34) for i in range(2))
     ghost = ''.join(f'<rect x="{192 + i * 88}" y="100" width="52" height="34" rx="7" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="4 4"/>' for i in range(2))
-    return (f'<rect x="64" y="14" width="168" height="36" rx="6" fill="{NAVY}"/>' + T(148, 37, L['box'], 11.5, 700, '#fff')
+    return (f'<rect x="52" y="14" width="192" height="36" rx="6" fill="{NAVY}"/>' + T(148, 37, L['box'], 11, 700, '#fff')
             + pill(296, 32, L['kw'], L['keep'], '#E6F5EC', '#1E7A48', 10.5)
             + flow('M148 50 C148 76 42 72 42 100') + flow('M148 50 C148 76 130 72 130 100')
             + f'<path d="M148 50 C148 76 218 72 218 100 M148 50 C148 76 306 72 306 100" fill="none" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="4 4"/>'
@@ -295,8 +295,8 @@ TX = {
               'en': dict(before='Before', old=['Control panel', 'Data logger', 'Gateway'], oldcap='3 devices, separate wiring', new='One smart panel', newcap='Control + data')},
  'oneteam': {'ko': dict(bracket='동인엔시스가 한 번에', pw=150, eq='설비', wire='현장 연결', panel='제어반', data='운전 데이터', server='데이터 서버'),
              'en': dict(bracket='One company, end to end', pw=170, eq='Equipment', wire='Wiring', panel='Panel', data='Run data', server='Data server')},
- 'retrofit': {'ko': dict(box='제어반 교체 또는 Gateway', keep='설비는 그대로', kw=92, start='1~2대부터 시작', more='단계적으로 확대'),
-              'en': dict(box='Panel swap or gateway', keep='Keep machines', kw=96, start='Start with 1–2', more='Add more later')},
+ 'retrofit': {'ko': dict(box='Master PLC 연결 또는 제어반 교체', keep='설비는 그대로', kw=92, start='1~2대부터 시작', more='단계적으로 확대'),
+              'en': dict(box='Master PLC link or panel swap', keep='Keep machines', kw=96, start='Start with 1–2', more='Add more later')},
  'site': {'ko': dict(site='현장', final='최종 제어', ctrl='제어', eq='설비', tls='데이터만 · TLS 암호화', server='서버', no='설비 직접 제어 없음'),
           'en': dict(site='Site', final='Final control', ctrl='Control', eq='Equipment', tls='Data only · TLS', server='Server', no='No direct control')},
  'steps': {'ko': dict(bracket='한 회사가 책임', pw=124, steps=['설계', '제작', 'PLC', '검사', '시운전'], subs=['도면·BOM', '조립·배선', '프로그램', '13개 항목', '현장'], foot='업체 사이 책임 공백 없음'),
