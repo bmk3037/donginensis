@@ -1207,3 +1207,13 @@ html[lang="en"] .hsns{display:none}
 /* NEW 표시: 사진 위는 반투명으로 작게(뒤 사진을 가리지 않게), 목록·탭은 흰 테두리 (2026-12-06) */
 .cat .ci em.new{background:rgba(232,62,48,.55);font-size:11px;padding:3px 8px;letter-spacing:.08em;border:0;box-shadow:none}
 .vtabs em,.app-head .new,.rrow .nw{background:#E83E30;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.22)}
+
+/* 섹션 설명 그림 (2026-12-06) */
+.sfig{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px}
+.sfig-t{font-size:15px;font-weight:800;color:var(--blue);margin:0 0 14px}
+.sfig svg{display:block;width:100%;height:auto}
+.sfig .sf-m{display:none;max-width:440px;margin:0 auto}
+.sfig-n{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+.sfig a{cursor:pointer}.sfig a:hover rect{stroke:var(--blue)}
+.arch .sfig{margin:32px 0 8px;border:0}
+@media (max-width:760px){.sfig{padding:18px 14px 16px;margin-top:28px}.sfig .sf-pc{display:none}.sfig .sf-m{display:block}}
