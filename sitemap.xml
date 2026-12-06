@@ -50,6 +50,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/integrated-control-system.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/integrated-control-system.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/integrated-control-system.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/hydrogen-control-system.html</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/hydrogen-control-system.html"/>
@@ -131,6 +138,13 @@
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-factory.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-factory.html"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://donginensis.com/en/integrated-control-system.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/integrated-control-system.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/integrated-control-system.html"/>
     <priority>0.7</priority>
   </url>
   <url>

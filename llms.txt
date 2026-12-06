@@ -35,6 +35,7 @@
 - [스마트공장 구축(설비 데이터 수집·모니터링·MES/ERP 연동, 스마트공장 공급기업)](https://donginensis.com/smart-factory.html)
 - [AI 예지보전(데이터 수집·기준값 알람은 사용 중, 비지도 학습 AI 이상 탐지·엣지 AI·에너지 절감은 실증 중)](https://donginensis.com/ai-predictive-maintenance.html)
 - [적용 분야](https://donginensis.com/applications.html)
+- [통합제어시스템(선박 하이브리드 추진 통합제어·감시시스템 — 충남병원선·경남청정호 2023 취항, LNG FGSS 제어, 수소추진선박 시스템 통합, 현대차 Metaplant 통합 제어시스템)](https://donginensis.com/integrated-control-system.html)
 - [수소 제어시스템(액화수소충전소 VFD·PLC·UPS 제어시스템 공급, 특허 등록 5건, 수소추진선박 통합제어)](https://donginensis.com/hydrogen-control-system.html)
 - [디지털트윈 시연](https://donginensis.com/digital-twin.html)
 - [보도자료: 산업용 AI 에너지 5% 절감 솔루션 실증 착수(2026.04.17)](https://donginensis.com/news-industrial-ai-energy-saving.html)
@@ -64,6 +65,7 @@
 - AI predictive maintenance overview (what works today vs. what is in pilot): https://donginensis.com/en/ai-predictive-maintenance.html
 - Smart factory projects (equipment data collection, monitoring, MES/ERP integration): https://donginensis.com/en/smart-factory.html
 - Digital twin demo (simulated data): https://donginensis.com/en/digital-twin.html
+- Integrated control systems (hybrid propulsion ships, LNG FGSS, hydrogen vessels, plants): https://donginensis.com/en/integrated-control-system.html
 - Hydrogen control systems (liquid hydrogen station, hydrogen-powered vessels): https://donginensis.com/en/hydrogen-control-system.html
 - Contact: +82-51-862-3668, dongin@donginmne.com, 47 Jinyeon-ro 9beon-gil, Busanjin-gu, Busan, Korea
 - English site: https://donginensis.com/en/

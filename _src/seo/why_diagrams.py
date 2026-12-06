@@ -249,6 +249,42 @@ def d_lng(L, k):
             + T(291, 148, L['r1'], 11.5, 800, INK) + T(291, 166, L['r2'], 10, 600, SUB))
 
 
+# ---------- 통합제어시스템 페이지 (2026.12.06) ----------
+def d_hybrid(L, k):
+    out = arrow_defs(k)
+    for i, (t, sub) in enumerate(L['src']):
+        y = 14 + i * 54
+        out += f'<rect x="10" y="{y}" width="104" height="44" rx="7" fill="#fff" stroke="{BLUE}" stroke-width="2"/>' + T(62, y + 20, t, 12, 800, INK) + T(62, y + 36, sub, 10, 600, SUB)
+        out += f'<path d="M116 {y + 22} C134 {y + 22} 134 92 146 92" fill="none" stroke="{BLUE}" stroke-width="1.8" marker-end="url(#{k}b)"/>'
+    out += f'<rect x="150" y="56" width="96" height="72" rx="9" fill="{NAVY}"/>' + T(198, 88, L['ctl'], 13, 800, '#fff') + T(198, 106, L['ctl2'], 10, 600, '#9CC0EE')
+    out += f'<line x1="248" y1="92" x2="262" y2="92" stroke="{BLUE}" stroke-width="2" marker-end="url(#{k}b)"/>'
+    out += (f'<rect x="266" y="50" width="84" height="60" rx="5" fill="#fff" stroke="{INK}" stroke-width="2"/><rect x="274" y="58" width="68" height="36" rx="2" fill="{LIGHT}"/>'
+            f'<path d="M278 86 l12 -10 l10 6 l14 -14 l12 8" fill="none" stroke="{BLUE}" stroke-width="2"/><rect x="300" y="110" width="16" height="8" fill="{INK}"/><rect x="290" y="118" width="36" height="4" rx="1" fill="{INK}"/>')
+    out += T(308, 142, L['mon'], 11.5, 800, INK) + T(198, 182, L['cap'], 11, 700, BLUE)
+    return out
+
+
+def d_rnd2(L, k):
+    X = lambda yr: 24 + (yr - 2021) * 52
+    out = ''.join(f'<line x1="{X(y)}" y1="150" x2="{X(y)}" y2="156" stroke="{SUB}" stroke-width="1.5"/>' + T(X(y), 172, str(y), 10.5, 600, SUB) for y in range(2021, 2027))
+    out += f'<line x1="18" y1="150" x2="342" y2="150" stroke="{LINE}" stroke-width="2"/>'
+    for (a, b, t, sub, fill, col), y in zip(L['bars'], (34, 92)):
+        x1, x2 = X(a), X(b)
+        out += f'<rect x="{x1:.0f}" y="{y}" width="{x2 - x1:.0f}" height="26" rx="13" fill="{fill}"/>' + T(x1 + 12, y + 17.5, t, 11.5, 800, col, 'start')
+        out += T(x1 + 12, y + 44, sub, 10.5, 600, SUB, 'start')
+    return out
+
+
+def d_sites2(L, k):
+    icons = [ic_ship, lambda x, y: ic_tank(x, y, 1, 'LNG'), ic_rig, ic_plant]
+    out = ''
+    for i, ((t, s), ic) in enumerate(zip(L['tiles'], icons)):
+        x, y = 12 + (i % 2) * 176, 14 + (i // 2) * 86
+        out += f'<rect x="{x}" y="{y}" width="160" height="76" rx="6" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>' + ic(x + 12, y + 14)
+        out += T(x + 70, y + 35, t, 12.5, 800, INK, 'start') + T(x + 70, y + 55, s, 10, 600, SUB, 'start')
+    return out
+
+
 # ---------- 글자 ----------
 TX = {
  'record': {'ko': dict(motor='모터', panel='지능형 제어반', log='운전 기록', axis=['00', '06', '12', '18', '24시'], cap='24시간 자동 기록'),
@@ -279,11 +315,18 @@ TX = {
             'en': dict(ship='H2 infra · vessels', ship2='National R&D', pat='PATENT', g='5 granted', tech='Control · power · safety')},
  'lng': {'ko': dict(know='제어 경험', pw=84, l1='선박 LNG FGSS', l2='BOG 압축기 제어', r1='수소 설비', r2='충전소 · 선박'),
          'en': dict(know='Know-how', pw=84, l1='Marine LNG FGSS', l2='BOG compressors', r1='Hydrogen systems', r2='Stations · vessels')},
+ 'hybrid': {'ko': dict(src=[('디젤엔진', '항구 · 이동'), ('전기모터', '조업 · 저속'), ('배터리', '전력 저장')], ctl='통합제어', ctl2='동력원 전환', mon='감시 화면', cap='하나의 로직 · 하나의 화면'),
+            'en': dict(src=[('Diesel', 'Port · transit'), ('E-motor', 'Low speed'), ('Battery', 'Storage')], ctl='Integrated', ctl2='Mode switching', mon='Monitoring', cap='One logic · one screen')},
+ 'rnd2': {'ko': dict(bars=[(2021.25, 2026.0, '전기복합 추진어선', '추진모터 드라이브 · 통합자동제어', LIGHT, BLUE), (2022.25, 2027.0, '소형 수소추진선박', '통합제어 · 감시 · 시스템 통합', NAVY, '#fff')]),
+          'en': dict(bars=[(2021.25, 2026.0, 'Hybrid fishing vessel', 'Motor drives · integrated control', LIGHT, BLUE), (2022.25, 2027.0, 'Hydrogen vessel', 'Control · monitoring · integration', NAVY, '#fff')])},
+ 'sites2': {'ko': dict(tiles=[('하이브리드 선박', '통합제어 · 감시'), ('LNG FGSS', '연료가스 공급'), ('추진 시험설비', 'MASTC · PMS'), ('생산 플랜트', '미국 · 7개국')]),
+            'en': dict(tiles=[('Hybrid ships', 'Control · monitoring'), ('LNG FGSS', 'Fuel gas supply'), ('Propulsion test', 'MASTC · PMS'), ('Plants', 'USA · 7 countries')])},
 }
 
 DRAW = {'record': d_record, 'alarm': d_alarm, 'onepanel': d_onepanel, 'oneteam': d_oneteam, 'retrofit': d_retrofit, 'site': d_site,
         'steps1': lambda L, k: d_steps(L, k, 1), 'steps2': lambda L, k: d_steps(L, k, 2), 'fat': d_fat, 'sites': d_sites,
-        'refs3': d_refs3, 'loop': d_loop, 'station': d_station, 'patent': d_patent, 'lng': d_lng}
+        'refs3': d_refs3, 'loop': d_loop, 'station': d_station, 'patent': d_patent, 'lng': d_lng,
+        'hybrid': d_hybrid, 'rnd2': d_rnd2, 'sites2': d_sites2}
 
 # 페이지 → (그림, 꼬리표) 3개
 PAGES = {
@@ -292,6 +335,7 @@ PAGES = {
  'control-panel-manufacturing': [('steps1', '01 · ONE COMPANY'), ('fat', '02 · FAT'), ('sites', '03 · REFERENCE')],
  'plc-programming': [('steps2', '01 · ONE COMPANY'), ('refs3', '02 · REFERENCE'), ('loop', '03 · DATA · AI')],
  'hydrogen-control-system': [('station', '01 · REFERENCE'), ('patent', '02 · PATENT'), ('lng', '03 · LNG')],
+ 'integrated-control-system': [('hybrid', '01 · IN SERVICE'), ('rnd2', '02 · NATIONAL R&amp;D'), ('sites2', '03 · SEA TO PLANT')],
 }
 
 

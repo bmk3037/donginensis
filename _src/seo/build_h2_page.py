@@ -83,7 +83,7 @@ EN = dict(
     keywords='liquid hydrogen, liquid hydrogen station control, hydrogen refueling station control system, hydrogen control system, hydrogen-powered vessel, fuel cell control, Korea, DONG-IN ENSIS',
     kicker='Hydrogen Control Systems',
     h1='Liquid hydrogen station control,<br><span class="rl">proven at a commercial site.</span>',
-    lead='DONG-IN ENSIS is a designated hydrogen specialist company (Ministry of Trade, Industry and Energy, Korea). We supplied the VFD, PLC and UPS control system for a commercial liquid hydrogen refueling station and continue its operation pilot. With five patents on liquid hydrogen station control (two registered, three pending) and a hydrogen-powered vessel R&D project, we support safe operation and data management of hydrogen equipment.',
+    lead='DONG-IN ENSIS is a designated hydrogen specialist company (Ministry of Trade, Industry and Energy, Korea). We supplied the VFD, PLC and UPS control system for a commercial liquid hydrogen refueling station and continue its operation pilot. With five registered patents on hydrogen infrastructure and vessel control and a hydrogen-powered vessel R&D project, we support safe operation and data management of hydrogen equipment.',
     cta=('Ask about hydrogen control →', 'tel:+82518623668', 'Call +82-51-862-3668'),
     check_k='Check', check_h='If you are planning<br><span class="b">hydrogen equipment</span>',
     checks=['You need a control system for pumps, vaporizers and piping at a liquid hydrogen station', 'You want a hydrogen station control panel from a builder with references',

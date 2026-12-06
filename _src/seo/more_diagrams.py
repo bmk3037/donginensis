@@ -231,7 +231,8 @@ CHECK_ICONS = {'manufacturing': ['night', 'stop', 'retire', 'paper', 'oldpanel',
                'control-panel-manufacturing': ['newpanel', 'oldpanel', 'vfd', 'ship', 'fat', 'paneldata'],
                'plc-programming': ['panelplc', 'reladder', 'interlock', 'cloudup', 'fat', 'h2ship'],
                'ai-predictive-maintenance': ['nodata', 'fewfail', 'detect', 'power', 'offline', 'site'],
-               'hydrogen-control-system': ['h2station', 'proven', 'h2ship', 'h2data', 'local', 'bop']}
+               'hydrogen-control-system': ['h2station', 'proven', 'h2ship', 'h2data', 'local', 'bop'],
+               'integrated-control-system': ['ship', 'power', 'plcs', 'interlock', 'crew', 'cloudup']}
 
 
 def pain_grid(page, texts):
