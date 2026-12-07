@@ -4,7 +4,7 @@
   python _src/video/build_sales_motion.py            # → _src/video/out/sales_motion/ (시안)
   python _src/video/build_sales_motion.py --site     # → 홈페이지 sales.html · img/sales-motion/ · video/sales-narr_kr.mp3
 
-- 원본: files/DONG-IN-ENSIS_Sales-Profile_KR.pdf (18쪽). PDF가 바뀌면 이 페이지도 다시 만든다.
+- 원본: files/DONG-IN-ENSIS_Profile-2026_KR.pdf (18쪽). PDF가 바뀌면 이 페이지도 다시 만든다.
 - 나레이션 대본: _src/video/sales/script_kr.json (장면=쪽, 장면마다 문장 목록).
   녹음: _src/video/sales/tts/sNN_K.wav (장면 NN, 문장 K). 없으면 글자 수로 길이를 어림해 소리 없는 시안을 만든다.
 - 쪽 연출은 PDF 구조에서 자동으로 잡는다: 왼쪽 위 빨간 줄+소제목 → 큰 제목 줄(아래에서 올라옴) → 카드(차례로 올라옴)
@@ -26,7 +26,7 @@ from build_profile_motion import pack, to_img, r1
 import pymupdf as fitz
 
 SITE = os.path.abspath(os.path.join(HERE, '..', '..'))
-PDF = f'{SITE}/files/DONG-IN-ENSIS_Sales-Profile_KR.pdf'
+PDF = f'{SITE}/files/DONG-IN-ENSIS_Profile-2026_KR.pdf'
 SCRIPT = f'{HERE}/sales/script_kr.json'
 TTS = f'{HERE}/sales/tts'
 VER = '20261206p'
@@ -298,7 +298,7 @@ def build(outdir):
         ('content="(주)동인엔시스 회사소개서 2026 표지"', 'content="(주)동인엔시스 영업용 회사소개서 2026 표지"'),
         ('<span class="ttl">회사소개서 2026 · 지능형 제어반</span>', '<span class="ttl">영업용 회사소개서 2026 · 주요 실적</span>'),
         ('<small>2분 30초</small>', f'<small>{mm}</small>'),
-        ('files/DONG-IN-ENSIS_Company-Profile_KR.pdf', 'files/DONG-IN-ENSIS_Sales-Profile_KR.pdf'),
+        ('files/DONG-IN-ENSIS_Company-Profile_KR.pdf', 'files/DONG-IN-ENSIS_Profile-2026_KR.pdf'),
         ('>회사소개서 PDF 내려받기<', '>영업용 소개서 PDF 내려받기<'),
         ('표지 영상과 일부 그림은 이해를 돕기 위한 연출 이미지입니다.', '일부 그림은 이해를 돕기 위한 연출 이미지입니다.'),
         ('aria-label="나레이션과 함께 보는 회사소개서"', 'aria-label="나레이션과 함께 보는 영업용 회사소개서"'),
@@ -320,7 +320,7 @@ if __name__ == '__main__':
     out = SITE if site else f'{HERE}/out/sales_motion'
     if not site:
         os.makedirs(out, exist_ok=True)
-        for f in ('img/logo_white.png', 'img/logo_color.png', 'favicon.ico', 'favicon-32.png', 'files/DONG-IN-ENSIS_Sales-Profile_KR.pdf', 'img/og_profile.jpg'):
+        for f in ('img/logo_white.png', 'img/logo_color.png', 'favicon.ico', 'favicon-32.png', 'files/DONG-IN-ENSIS_Profile-2026_KR.pdf', 'img/og_profile.jpg'):
             if os.path.exists(f'{SITE}/{f}'):
                 os.makedirs(os.path.dirname(f'{out}/{f}'), exist_ok=True); shutil.copy(f'{SITE}/{f}', f'{out}/{f}')
     build(out)
