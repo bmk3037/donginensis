@@ -164,9 +164,9 @@ def overview():
             ('파트너', 'Schneider Electric 공식 SI 파트너 · ABB · Fuji Electric · Eaton · Danfoss')]
     tb = '<table style="font-size:15px">' + ''.join(f'<tr><td class="k" style="width:118px;color:#5A6577;padding:12px 14px">{k}</td><td style="padding:12px 14px">{v}</td></tr>' for k, v in rows) + '</table>'
     return page('Company Overview', '회사 개요', '<div class="row top"><div style="width:780px">' + tb + '</div><div class="col" style="flex:1">'
-        # 연구소(엔에스타워) 세로 사진을 표 높이(≈551px)에 맞춰 건물 전체가 잘리지 않게(contain) 보이고, WHAT WE DO 박스는 옅은 반투명 음영으로 겹쳐 건물이 비치게 함
-        f'<div style="position:relative;height:551px;border-radius:12px;overflow:hidden;background:#0A2A55"><img src="{SITE}/img/sites/hq-ns-tower.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">'
-        '<div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(10,42,85,.28) 0%,rgba(10,42,85,.62) 100%);color:#fff;padding:22px 22px 18px;text-shadow:0 1px 3px rgba(0,0,0,.45)"><div class="tag" style="color:#BFD3EC">WHAT WE DO</div><p style="font-size:16.5px;font-weight:700;line-height:1.5;margin-top:6px">고객 설비에 맞는 제어반을 설계하고,<br>직접 제작해 현장 시운전까지 책임집니다.</p>'
+        # 연구소(엔에스타워) 사진을 칸 가득(cover) 채워 양옆 남색 띠가 없게 하고, WHAT WE DO 글은 아래로 갈수록 짙어지는 음영 위에 올림 (12-07)
+        f'<div style="position:relative;height:551px;border-radius:12px;overflow:hidden;background:#0A2A55"><img src="{SITE}/img/sites/hq-ns-tower.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">'
+        '<div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(10,42,85,0) 0%,rgba(10,42,85,.58) 34%,rgba(10,42,85,.86) 100%);color:#fff;padding:58px 22px 18px;text-shadow:0 1px 3px rgba(0,0,0,.45)"><div class="tag" style="color:#BFD3EC">WHAT WE DO</div><p style="font-size:16.5px;font-weight:700;line-height:1.5;margin-top:6px">고객 설비에 맞는 제어반을 설계하고,<br>직접 제작해 현장 시운전까지 책임집니다.</p>'
         '<p style="font-size:12.5px;color:#E3EDF9;margin-top:8px;line-height:1.5">설비를 제어하고, 데이터를 연결하다. · 친환경기술연구소 엔에스타워 (부산 양정동)</p></div></div></div></div>')
 
 
