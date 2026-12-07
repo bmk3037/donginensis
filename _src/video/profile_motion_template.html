@@ -197,16 +197,16 @@ function makeCanvas(pg,fast){
   plate.src=B+'p'+pp+'_b.webp'+V;plate.alt='';plate.width=1920;plate.height=1080;
   var A=pg.atlas?'url("'+B+'p'+pp+'_a.webp'+V+'")':'';
   var maxT=0;pg.layers.forEach(function(L){if(L.k!=='ring'&&L.k!=='hl')maxT=Math.max(maxT,L.t)});
-  var k=fast?Math.min(1,2.4/Math.max(maxT,.01)):1,tau=fast?.8:3.2,items=[],swap=0;
+  var k=fast?Math.min(1,2.4/Math.max(maxT,.01)):1,tau=fast?.8:3.2,items=[],swap=0,CO=fast==='count',ci=0;   // CO: 쪽 넘겨 볼 때 — 완성 화면 그대로, 숫자만 올라감
   pg.layers.forEach(function(L){
-    var T=L.t*k,b=L.box,w=b?b[2]-b[0]:0,h=b?b[3]-b[1]:0;
+    var T=CO?(L.k==='count'?.15*ci++:-1e4):L.t*k,b=L.box,w=b?b[2]-b[0]:0,h=b?b[3]-b[1]:0;
     function place(e){e.style.left=b[0]+'px';e.style.top=b[1]+'px';e.style.width=w+'px';e.style.height=h+'px'}
     if(L.k==='hl'){
-      var eh=mk('div','ly',cv);place(eh);eh.style.background=L.color;var OFF=L.off==null?null:L.off*k;
+      var eh=mk('div','ly',cv);place(eh);eh.style.background=L.color;var OFF=L.off==null?null:CO?-1e4:L.off*k;
       items.push(function(t){var u=(t-T)/L.d;if(u<=0){vis(eh,0);return}var o=OFF==null?1:1-cl((t-OFF)/.45);vis(eh,o>0);eh.style.opacity=o;eh.style.clipPath='inset(0 '+(w-io3(u)*w)+'px 0 0)'});
       swap=Math.max(swap,T+L.d,OFF==null?0:OFF+.45);return}
     if(L.k==='ring'){
-      L.ts.forEach(function(tr){var t0=tr*k,er=mk('div','ly ring',cv);er.style.borderColor=L.color;
+      L.ts.forEach(function(tr){var t0=CO?-1e4:tr*k,er=mk('div','ly ring',cv);er.style.borderColor=L.color;
         items.push(function(t){var u=(t-t0)/L.d;if(!(u>0&&u<1)){vis(er,0);return}var r=L.r0+(L.r1-L.r0)*out3(u);vis(er,1);
           er.style.left=(L.c[0]-r)+'px';er.style.top=(L.c[1]-r)+'px';er.style.width=er.style.height=(2*r)+'px';er.style.opacity=(1-u)*.85});
         swap=Math.max(swap,t0+L.d)});return}
@@ -223,13 +223,13 @@ function makeCanvas(pg,fast){
     var e=mk('div','ly'+(L.blend?' mul':''),cv);place(e);e.style.backgroundImage=A;e.style.backgroundPosition=(-L.src[0])+'px '+(-L.src[1])+'px';
     var base=L.circle?'circle('+L.circle[2]+'px at '+L.circle[0]+'px '+L.circle[1]+'px)':'';e.style.clipPath=base;
     if(L.k==='line'){
-      var an=L.anchors.map(function(a){return [a[0]*k,a[1]]});
+      var an=L.anchors.map(function(a){return [(CO?-1e4:0)+a[0]*k,a[1]]});
       items.push(function(t){var x=interp(t,an);if(x<=b[0]){vis(e,0);return}vis(e,1);e.style.clipPath='inset(0 '+Math.max(0,b[2]-x)+'px 0 0)'});
       swap=Math.max(swap,an[an.length-1][0]);return}
     var pul=fast?[]:(L.pulses||[]),sp=null;
     if(L.k==='count'){sp=mk('div','ly mul cnt',cv);sp.style.left=L.origin[0]+'px';sp.style.top=(L.origin[1]-.8555*L.size)+'px';
       sp.style.fontSize=L.size+'px';sp.style.color=L.color;sp.style.letterSpacing=(-1.26*SC)+'px'}
-    items.push(function(t){var p=params(L,T,t,pul,w,h);
+    items.push(function(t){var p=params(L,T,t,pul,w,h);if(CO&&sp)p={o:1,dx:0,dy:0,s:1};
       if(!p){vis(e,0);if(sp)vis(sp,0);return}
       var tr='translate('+p.dx+'px,'+p.dy+'px)'+(p.s!==1?' scale('+p.s+')':'');
       if(sp){var u=(t-T)/L.cd;if(u<1){vis(sp,1);sp.textContent=Math.round(L.n*out4(u));sp.style.opacity=p.o;sp.style.transform=tr;vis(e,0);return}vis(sp,0)}
@@ -242,9 +242,9 @@ var deck=$('#deck');
 function fitDeck(){var st=deck.querySelector('.sl:not(.cover) .stage');if(st)deck.style.setProperty('--s',st.clientWidth/1920)}
 fitDeck();if(window.ResizeObserver)new ResizeObserver(fitDeck).observe(deck);else addEventListener('resize',fitDeck);
 var S={},running=[],rafOn=false;
-function arm(sec){var p=+sec.getAttribute('data-p'),pg=byP[p];if(!pg||!pg.layers||RM)return;var st=S[p]||(S[p]={state:'idle',sec:sec});
+function arm(sec){var p=+sec.getAttribute('data-p'),pg=byP[p];if(!pg||!pg.layers||RM||!pg.layers.some(function(L){return L.k==='count'}))return;var st=S[p]||(S[p]={state:'idle',sec:sec});
   if(st.state!=='idle')return;st.state='loading';
-  preload(pg).then(function(){var c=makeCanvas(pg,true);c.update(0);sec.querySelector('.stage').appendChild(c.el);sec.querySelector('.full').style.opacity=0;
+  preload(pg).then(function(){var c=makeCanvas(pg,'count');c.update(0);sec.querySelector('.stage').appendChild(c.el);sec.querySelector('.full').style.opacity=0;
     st.c=c;st.state='armed';if(st.want)start(sec)},function(){st.state='done'})}
 function start(sec){var p=+sec.getAttribute('data-p'),st=S[p];if(!st)return;if(st.state!=='armed'){st.want=true;return}
   st.state='run';st.want=false;st.t0=performance.now();running.push(st);loop()}

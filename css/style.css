@@ -1301,3 +1301,22 @@ html[lang="en"] .hsns{display:none}
 .mo-link p{margin:0;font-size:15px;color:rgba(255,255,255,.82)}
 .mo-link:hover .btn-white{background:var(--blue-l)}
 @media (max-width:900px){.mo-line{grid-template-columns:1fr}.mo-link{grid-template-columns:1fr;padding:28px 24px}.mo-link h3{font-size:20px}}
+
+/* 모션 실적: 현장 사진 + 시스템 구성도 */
+.gal.mo-gal{grid-template-columns:repeat(2,1fr)}
+.mo-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.mo-pair .sys{position:relative;background:#fff}
+.mo-pair .sys img{object-fit:contain}
+.mo-pair .sys em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+@media (max-width:900px){.gal.mo-gal{grid-template-columns:1fr}}
+
+/* 메뉴 · PLC 하위 슈나이더 모션 */
+.gnb-dd .dd a.dd2{padding:9px 22px 11px 42px;font-size:14px;color:var(--sub)!important}
+.gnb-dd .dd a.dd2::before{content:"└";position:absolute;left:25px;top:8px;color:#B9C4D2}
+.gnb-dd .dd a+a.dd2{border-top:0}
+.mnav .msub2{padding-left:56px!important;font-size:14px!important}
+.sub-hero .mo-pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:15px;font-weight:700;text-decoration:none;backdrop-filter:blur(4px);transition:background .2s}
+.sub-hero .mo-pill b{font-size:11.5px;letter-spacing:.08em;background:#fff;color:var(--blue);border-radius:999px;padding:4px 10px}
+.sub-hero .mo-pill:hover{background:rgba(255,255,255,.22)}
+.mo-link-sec{padding-top:56px!important;padding-bottom:0!important}
+@media (max-width:600px){.sub-hero .mo-pill{font-size:13.5px}}
