@@ -15,7 +15,8 @@ im.save(jp, quality=90, optimize=True)
 PDF = ROOT + '/files/DONG-IN-ENSIS_Profile-2026_KR.pdf'
 doc = fitz.open(PDF); pg = doc[13]
 xr = [i[0] for i in pg.get_images(full=True) if (i[2], i[3]) == (1200, 1343)]
-assert len(xr) == 1, xr
-pg.replace_image(xr[0], filename=jp)
+assert xr, xr
+for x in xr:                       # 다시 실행하면 같은 크기 그림이 둘이 될 수 있어 모두 바꿈
+    pg.replace_image(x, filename=jp)
 doc.save(PDF + '.new', garbage=1, deflate=True); doc.close(); os.replace(PDF + '.new', PDF)
 print('ok')
