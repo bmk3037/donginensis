@@ -181,9 +181,9 @@ def scope():
 
 def service():
     S5 = [('svc_design.jpg', '01 · DESIGN', '전기 설계', '사양 검토 · 회로도 · 판넬 배치도 · 부품 선정. CE · UL 기준 대응'),
-          ('svc_mfg2.jpg', '02 · MANUFACTURING', '판넬 제작·배선', '자체 공장에서 판넬 제작 · 배선 · 라벨링까지 직접 수행'),
+          ('svc_wire.jpg', '02 · MANUFACTURING', '판넬 제작·배선', '자체 공장에서 판넬 제작 · 배선 · 라벨링까지 직접 수행'),
           ('svc_sw.jpg', '03 · SOFTWARE', 'PLC · HMI 프로그램', '제어 로직 · 운전 화면 · 성능 감시 소프트웨어 자체 개발'),
-          ('ship_fat.jpg', '04 · FAT', '공장검사', '출하 전 전용 테스트 라인에서 기능 · 인터록 · I/O 검사'),
+          ('svc_fat.jpg', '04 · FAT', '공장검사', '출하 전 전용 테스트 라인에서 기능 · 인터록 · I/O 검사'),
           ('svc_install.jpg', '05 · COMMISSIONING', '설치 · 시운전', '현장 설치 · 결선 확인 · 시운전 · 운전 교육')]
     st = ''.join(f'<div class="st"><img src="{X(a)}"><div class="b"><div class="no">{b}</div><h3>{c}</h3><p>{d}</p></div></div>' for a, b, c, d in S5)
     return page('One-Stop Engineering', '설계부터 시운전까지,<br><b>한 회사가 끝까지 책임집니다</b>', f'<div class="steps">{st}</div>'
