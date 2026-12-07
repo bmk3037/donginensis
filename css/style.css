@@ -1278,3 +1278,26 @@ html[lang="en"] .hsns{display:none}
 .proc-item:has(.proc-get){display:flex;flex-direction:column}.proc-item:has(.proc-get) p:not(.proc-get){margin-bottom:14px}
 .proc-item .proc-get{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:700;color:var(--blue)}
 .proc-sum a{font-weight:700;color:var(--blue);margin-left:4px}
+
+/* PLC 하부 · 슈나이더 모션 */
+.sub-hero .crumb{font-size:14px;color:rgba(255,255,255,.72);margin:0 0 16px}
+.sub-hero .crumb a{color:#fff;border-bottom:1px solid rgba(255,255,255,.45)}
+.mo-line{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.mo-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 24px}
+.mo-card small{font-size:12.5px;font-weight:800;color:var(--blue)}
+.mo-card h3{font-size:20px;font-weight:800;margin:6px 0 0;line-height:1.35}
+.mo-card .for{font-size:14.5px;font-weight:700;color:var(--ink);background:var(--blue-l);border-radius:6px;padding:8px 12px;margin:14px 0 10px}
+.mo-card ul{list-style:none;margin:0;padding:0}
+.mo-card li{position:relative;font-size:14.5px;color:var(--sub);padding:9px 0 9px 16px;border-top:1px solid var(--line)}
+.mo-card li:first-child{border-top:0}
+.mo-card li::before{content:"";position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.mo-sub{font-size:18px;font-weight:800;margin:48px 0 14px}
+.mo-gal{margin-top:28px}
+.mo-eng .feat{margin-top:0}
+.mo-link-sec{padding-top:0}
+.mo-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px 32px;background:var(--blue-dd);color:#fff;border-radius:12px;padding:34px 38px}
+.mo-link small{font-size:12.5px;font-weight:800;color:#9CC0EE}
+.mo-link h3{font-size:24px;font-weight:800;margin:6px 0 6px}
+.mo-link p{margin:0;font-size:15px;color:rgba(255,255,255,.82)}
+.mo-link:hover .btn-white{background:var(--blue-l)}
+@media (max-width:900px){.mo-line{grid-template-columns:1fr}.mo-link{grid-template-columns:1fr;padding:28px 24px}.mo-link h3{font-size:20px}}

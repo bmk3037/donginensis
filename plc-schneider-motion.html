@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* 인쇄물(전시회 배너) QR이 임시 주소로 연결되어 있어, 접속 시 정식 주소로 이동 */if(/\.workers\.dev$/.test(location.hostname)){location.replace('https://donginensis.com'+location.pathname+(location.search||'?utm_source=banner&utm_medium=qr&utm_campaign=flyasia2026')+location.hash);}</script>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>슈나이더 모션 제어 · 서보·다축 동기 제어 | (주)동인엔시스</title>
+<meta name="description" content="슈나이더 일렉트릭 공식 SI 파트너 동인엔시스가 Machine Expert·Lexium 32·PacDrive 3로 서보·다축 동기 제어를 구성합니다. 모션 시스템 선정부터 제어반 제작·프로그램·공장검사·시운전까지 한 회사가 맡습니다.">
+<meta name="keywords" content="슈나이더 모션, 서보 제어, 다축 동기 제어, PacDrive 3, Lexium 32, LXM32, M262, Machine Expert, Sercos III, PackML, 포장기계 제어, 동인엔시스">
+<link rel="canonical" href="https://donginensis.com/plc-schneider-motion.html">
+<link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-schneider-motion.html">
+<link rel="alternate" hreflang="x-default" href="https://donginensis.com/plc-schneider-motion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)동인엔시스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="슈나이더 모션 제어 · 서보·다축 동기 제어 | (주)동인엔시스">
+<meta property="og:description" content="슈나이더 일렉트릭 공식 SI 파트너 동인엔시스가 Machine Expert·Lexium 32·PacDrive 3로 서보·다축 동기 제어를 구성합니다. 모션 시스템 선정부터 제어반 제작·프로그램·공장검사·시운전까지 한 회사가 맡습니다.">
+<meta property="og:url" content="https://donginensis.com/plc-schneider-motion.html">
+<meta property="og:image" content="https://donginensis.com/img/motion/og_motion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=20261207mo">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V7LTK4943Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-V7LTK4943Q');
+</script>
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "지금 쓰는 PLC가 슈나이더가 아니어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Simple Motion은 PTO 신호로 타사 서보 드라이버도 제어할 수 있고, 동인엔시스는 Mitsubishi·ABB·LS PLC와 Pro-face·GOT HMI도 다뤄 왔습니다. 기존 제어 환경을 알려 주시면 그대로 둘 부분과 바꿀 부분을 함께 정합니다."}}, {"@type": "Question", "name": "몇 축짜리 기계부터 맡길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "단축 반복 위치 제어부터 PacDrive 3 기준 최대 130축 동기 제어까지 대응합니다. 축 수와 동작 조건에 따라 Simple·Optimize·High Performance 중 맞는 구성을 제안합니다."}}, {"@type": "Question", "name": "기계 제작사(OEM)인데 제어 부분만 맡길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 제어 설계, 제어반 제작, PLC·모션·HMI 프로그램, 공장검사(FAT), 현장 시운전, 사후관리 가운데 필요한 범위만 맡기실 수 있습니다."}}, {"@type": "Question", "name": "검토하려면 무엇을 알려 드려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "적용 설비와 축 수, 부하 조건(부하 질량·관성, 속도, 사이클 타임, 정밀도), 사용 중인 PLC·네트워크와 교체·신규 여부를 알려 주십시오. 세부 사양은 기술 미팅에서 함께 확정합니다."}}, {"@type": "Question", "name": "기계 운전 데이터도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. M262 컨트롤러에서 운전 데이터를 MQTT·HTTPS로 고객이 원하는 형식에 맞춰 보낼 수 있습니다. PLC용 HTTPS·JSON 라이브러리를 직접 개발해 원격 데이터 수집에 적용한 경험이 있습니다."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PLC 프로그램 개발", "item": "https://donginensis.com/plc-programming.html"}, {"@type": "ListItem", "position": 2, "name": "슈나이더 모션 제어", "item": "https://donginensis.com/plc-schneider-motion.html"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="(주)동인엔시스" href="https://donginensis.com/rss.xml">
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="(주)동인엔시스 홈">
+      <img class="w" src="img/logo_white.png" alt="(주)동인엔시스">
+      <img class="c" src="img/logo_color.png" alt="(주)동인엔시스">
+    </a>
+    <nav class="gnb" aria-label="주메뉴">
+      <a href="company.html">회사소개</a>
+      <div class="gnb-dd"><a href="index.html#product" aria-haspopup="true">지능형 제어반</a><div class="dd"><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="integrated-control-system.html">통합제어시스템</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a></div></div>
+      <a href="manufacturing.html">제조기업 도입</a>
+      <a href="partner.html">IT기업 협업</a>
+      <a href="applications.html">적용 분야</a>
+      <a href="index.html#media">미디어</a>
+      <a href="resources.html">자료실</a>
+    </nav>
+    <div class="hd-r">
+      <div class="hsns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+      <a href="en/plc-programming.html" class="lang" hreflang="en">ENG</a>
+      <a href="#inquiry" class="btn btn-blue">문의하기</a>
+      <button class="mbtn" id="mbtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+    <a href="company.html">회사소개</a>
+    <a href="index.html#product">지능형 제어반</a>
+    <a href="control-panel-manufacturing.html" class="msub">제어반 제작</a>
+    <a href="plc-programming.html" class="msub">PLC 프로그램 개발</a>
+    <a href="integrated-control-system.html" class="msub">통합제어시스템</a>
+    <a href="ai-predictive-maintenance.html" class="msub">AI 예지보전</a>
+    <a href="smart-factory.html" class="msub">스마트공장 구축</a>
+    <a href="manufacturing.html">제조기업 도입</a>
+    <a href="partner.html">IT기업 협업</a>
+    <a href="applications.html">적용 분야</a>
+    <a href="index.html#media">미디어</a>
+    <a href="resources.html">자료실</a>
+    <a href="#inquiry">문의하기</a>
+    <div class="mnav-sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+  </nav>
+</header>
+
+<section class="sub-hero" style="--hero-img:url(../img/motion/mo-hero.jpg?v=20261207mo)">
+  <div class="wrap">
+    <p class="crumb"><a href="plc-programming.html">PLC 프로그램 개발</a> <span aria-hidden="true">›</span> 슈나이더 모션 제어</p>
+    <div class="kicker">Schneider Electric Motion</div>
+    <h1>서보·모션 제어,<br><span class="rl">슈나이더 공식 SI 파트너</span>가 직접 합니다.</h1>
+    <div class="hero-cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
+      <a href="#inquiry" class="btn btn-white">구성안 · 견적 문의 →</a>
+      <a href="files/html/DONG-IN-ENSIS_Schneider-Motion-Solution_KR.html" class="btn btn-ghost" target="_blank" rel="noopener">모션 솔루션 소개 자료 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap prod-grid">
+    <figure class="prod-img rv">
+      <img src="img/motion/mo-panel-servo.jpg?v=20261207mo" width="997" height="748" style="height:auto" alt="Lexium 32 서보 드라이브를 여러 대 구성한 제어반 내부" loading="lazy">
+      <figcaption>Lexium 32 서보 드라이브를 구성한 제어반 내부 – 대한화섬 자동 도퍼</figcaption>
+    </figure>
+    <div class="rv">
+      <div class="kicker">One Tool</div>
+      <h2 class="h2">로직·모션·화면을<br><span class="b">하나의 프로젝트로</span></h2>
+      <p class="lead" style="margin-top:14px">EcoStruxure Machine Expert 하나로 PLC 로직, 모션, 서보, HMI를 한 프로젝트 파일에서 개발합니다.</p>
+      <ul class="feat"><li><span class="ic">01</span><div><b>하나의 프로젝트 파일</b><span>프로그램 작성, 모션 프로파일, 화면, 드라이브 설정을 한 파일에서 관리합니다.</span></div></li><li><span class="ic">02</span><div><b>Sercos III 다축 동기</b><span>모션 버스로 여러 축을 동기 운전합니다. PacDrive 3 기준 최대 130축.</span></div></li><li><span class="ic">03</span><div><b>배터리 없는 절대치 엔코더</b><span>엔코더 배터리 없이도 전원을 껐다 켜도 위치를 그대로 기억합니다.</span></div></li><li><span class="ic">04</span><div><b>모터 제원 자동 인식</b><span>커넥터만 연결하면 모터 제원이 드라이브에 자동으로 들어갑니다.</span></div></li><li><span class="ic">05</span><div><b>표준 라이브러리 · 안전 기능</b><span>PackML · R2R 라이브러리, STO · SLS 안전 기능, HTTPS · MQTT 통신을 지원합니다.</span></div></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Line-up</div>
+      <h2 class="h2">기계 규모에 맞춘<br><span class="b">세 단계 모션 시스템</span></h2>
+      <p class="lead" style="margin-top:14px">기계 규모가 달라져도 같은 개발 도구와 같은 프로그램 구조를 씁니다. 세 구성 모두 PLCopen 기반 모션 기능 블록을 제공합니다.</p>
+    </div>
+    <div class="mo-line rv"><div class="mo-card"><small>SIMPLE MOTION</small><h3>M241 + LXM18 · LXM28</h3><p class="for">소형 설비 · 비용을 낮춰야 할 때</p><ul><li>구간을 반복하는 단축 위치 제어</li><li>Modbus TCP · CANopen으로 최대 64축</li><li>PTO 신호로 타사 서보 드라이버 제어</li></ul></div><div class="mo-card"><small>OPTIMIZE MOTION</small><h3>M262 + LXM32</h3><p class="for">중소형 다축 · 간단한 동기 운전</p><ul><li>Sercos III 모션 버스로 다축 동기 제어</li><li>EtherNet/IP로 축별 위치 제어</li><li>Machine Expert에서 바로 쓰는 E-CAM · CNC 기능</li></ul></div><div class="mo-card"><small>HIGH PERFORMANCE</small><h3>PacDrive 3 (LMC + LXM62)</h3><p class="for">중대형 다축 · 고속 라인</p><ul><li>최대 130축 동기 제어 · 다관절 로봇 제어</li><li>DC Bus를 내장한 고성능 드라이브</li><li>R2R부터 Multi-carrier까지 표준 라이브러리</li></ul></div></div>
+    <h3 class="mo-sub rv">서보 모터 · 기계에 맞춰 두 종류</h3>
+    <div class="ref-wrap rv" style="margin-top:0"><table class="ref-tbl"><thead><tr><th>모터</th><th>관성</th><th>연속 토크</th><th>최대 회전수</th><th>맞는 축</th></tr></thead><tbody><tr><td class="cat">BMH · MH3</td><td>중관성</td><td>1.2 ~ 100 N·m</td><td>5,000 rpm</td><td>무거운 부하</td></tr><tr><td class="cat">BSH · SH3</td><td>저관성</td><td>0.21 ~ 33.4 N·m</td><td>9,000 rpm</td><td>빠르게 움직이는 부하</td></tr></tbody></table></div>
+    <p class="fine2 rv" style="margin-top:14px">※ 제품 사양은 슈나이더 일렉트릭 공개 자료 기준이며, 적용 설비의 동작 조건을 협의한 뒤 맞는 구성을 제안합니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Reference</div>
+      <h2 class="h2">서보·모션 제어<br><span class="b">수행 실적</span></h2>
+    </div>
+    <div class="why-grid rv"><div class="why-num"><b>31<sup>축</sup></b><span>Lexium 32 서보 적용 · 4개 프로젝트</span></div><div class="why-num"><b>13<sup>축</sup></b><span>최대 동기 제어 · M262 + Sercos III</span></div><div class="why-num"><b>60<sup>대</sup></b><span>인버터 통합 운전 · 식품 생산 라인</span></div><div class="why-num"><b>PackML</b><span>포장기계 표준 상태 모델 적용</span></div></div>
+    <div class="ref-wrap rv"><table class="ref-tbl"><thead><tr><th>분야</th><th>고객사 · 설비</th><th>제어 구성</th><th>핵심 기술</th></tr></thead><tbody><tr><td class="cat">Material Working</td><td><b>IGis</b><small>TPS 단열 스페이서 생산설비</small></td><td>M262 · 서보 13축(Sercos III) · 인버터 2대</td><td>PackML 표준 · 다축 동기</td></tr><tr><td class="cat">Textile</td><td><b>대한화섬</b><small>Auto Doffer System</small></td><td>M340 · 서보 8축(CANopen) · HMI 3대</td><td>다축 위치결정 · 자동 교체</td></tr><tr><td class="cat">LCD Panel</td><td><b>DMS</b><small>10세대 유리 단동 세정기</small></td><td>M251 + M241 4대 · 서보 7축 · HMI</td><td>모듈 단위 분산 제어</td></tr><tr><td class="cat">Food &amp; Beverage</td><td><b>Hana EnC</b><small>스낵 생산 라인</small></td><td>M340 · 인버터 60대 · SCADA</td><td>라인 드라이브 통합 운전</td></tr><tr><td class="cat">Material Handling</td><td><b>파워엠엔씨</b><small>SMR 연료교체기</small></td><td>M580 · 서보 3축(EtherNet/IP) · ATV930</td><td>고신뢰 이송 · 위치 제어</td></tr><tr><td class="cat">IIoT</td><td><b>KT</b><small>원격 데이터 수집 프로토콜</small></td><td>M262 · HTTPS·JSON 라이브러리 자체 개발</td><td>원격 진단 · 서비스 데이터</td></tr></tbody></table></div>
+    <div class="gal mo-gal"><figure class="rv"><button type="button" aria-label="크게 보기: IGis TPS 생산설비"><img src="img/motion/ref-igis-hmi.jpg?v=20261207mo" data-full="img/motion/ref-igis-hmi.jpg?v=20261207mo" alt="IGis TPS 생산설비 – PackML 상태 모델로 만든 운전 화면" loading="lazy" width="800" height="600"></button><figcaption><b>IGis TPS 생산설비</b><span>PackML 상태 모델로 만든 운전 화면</span></figcaption></figure><figure class="rv"><button type="button" aria-label="크게 보기: 대한화섬 자동 도퍼"><img src="img/motion/ref-daehan-doffer.jpg?v=20261207mo" data-full="img/motion/ref-daehan-doffer.jpg?v=20261207mo" alt="대한화섬 자동 도퍼 – 서보 8축 · HMI 3대" loading="lazy" width="800" height="600"></button><figcaption><b>대한화섬 자동 도퍼</b><span>서보 8축 · HMI 3대</span></figcaption></figure><figure class="rv"><button type="button" aria-label="크게 보기: DMS 10세대 유리 세정기"><img src="img/motion/ref-dms-cleaner.jpg?v=20261207mo" data-full="img/motion/ref-dms-cleaner.jpg?v=20261207mo" alt="DMS 10세대 유리 세정기 – 분산 PLC 5대 · 서보 7축" loading="lazy" width="800" height="600"></button><figcaption><b>DMS 10세대 유리 세정기</b><span>분산 PLC 5대 · 서보 7축</span></figcaption></figure><figure class="rv"><button type="button" aria-label="크게 보기: Hana EnC 스낵 생산 라인"><img src="img/motion/ref-hanaenc-line.jpg?v=20261207mo" data-full="img/motion/ref-hanaenc-line.jpg?v=20261207mo" alt="Hana EnC 스낵 생산 라인 – 인버터 60대 · SCADA" loading="lazy" width="800" height="600"></button><figcaption><b>Hana EnC 스낵 생산 라인</b><span>인버터 60대 · SCADA</span></figcaption></figure><figure class="rv"><button type="button" aria-label="크게 보기: 파워엠엔씨 SMR 연료교체기"><img src="img/motion/ref-powermnc-rfm.jpg?v=20261207mo" data-full="img/motion/ref-powermnc-rfm.jpg?v=20261207mo" alt="파워엠엔씨 SMR 연료교체기 – 서보 3축 · 인버터 이송 제어" loading="lazy" width="800" height="600"></button><figcaption><b>파워엠엔씨 SMR 연료교체기</b><span>서보 3축 · 인버터 이송 제어</span></figcaption></figure><figure class="rv"><button type="button" aria-label="크게 보기: KT 원격 데이터 수집"><img src="img/motion/ref-kt-collector.jpg?v=20261207mo" data-full="img/motion/ref-kt-collector.jpg?v=20261207mo" alt="KT 원격 데이터 수집 – PLC에서 HTTPS·MQTT로 직접 전송" loading="lazy" width="800" height="600"></button><figcaption><b>KT 원격 데이터 수집</b><span>PLC에서 HTTPS·MQTT로 직접 전송</span></figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap prod-grid mo-eng">
+    <div class="rv">
+      <div class="kicker">Engineer</div>
+      <h2 class="h2">PacDrive 3 인증 엔지니어가<br><span class="b">직접 수행합니다</span></h2>
+      <p class="lead" style="margin-top:14px">High Performance Motion의 기반인 PacDrive 3를 Schneider Electric 인증(Level 1·2)을 받은 엔지니어가 직접 설계하고 프로그램합니다.</p>
+      <div class="data"><span>Machine Solutions Associate (SAE)</span><span>Approved System Engineer · PacDrive 3 Level 1</span><span>Certified System Engineer · PacDrive 3 Level 2</span><span>ADE PacDrive expert</span><span>Flexible Control / TVDA</span><span>객체지향(OOP) PLC 프로그래밍</span></div>
+      <p class="fine2" style="margin-top:14px">Schneider Electric 발급 인증 기준</p>
+    </div>
+    <div class="rv">
+      <ul class="feat"><li><span class="ic">01</span><div><b>다축 서보 모션</b><span>서보 동기 · 보간 운전 설계, 모터 사이징, Sercos III · CANopen · EtherNet/IP</span></div></li><li><span class="ic">02</span><div><b>기계 표준 프로그램</b><span>PackML 상태 모델, 객체지향 PLC 프로그래밍, 모듈 단위 분산 제어</span></div></li><li><span class="ic">03</span><div><b>멀티 벤더 PLC · HMI</b><span>Schneider M580 · M340 · M262, Mitsubishi · ABB · LS, Pro-face · Harmony · GOT</span></div></li><li><span class="ic">04</span><div><b>소프트웨어 · 데이터</b><span>C# · C++ · Python, MQTT · HTTPS 전송, 지능형 제어반 데이터 연계</span></div></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Process</div>
+      <h2 class="h2">기계 한 대부터<br><span class="b">비교해 보십시오</span></h2>
+    </div>
+    <div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></div><div class="w">STEP 1</div><h4>대상 기계 선정</h4><p>적용 설비 · 축 수 · 현재 제어 구성 확인</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></div><div class="w">STEP 2</div><h4>구성안 · 견적 비교</h4><p>현재 구성과 슈나이더 구성안을 나란히 비교</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div class="w">STEP 3</div><h4>제작 · 프로그램</h4><p>설계 → 제어반 제작 → 프로그램 → 공장검사(FAT)</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div><div class="w">STEP 4</div><h4>시운전 · 사후관리</h4><p>현장 튜닝 · 시운전, 부산·경남 현장 직접 대응</p></div></div>
+    <p class="proc-sum rv">기계 한 대를 골라 현재 구성과 슈나이더 구성안 · 견적을 나란히 비교하는 것부터 시작하시길 권합니다. <a href="#inquiry">구성안 · 견적 문의 →</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">FAQ</div>
+      <h2 class="h2">자주 묻는 질문</h2>
+    </div>
+    <div class="faq rv"><details><summary>지금 쓰는 PLC가 슈나이더가 아니어도 되나요?</summary><p>네. Simple Motion은 PTO 신호로 타사 서보 드라이버도 제어할 수 있고, 동인엔시스는 Mitsubishi·ABB·LS PLC와 Pro-face·GOT HMI도 다뤄 왔습니다. 기존 제어 환경을 알려 주시면 그대로 둘 부분과 바꿀 부분을 함께 정합니다.</p></details><details><summary>몇 축짜리 기계부터 맡길 수 있나요?</summary><p>단축 반복 위치 제어부터 PacDrive 3 기준 최대 130축 동기 제어까지 대응합니다. 축 수와 동작 조건에 따라 Simple·Optimize·High Performance 중 맞는 구성을 제안합니다.</p></details><details><summary>기계 제작사(OEM)인데 제어 부분만 맡길 수 있나요?</summary><p>네. 제어 설계, 제어반 제작, PLC·모션·HMI 프로그램, 공장검사(FAT), 현장 시운전, 사후관리 가운데 필요한 범위만 맡기실 수 있습니다.</p></details><details><summary>검토하려면 무엇을 알려 드려야 하나요?</summary><p>적용 설비와 축 수, 부하 조건(부하 질량·관성, 속도, 사이클 타임, 정밀도), 사용 중인 PLC·네트워크와 교체·신규 여부를 알려 주십시오. 세부 사양은 기술 미팅에서 함께 확정합니다.</p></details><details><summary>기계 운전 데이터도 받을 수 있나요?</summary><p>네. M262 컨트롤러에서 운전 데이터를 MQTT·HTTPS로 고객이 원하는 형식에 맞춰 보낼 수 있습니다. PLC용 HTTPS·JSON 라이브러리를 직접 개발해 원격 데이터 수집에 적용한 경험이 있습니다.</p></details></div>
+    <div class="corp rv"><a href="files/html/DONG-IN-ENSIS_Schneider-Motion-Solution_KR.html" target="_blank" rel="noopener">슈나이더 모션 솔루션 소개 자료 →</a><a href="news-schneider-motion-solution.html">보도자료 →</a><a href="plc-programming.html">PLC 프로그램 개발 →</a><a href="control-panel-manufacturing.html">제어반 제작 →</a></div>
+  </div>
+</section>
+
+<section class="sec form-sec" id="inquiry">
+  <div class="wrap form-wrap">
+    <div class="form-side rv">
+      <div class="kicker">Inquiry</div>
+      <h2 class="h2">슈나이더 모션<br><span class="b">구성안 · 견적 문의</span></h2>
+      <p class="lead">적용 설비와 축 수를 알려 주시면 구성안과 견적을 함께 드립니다.</p>
+      <ul><li><b>회신</b>영업일 기준 1~2일 이내 연락드립니다.</li><li><b>알려 주실 내용</b>적용 설비와 축 수, 부하 조건(질량·속도·사이클 타임·정밀도), 사용 중인 PLC·네트워크</li><li><b>전화 상담</b><a href="tel:0518623668">051-862-3668</a></li></ul>
+    </div>
+    <div class="rv">
+      <form class="iq" novalidate>
+        <input type="hidden" name="form_type" value="슈나이더 모션 제어"><input type="hidden" name="lang" value="KO">
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row">
+          <div class="fld"><label class="t" for="company">회사명<i>*</i></label><input type="text" id="company" name="company" required autocomplete="organization"></div>
+          <div class="fld"><label class="t" for="name">담당자명<i>*</i></label><input type="text" id="name" name="name" required autocomplete="name"></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
+          <div class="fld"><label class="t" for="phone">연락처<i>*</i></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+        </div>
+        <div class="fld"><label class="t" for="email">이메일<i>*</i></label><input type="email" id="email" name="email" required autocomplete="email"></div>
+        <div class="row">
+          <div class="fld"><label class="t" for="region">설비 소재지 (시·도)</label><input type="text" id="region" name="region" placeholder="예: 경남 김해"></div>
+          <div class="fld"><label class="t" for="control_type">적용 설비 · 축 수 · 현재 구성</label><input type="text" id="control_type" name="control_type" placeholder="예: 포장기 8축, 타사 PLC + 서보"></div>
+        </div>
+        <div class="fld"><label class="t">작업 종류 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="신규 기계 모션 구성"> 신규 기계 모션 구성</label><label><input type="checkbox" name="interest" value="기존 기계 모션 교체"> 기존 기계 모션 교체</label><label><input type="checkbox" name="interest" value="제어반 제작 + 프로그램"> 제어반 제작 + 프로그램</label><label><input type="checkbox" name="interest" value="PacDrive 3 고성능 모션"> PacDrive 3 고성능 모션</label><label><input type="checkbox" name="interest" value="운전 데이터 연동"> 운전 데이터 연동</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
+        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="기계 종류, 축 수, 부하·속도 조건, 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+        <div class="agree">
+          <b>개인정보 수집·이용 안내</b><br>
+          수집 항목: 회사명, 담당자명, 직책, 연락처, 이메일, 문의 내용 · 이용 목적: 문의 확인 및 회신, 상담 진행 · 보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
+          동의를 거부할 수 있으나, 거부 시 문의 접수가 제한됩니다. 자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>을 확인해 주십시오.
+          <label><input type="checkbox" name="agree" value="동의" required> 개인정보 수집·이용에 동의합니다. (필수)</label>
+        </div>
+        <button type="submit" class="btn btn-blue" data-label="문의하기">문의하기</button>
+      </form>
+      <div class="iq-msg ok" style="display:none"><b>문의가 접수되었습니다.</b>검토 후 영업일 기준 1~2일 이내에 연락드리겠습니다.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <img src="img/logo_white.png" alt="(주)동인엔시스">
+        <p class="tag-line">설비를 제어하고, 데이터를 연결하다.</p>
+        <ul>
+          <li>본사 : 부산광역시 부산진구 진연로9번길 47 (양정동)</li>
+          <li>연구소 : 부산광역시 부산진구 진연로9번길 39, 엔에스타워 8층</li>
+          <li>양산 1공장 : 경상남도 양산시 상북면 공원로 107</li>
+          <li>양산 2공장 : 경상남도 양산시 상북면 공원로 103-5</li>
+          <li>기장공장 : 부산광역시 기장군 정관읍 달음산길 20</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>TEL : <a href="tel:0518623668">051-862-3668</a></li>
+          <li>FAX : 051-862-3325</li>
+          <li>E-mail : dongin@donginmne.com</li>
+        </ul>
+        <div class="sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg><span>유튜브</span></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>인스타그램</span></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg><span>스레드</span></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg><span>링크드인</span></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg><span>블로그</span></a></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div><a href="company.html">회사소개</a><a href="resources.html">자료실</a><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="integrated-control-system.html">통합제어시스템</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a><a href="news.html">보도자료</a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener">블로그</a><a href="privacy.html"><b>개인정보처리방침</b></a></div>
+      <div>Copyright ⓒ DONG-IN ENSIS. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js?v=20261205a"></script>
+</body>
+</html>
