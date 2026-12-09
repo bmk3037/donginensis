@@ -153,7 +153,9 @@
    "제어반 제작",
    "시운전",
    "인버터",
-   "AI 제어"
+   "AI 제어",
+   "PLC 프로그램 수정",
+   "단종 PLC"
   ],
   "en_main": [
    "PLC programming"
@@ -163,7 +165,9 @@
    "commissioning",
    "drive",
    "Korea",
-   "AI control"
+   "AI control",
+   "PLC modification",
+   "obsolete PLC"
   ]
  },
  "control-panel-manufacturing.html": {
@@ -175,7 +179,11 @@
    "PLC 제어반",
    "인버터 제어반",
    "공장검사",
-   "부산 제어반"
+   "부산 제어반",
+   "노후 제어반 교체",
+   "펌프 제어반",
+   "송풍기 제어반",
+   "양산 제어반"
   ],
   "en_main": [
    "control panel manufacturer"
@@ -183,7 +191,9 @@
   "en_sub": [
    "PLC control panel",
    "factory acceptance test",
-   "Korea"
+   "Korea",
+   "control panel replacement",
+   "pump control panel"
   ]
  },
  "ai-predictive-maintenance.html": {
