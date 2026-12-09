@@ -12,7 +12,7 @@
 import os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-KO_ONLY = {'404.html', 'members.html', 'internal.html', 'profile.html', 'navercd5da1e18b67bfb5db7a114d9dc4b639.html'}  # 국문 전용으로 둔 페이지
+KO_ONLY = {'404.html', 'members.html', 'internal.html', 'profile.html', 'sales.html', 'navercd5da1e18b67bfb5db7a114d9dc4b639.html'}  # 국문 전용으로 둔 페이지
 bad = []
 
 
@@ -31,7 +31,7 @@ def board(p):
     s = t(p); b = s[s.index('id="docBoard"'):s.index('id="dempty"')]
     secs = re.findall(r'<section class="rpanel" id="([^"]+)".*?</section>', b, re.S)
     bodies = re.findall(r'<section class="rpanel".*?</section>', b, re.S)
-    files = sorted(set(h.replace('../', '', 1) for h in re.findall(r'href="((?:\.\./)?files/[^"]+)"', b)))
+    files = sorted(set(re.sub(r'^(files/view/.+)_en\.html$', r'\1.html', h.replace('../', '', 1)) for h in re.findall(r'href="((?:\.\./)?files/[^"]+)"', b)))   # 증명서 보기(files/view)는 영문이 _en.html
     counts = {i: len(re.findall(r'class="rrow[ "]', body)) for i, body in zip(secs, bodies)}
     label = re.search(r'id="dcount"[^>]*>([^<]+)<', s).group(1)
     return files, counts, label
