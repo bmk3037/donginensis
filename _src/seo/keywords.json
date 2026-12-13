@@ -276,5 +276,28 @@
    "Busan",
    "Korea"
   ]
+ },
+ "inverter.html": {
+  "main": [
+   "인버터"
+  ],
+  "sub": [
+   "인버터 특가",
+   "인버터 교체",
+   "후지 인버터",
+   "슈나이더 인버터",
+   "단종 인버터",
+   "PLC 특가",
+   "인버터 제어반"
+  ],
+  "en_main": [
+   "inverter"
+  ],
+  "en_sub": [
+   "Fuji",
+   "Schneider",
+   "drive replacement",
+   "PLC"
+  ]
  }
 }

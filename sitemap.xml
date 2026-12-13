@@ -64,6 +64,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/inverter.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/inverter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/inverter.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://donginensis.com/en/inverter.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/inverter.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/inverter.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/plc-programming.html</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-programming.html"/>
