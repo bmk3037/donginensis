@@ -12,7 +12,7 @@
 import os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-KO_ONLY = {'404.html', 'members.html', 'internal.html', 'profile.html', 'sales.html', 'navercd5da1e18b67bfb5db7a114d9dc4b639.html'}  # 국문 전용으로 둔 페이지
+KO_ONLY = {'404.html', 'members.html', 'internal.html', 'profile.html', 'sales.html', 'company-profile.html', 'navercd5da1e18b67bfb5db7a114d9dc4b639.html'}  # 국문 전용으로 둔 페이지
 bad = []
 
 
@@ -53,7 +53,7 @@ ok(hist('company.html') == hist('en/company.html'), f'연혁 연도별 항목 �
 # 5. 회사소개서 PDF 장수와 메인 표기
 try:
     import pymupdf as fitz
-    pk = fitz.open(os.path.join(ROOT, 'files/DONG-IN-ENSIS_Company-Profile_KR.pdf')).page_count
+    pk = fitz.open(os.path.join(ROOT, 'files/DONG-IN-ENSIS_Company-Profile-2026_KR.pdf')).page_count   # 홈페이지 회사소개서(통합본, 2026.12.13~)
     pe_doc = fitz.open(os.path.join(ROOT, 'files/DONG-IN-ENSIS_Company-Profile_EN.pdf')); pe = pe_doc.page_count
     ok(pk == pe, f'회사소개서 장수 차이: 국문 {pk} / 영문 {pe}')
     for p, n in [('index.html', pk), ('en/index.html', pe)]:
