@@ -6,7 +6,8 @@
 |---|---|---|
 | `files/DONG-IN-ENSIS_Hydrogen-Profile_KR.pdf` (수소전문기업 사업분야, 21장) | `build_hydrogen.py` | `python3 build_hydrogen.py` → `out/h2_profile.pdf`. 배포본은 글자를 직접 고친 부분이 있어 2026.10 디지털트윈 쪽(12쪽)은 `patch_hydrogen_twin.py`로 끼워 넣음(뒤쪽 번호만 고침). 그림 `twin_lh2.jpg` = 홈페이지 디지털트윈 시연 화면을 액화수소충전소 3D 배경으로 찍은 것 |
 | (예전) 회사소개서 Major Reference 3장 (국문·영문) | `build_reference.py` | `python3 build_reference.py` → `out/ref_KR.pdf`, `out/ref_EN.pdf`. 지금 통합본에는 쓰지 않음(국문·영문 모두 실적 7장으로 교체) |
-| `files/DONG-IN-ENSIS_Company-Profile_KR.pdf` (회사소개서 국문, 23장) | `build_profile_refs.py` | `python3 build_profile_refs.py` → `base/profile_base_KR.pdf`(원본 없는 16장) 사이에 실적 7장을 끼워 `files/`에 저장 |
+| `files/DONG-IN-ENSIS_Company-Profile-2026_KR.pdf` (**통합 회사소개서 국문, 25장** · 홈페이지 회사소개서, 2026.12.13~) | `build_profile_merged.py` | `python3 build_profile_merged.py` → 아래 회사소개서(23장)·영업용(18장)에서 쪽을 골라 묶고 쪽 번호를 다시 매김. 두 원본을 고치면 다시 만들고 모션판(`_src/video/build_company_profile.py`)도 다시 만든다 |
+| `files/DONG-IN-ENSIS_Company-Profile_KR.pdf` (예전 회사소개서 국문, 23장 · 비공개, 통합본 원본) | `build_profile_refs.py` | `python3 build_profile_refs.py` → `base/profile_base_KR.pdf`(원본 없는 16장) 사이에 실적 7장을 끼워 `files/`에 저장 |
 | `files/DONG-IN-ENSIS_Company-Profile_EN.pdf` (회사소개서 영문, 23장 · 국문과 같은 구성) | `build_profile_refs_en.py` | `python3 build_profile_refs_en.py` → `base/profile_base_EN.pdf` 사이에 영문 실적 7장을 끼워 `files/`에 저장(무손실 압축 저장) |
 | `files/DONG-IN-ENSIS_Profile-2026_KR.pdf` (영업용 회사소개서 · 전기제어시스템 설계·제작, 18장) | `build_sales.py` | `python3 build_sales.py [base\|marine\|plant\|machine] [--to "OOO 귀중"] [--contact "담당자 줄"]` → `out/sales_<변형>.pdf`. 자료실에는 `base`를 복사해 올림. 제출처별 변형(marine · plant · machine)은 홈페이지에 올리지 않고 직접 보냄 |
 | `files/DONG-IN-ENSIS_IT-Partner-Proposal_KR.pdf` (IT 파트너 제안서 · MES·AI·디지털트윈 솔루션 기업용, 8장) | `build_partner.py` | `python3 build_partner.py` → `out/partner_KR.pdf`. 디자인은 `build_sales.py`의 CSS·헬퍼를 그대로 씀 |

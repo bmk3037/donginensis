@@ -10,11 +10,14 @@
 - 원본(비공개 문서·docs.json·생성 스크립트)은 저장소 밖에 둔다. 공개 저장소이므로 암호화된 파일만 올린다. 자세한 방법은 `_src/private/README.md`.
 
 ## 국문·영문 일치
-- **영문은 항상 국문과 같은 내용·구성으로 맞춘다.** 국문 페이지·PDF·자료실 목록·보도자료를 바꾸면 같은 작업(같은 PR)에서 영문(`en/` 페이지, 영문 PDF)도 고친다. 국문 전용으로 둔 것만 예외: 파트너 자료실(`members.html`), 내부 자료실(`internal.html`), `404.html`, `profile.html`, `sales.html`(영업용 움직이는 소개서, noindex), 네이버 확인 파일, 영업용 소개서·수소 소개서·리플렛·공급기업 설명서처럼 처음부터 국문판만 있는 PDF.
+- **영문은 항상 국문과 같은 내용·구성으로 맞춘다.** 국문 페이지·PDF·자료실 목록·보도자료를 바꾸면 같은 작업(같은 PR)에서 영문(`en/` 페이지, 영문 PDF)도 고친다. 국문 전용으로 둔 것만 예외: 파트너 자료실(`members.html`), 내부 자료실(`internal.html`), `404.html`, `company-profile.html`(통합 회사소개서), `profile.html`·`sales.html`(예전 두 소개서, 비공개), 네이버 확인 파일, 영업용 소개서·수소 소개서·리플렛·공급기업 설명서처럼 처음부터 국문판만 있는 PDF.
 - 회사소개서: 국문 `_src/profile/build_profile_refs.py` ↔ 영문 `build_profile_refs_en.py`(실적 7장), 본문은 `base/profile_base_KR.pdf` · `base/profile_base_EN.pdf`를 함께 고친다. 장수가 바뀌면 메인(`index.html`, `en/index.html`) 숫자 칸과 자료실 표기도 고친다.
 - 보도자료: 국문 `news-*.html`을 올리면 같은 이름의 `en/` 영문판, 국문·영문 보도자료 목록과 메인 미디어 목록(같은 순서), `sitemap.xml`의 hreflang 짝까지 함께 올린다.
 - 커밋 전 확인: `python3 _src/check_ko_en.py` — 페이지 짝, 자료실 파일·건수, 보도자료 순서, 연혁, 회사소개서 장수가 모두 맞아야 한다.
-- 모션 회사소개서: `profile.html`(국문 전용, noindex)은 회사소개서 23장을 회사소개 영상과 같은 연출·나레이션으로 움직이게 보여 주는 페이지다(대표 요청 2026.11.19, 국문 PDF 링크를 대체 — PDF는 페이지 안에서 내려받기). `TTS_ENGINE=files TTS_FILES_DIR=<녹음 폴더> python3 _src/video/build_profile_motion.py --site`로 만들며, 국문 회사소개서 PDF나 `build_motion.py`의 page_groups·나레이션을 바꾸면 영상과 함께 다시 만든다. 영문은 PDF 그대로 둔다.
+- **회사소개서는 통합본 하나다(대표 결정 2026.12.13).** 홈페이지 회사소개서는 `company-profile.html`(움직이는 판, 국문 전용, noindex) + `files/DONG-IN-ENSIS_Company-Profile-2026_KR.pdf`(25쪽). PDF는 `python3 _src/profile/build_profile_merged.py`가 예전 회사소개서(23쪽)·영업용(18쪽)에서 쪽을 골라 만들고(표지는 지능형 제어반 사진, 마지막 쪽은 「설비를 제어하고, 데이터를 연결하다」 — 견적 의뢰 쪽으로 끝내지 않음), 움직이는 판은 `python3 _src/video/build_company_profile.py --site`(녹음을 새로 넣을 때만 `REC_DIR=<녹음 폴더>`, 쪽마다 NN.mp3)로 만든다. 대본 `_src/video/company-profile/script_kr.json`, 시간표 `timeline_kr.json`. 메인(국문·영문)·자료실 회사소개서 링크는 이것 하나만 둔다.
+- 예전 두 소개서 `profile.html`(회사소개서 23장)·`sales.html`(영업용 18장)과 그 PDF는 비공개로 돌렸다(대표 요청 2026.12.13): 홈페이지·자료실 링크를 빼고 주소로만 열린다(noindex). 통합본 PDF를 다시 만들 원본이라 지우지 않는다.
+- 영문 회사소개서 PDF는 아직 예전 23장 구성이다. 통합본 영문(25장)은 다음 작업으로 만든다(대표 결정 2026.12.13) — 그때까지 `check_ko_en.py`의 장수 차이 1건이 남는다.
+- (예전) 모션 회사소개서: `profile.html`(국문 전용, noindex)은 회사소개서 23장을 회사소개 영상과 같은 연출·나레이션으로 움직이게 보여 주는 페이지다(대표 요청 2026.11.19, 국문 PDF 링크를 대체 — PDF는 페이지 안에서 내려받기). `TTS_ENGINE=files TTS_FILES_DIR=<녹음 폴더> python3 _src/video/build_profile_motion.py --site`로 만들며, 국문 회사소개서 PDF나 `build_motion.py`의 page_groups·나레이션을 바꾸면 영상과 함께 다시 만든다. 영문은 PDF 그대로 둔다.
 - 영문 회사소개서 PDF(`files/DONG-IN-ENSIS_Company-Profile_EN.pdf`)는 홈페이지 어디에도 링크하지 않는다(대표 요청 2026.12.05, 국문·영문 메인·자료실·모션 페이지 모두). 파일은 필요할 때 주소로 열 수 있게 그대로 두고, 국문을 고칠 때 영문 PDF도 계속 함께 고친다.
 - 회사소개 영상(MP4)은 올리지 않는다: 2026.12.05 대표 요청으로 `video/company-intro_kr.mp4`와 회사소개서 표지 배경 영상 `video/profile-cover.mp4`를 내렸다. 회사소개서는 움직이는 HTML판 `profile.html`(표지 배경은 사진 `img/profile-motion/cover.webp` + CSS 확대)과 PDF만 둔다. 자료실에도 영상 줄을 두지 않는다.
 
