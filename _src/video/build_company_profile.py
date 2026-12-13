@@ -29,7 +29,7 @@ IMG = 'img/company-profile'
 AUDIO = 'video/company-profile-narr_kr.mp3'
 PAGE = 'company-profile.html'
 OG = 'img/og_company_profile.jpg'
-VER = '20261213a'
+VER = '20261213b'
 REC_SRC = {25: ('01', 1)}          # 쪽 → (녹음 파일, 그 파일의 몇 번째 문장만) — 25쪽은 01.mp3 첫 문장
 GAP_IN, GAP_OUT, GAP_END = 0.45, 0.7, 2.8   # 마지막 쪽은 끝난 뒤에도 잠시 머문다
 FF, FP = BS.FF, BS.FP
@@ -109,10 +109,12 @@ def slides_html(pages, total):
         p = pg['p']
         if p == 1:
             out.append(f'''<section class="sl cover" id="p1" data-p="1">
-  <div class="stage cvr sales">
+  <div class="stage cvr">
     <img class="bgv" src="{IMG}/cover.webp?v={VER}" width="1920" height="1080" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+    <img class="lg2 an a-logo" src="img/logo_white.png" alt="(주)동인엔시스" width="600" height="110">
     <p class="kk an a-kk">COMPANY PROFILE 2026</p>
     <h1 class="tt"><span class="ln"><span class="an a-t1">설비를 제어하고,</span></span><span class="ln"><span class="an a-t2">데이터를 연결하다.</span></span></h1>
+    <span class="cap">연출 이미지</span>
     <button type="button" class="go an a-go" data-narr>▶ 나레이션과 함께 보기 · {mm}</button>
   </div>
   <p class="pn">1 / {n}</p>
@@ -138,7 +140,8 @@ def build(outdir, rec):
     imgdir = f'{outdir}/{IMG}'; viddir = f'{outdir}/video'
     os.makedirs(imgdir, exist_ok=True); os.makedirs(viddir, exist_ok=True)
     for f in glob.glob(f'{imgdir}/*.webp'): os.remove(f)
-    BS.cover_bg(doc, f'{imgdir}/cover.webp')
+    # 표지 배경: 예전 회사소개서 표지와 같은 사진(글자 없는 원본)에 HTML 로고·제목을 얹는다(대표 요청 2026.12.13)
+    shutil.copy(f'{SITE}/img/profile-motion/cover.webp', f'{imgdir}/cover.webp')
     pages = []
     for pno in range(1, doc.page_count + 1):
         pages.append(BS.export_page(doc, pno, imgdir)); print(f'  p{pno:02d}', len(pages[-1].get('layers', [])), '요소')
@@ -173,7 +176,6 @@ def build(outdir, rec):
     for a, b in rep:
         if a not in tpl: raise SystemExit(f'템플릿에서 못 찾음: {a[:50]}')
         tpl = tpl.replace(a, b)
-    tpl = tpl.replace('</style>\n</head>', BS.COVER_CSS + '</style>\n</head>', 1)
     html_out = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('<!--SLIDES-->', slides)
     open(f'{outdir}/{PAGE}', 'w', encoding='utf-8').write(html_out)
     og_image(outdir)
