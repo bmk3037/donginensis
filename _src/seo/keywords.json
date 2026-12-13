@@ -299,5 +299,17 @@
    "drive replacement",
    "PLC"
   ]
+ },
+ "plc-schneider-motion.html": {
+  "main": [
+   "모션 제어"
+  ],
+  "sub": [
+   "슈나이더 모션",
+   "벡호프",
+   "TwinCAT",
+   "EtherCAT",
+   "서보"
+  ]
  }
 }
