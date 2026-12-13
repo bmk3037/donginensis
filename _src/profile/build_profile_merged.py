@@ -5,7 +5,7 @@
 
 - 원본: files/DONG-IN-ENSIS_Company-Profile_KR.pdf(CP, 23쪽) · files/DONG-IN-ENSIS_Profile-2026_KR.pdf(SP, 18쪽).
   두 원본을 고치면(build_profile_refs.py · build_sales.py) 이 파일을 다시 만들고, 모션판(_src/video/build_company_profile.py)도 다시 만든다.
-- 쪽 순서는 아래 PAGES. 표지는 SP 1쪽 배치에 CP 표지의 지능형 제어반 사진(원본 JPEG 그대로)을 넣는다(대표 요청 2026.12.13).
+- 쪽 순서는 아래 PAGES. 표지는 CP 1쪽(검은 배경 + 지능형 제어반 사진) 그대로 — 영업용 표지(남색 덮개)는 쓰지 않는다(대표 요청 2026.12.13).
   마지막 쪽은 CP 23쪽(설비를 제어하고, 데이터를 연결하다 · QR) — 견적 의뢰 쪽(SP 18쪽)으로 끝내지 않는다(대표 요청 2026.12.13).
 - 오른쪽 아래 쪽 번호는 새 순서로 다시 매긴다(숫자만 지우고 Pretendard 로 다시 씀).
 - 저장은 garbage=3: 같은 원본에서 여러 번 끼워 넣어 겹친 글꼴·그림을 합친다. 모션판은 쪽 그림을 렌더해 쓰므로 그림 번호(xref)에 기대지 않는다.
@@ -21,7 +21,7 @@ FONT = f'{HERE}/fonts/Pretendard-Regular.otf'
 
 # (원본, 원본 쪽) — 나레이션 대본은 _src/video/company-profile/script_kr.json 의 같은 순서
 PAGES = [
-    ('sp', 1),   # 01 표지
+    ('cp', 1),   # 01 표지 (예전 회사소개서 표지: 검은 배경 + 지능형 제어반 사진, 대표 요청 2026.12.13)
     ('sp', 2),   # 02 한눈에 보기
     ('cp', 3),   # 03 대표 인사
     ('cp', 6),   # 04 세 가지 기반
@@ -43,12 +43,6 @@ PAGES = [
     ('sp', 17),  # 24 연혁·인증
     ('cp', 23),  # 25 마무리
 ]
-
-
-def cover_photo(cp):
-    """CP 1쪽 배경 사진(지능형 제어반 · 펌프실) 원본 JPEG"""
-    best = max(cp[0].get_images(full=True), key=lambda im: im[2] * im[3] if im[1] == 0 else 0)
-    return cp.extract_image(best[0])['image']
 
 
 def renumber(out):
@@ -79,8 +73,6 @@ def build():
     out = fitz.open()
     for src, pno in PAGES:
         out.insert_pdf(cp if src == 'cp' else sp, from_page=pno - 1, to_page=pno - 1)
-    x0 = max(out[0].get_images(full=True), key=lambda im: im[2] * im[3])[0]
-    out[0].replace_image(x0, stream=cover_photo(cp))
     renumber(out)
     out.subset_fonts()   # 쪽 번호용으로 넣은 Pretendard 전체 글꼴(1.6MB)과 원본의 전체 글꼴을 쓰는 글자만 남김
     out.set_metadata({'title': '(주)동인엔시스 회사소개서 2026', 'author': '(주)동인엔시스', 'subject': '설비를 제어하고, 데이터를 연결하다'})
