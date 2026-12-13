@@ -223,7 +223,7 @@ function params(L,T,t,pul,w,h){
 function interp(t,an){if(t<=an[0][0])return an[0][1];for(var i=1;i<an.length;i++)if(t<=an[i][0]){var a=an[i-1],b=an[i];return a[1]+(b[1]-a[1])*(t-a[0])/((b[0]-a[0])||1)}return an[an.length-1][1]}
 function vis(e,on){e.style.visibility=on?'visible':'hidden'}
 
-// fast: 화면을 넘겨 볼 때(시작 시각을 당김) · 아니면 나레이션 시각 그대로
+// fast: 화면을 넘겨 볼 때(시작 시각을 당김) · 'count': 완성 화면 그대로(쪽 넘겨 보기·나레이션 모두, 대표 요청 2026.12.13) · false: 나레이션 시각대로 하나씩
 function makeCanvas(pg,fast){
   var pp=p2(pg.p),cv=mk('div','cv'),plate=mk('img','plate',cv);
   plate.src=B+'p'+pp+'_b.webp'+V;plate.alt='';plate.width=1920;plate.height=1080;
@@ -308,7 +308,7 @@ function makeScene(i,local){var it=TL[i],w=mk('div','pslide');
     var v=c.querySelector('video');c.style.position='absolute';c.style.inset='0';w.appendChild(c);coverDelays(c);c.style.setProperty('--t0',local+'s');
     void c.offsetWidth;c.classList.add('play');if(v){v.muted=true;v.playsInline=true;try{v.currentTime=local%17}catch(_){}if(!au.paused)v.play().catch(function(){})}
     return {el:w,update:function(){},video:v}}
-  var cv=makeCanvas(byP[it.p],false);w.appendChild(cv.el);return {el:w,update:cv.update}}
+  var cv=makeCanvas(byP[it.p],'count');w.appendChild(cv.el);return {el:w,update:cv.update}}
 function sceneAt(T){var i=0;for(var j=0;j<TL.length;j++)if(TL[j].start<=T)i=j;return i}
 function clearLive(){Object.keys(live).forEach(function(j){live[j].el.remove()});live={}}
 function tick(){
