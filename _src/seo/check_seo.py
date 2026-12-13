@@ -58,6 +58,7 @@ def main():
     miss = 0
     for page in KW:
         if page.startswith('_'): continue
+        if EN and not KW[page].get('en_main'): continue   # 국문 전용 페이지(영문 검색어 없음)
         title, desc, h1, probs, rows = check(page)
         print(f'■ {page}\n  제목: {title}\n  H1  : {h1}\n  점검: {", ".join(probs) if probs else "이상 없음"}')
         print('  검색어                     제목 설명 H1  본문')
