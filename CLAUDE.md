@@ -26,6 +26,10 @@
 - 메인(`index.html`·`en/index.html`) 미디어 칸의 `<!-- BLOG:START -->`~`<!-- BLOG:END -->` 사이는 `_src/blog/update_blog.py`가 네이버 블로그 donginensis RSS로 채운다(홈페이지에는 블로그 하나만 둔다, 대표 결정 2026.11.05). 깃허브 자동 작업 `.github/workflows/blog.yml`이 3시간마다 돌려 새 글이 있을 때만 main에 커밋한다. 이 구간은 손으로 고치지 않는다.
 - 블로그를 늘리거나 이름을 바꿀 때는 `update_blog.py`의 BLOGS와 메인 블로그 카드(국문·영문)를 함께 고친다.
 
+## 인버터·PLC 공급 (대표 결정, 2026.12.13)
+- `inverter.html`(영문 `en/inverter.html`, 하위메뉴 「인버터·PLC 특가 공급」): **특가는 후지(Fuji Electric)·슈나이더(Schneider Electric)의 인버터·PLC만** 내세운다. 댄포스·ABB·지멘스·LS·미쓰비시는 「취급」으로만 적고 특가·가격 경쟁력 표현을 쓰지 않는다. 가격 숫자는 홈페이지에 넣지 않는다.
+- 「인버터 수리」·긴급 당일 출동은 대표 확인 전까지 쓰지 않는다(교체·설정·시운전으로만).
+
 ## 검색 최적화(SEO)
 - 페이지 제목·설명·본문을 바꿀 때는 `python3 _src/seo/check_seo.py`(국문)·`… en`(영문)으로 목표 검색어(`_src/seo/keywords.json`)가 빠지지 않았는지 확인한다. 절차는 `.claude/skills/seo/SKILL.md`.
 
