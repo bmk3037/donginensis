@@ -1,0 +1,186 @@
+[data-scene="company"] .sub-hero{--photo:url("../img/sites/hq-ns-tower.jpg")}
+[data-scene="manufacturing"] .sub-hero{--photo:url("../img/apps/mfg-steel-blower.jpg")}
+[data-scene="control-panel-manufacturing"] .sub-hero{--photo:url("../img/panel/panel-workshop-wiring.jpg")}
+[data-scene="ai-predictive-maintenance"] .sub-hero{--photo:url("../img/guide/motor-sensor.jpg")}
+[data-scene="integrated-control-system"] .sub-hero{--photo:url("../img/apps/marine-deck.jpg")}
+[data-scene="hydrogen-control-system"] .sub-hero{--photo:url("../img/h2/h2-station-forecourt.jpg")}
+[data-scene="plc-programming"] .sub-hero{--photo:url("../img/plc/plc-programming-engineer.jpg")}
+[data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/motion/mo-panel-servo.jpg")}
+[data-scene="partner"] .sub-hero{--photo:url("../img/guide/it-ot-collab.jpg")}
+[data-scene="inverter"] .sub-hero{--photo:url("../img/plc/plc-rack-inverter.jpg")}
+[data-scene="applications"] .sub-hero{--photo:url("../img/apps/mfg-auto-parts.jpg")}
+[data-scene="privacy"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg")}
+[data-scene="news"] .sub-hero{--photo:url("../img/news/scene-robot-cell-panel.jpg")}
+[data-scene="resources"] .sub-hero{--photo:url("../img/guide/office-dashboard.jpg")}
+[data-scene="news-schneider-motion-solution"] .sub-hero{--photo:url("../img/news/motion-panel-engineer.jpg")}
+[data-scene="news-busan-strategic-leader-2027"] .sub-hero{--photo:url("../img/news/scene-robot-cell-panel.jpg")}
+[data-scene="news-smart-factory-supplier"] .sub-hero{--photo:url("../img/news/scene-cnc-consult.jpg")}
+[data-scene="news-it-partner-ot"] .sub-hero{--photo:url("../img/news/scene-it-ot-team.jpg")}
+[data-scene="news-flyasia-2026"] .sub-hero{--photo:url("../img/news/scene-expo-booth.jpg")}
+[data-scene="news-innovation-premier-1000"] .sub-hero{--photo:url("../img/control-panel.jpg")}
+[data-scene="news-industrial-ai-energy-saving"] .sub-hero{--photo:url("../img/news/scene-current-measure.jpg")}
+[data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg")}
+[data-scene="news-hybrid-fishing-vessel"] .sub-hero{--photo:url("../img/news/scene-hybrid-fishing-room.jpg")}
+[data-scene="news-hydrogen-patents-5"] .sub-hero{--photo:url("../img/news/scene-rnd-lab.jpg")}
+[data-scene="news-pre-hydrogen-company"] .sub-hero{--photo:url("../img/news/scene-h2-pump-skid.jpg")}
+[data-scene="news-lh2-station-control"] .sub-hero{--photo:url("../img/news/scene-h2-control-room.jpg")}
+[data-scene="news-strong-small-business-2024"] .sub-hero{--photo:url("../img/apps/mfg-panel-line.jpg")}
+[data-scene="news-chungnam-hospital-ship"] .sub-hero{--photo:url("../img/news/scene-hybrid-vessel-room.jpg")}
+[data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/field-panel.jpg")}
+[data-scene="news-iso-integrated-management"] .sub-hero{--photo:url("../img/news/news-iso-integrated-management-factory.jpg")}
+/* 03 | Transparent navigation, full-frame video and photographed services. */
+:root{--ens:#1857A5;--signal:#E83E30;--ink2:#0c2545;--stroke:#cfdaea}
+body[data-di=page] .hd:not(.on),body[data-di=article] .hd:not(.on){
+ background:linear-gradient(180deg,rgba(3,18,40,.55),rgba(3,18,40,.24));border-bottom:1px solid #ffffff21
+}
+body[data-di] .hd.on{border-bottom:1px solid #e1e8f2;box-shadow:0 2px 15px #0a2c500b}
+body[data-di] .hd .gnb>a,body[data-di] .hd .gnb-dd>a{letter-spacing:-.014em;font-weight:650}
+body[data-di] .hd .hd-r .btn{border-radius:5px}
+.hd:not(.on) .hd-r .btn{box-shadow:inset 0 0 0 1px #ffffff33}
+.hd.on :is(a,button):focus-visible{outline-color:#1857a5;box-shadow:none}
+/* The picture, wordmark, underline and video geometry are those of the first concept. */
+body[data-scene=index] .hero .hero-fx{opacity:.34}
+body[data-scene=index] .hero h1{font-weight:790;letter-spacing:-.039em}
+body[data-scene=index] .hero h1 .rl::after{height:.052em;background:var(--signal)}
+body[data-scene=index] .hero .cta .btn{border-radius:5px}
+body[data-scene=index] .hero .cta .btn-white{background:#1857a5;color:#fff;border-color:#6599d3}
+body[data-scene=index] .hero .cta .btn-white:hover{background:#114887}
+body[data-scene=index] .hero .tag{font-weight:580;letter-spacing:.02em}
+body[data-scene=index] .hero .note .wrap{opacity:1}
+@media(min-width:768px){
+ body[data-scene=index] .hero:after{background:linear-gradient(0deg,#031732f5 0%,#051b36b0 10%,transparent 26%),linear-gradient(90deg,#031630f5,#092b52c7 39%,#0928494d 64%,#081a3012 85%)}
+ body[data-scene=index] .hero p{letter-spacing:-.014em;color:#f2f6fd}
+ body[data-scene=index] .hero .cta .btn{min-width:183px;justify-content:center}
+ body[data-scene=index] .hero .note{bottom:29px}
+ body[data-scene=index] .hero .note .wrap{display:flex;flex-wrap:nowrap;gap:clamp(16px,2.4vw,40px);text-shadow:none;align-items:stretch}
+ body[data-scene=index] .hero .note .wrap>span{display:flex;flex-flow:column;align-items:flex-start;justify-content:flex-end;font-weight:490;line-height:1.35;letter-spacing:-.012em;font-size:14px;color:#d7e4f3;padding-top:14px;min-width:125px}
+ body[data-scene=index] .hero .note .wrap>span:before{background:#daeaff5c}
+ body[data-scene=index] .hero .note .wrap>span b{display:block;margin:0 0 5px;font-size:clamp(18px,1.39vw,23px);font-weight:700;letter-spacing:-.025em;line-height:1.25;color:white}
+ body[data-scene=index] .hero .note .wrap>span:nth-child(-n+2) b{font-size:clamp(24px,2vw,32px);line-height:1.04;font-weight:750}
+ body[data-scene=index] .hero .note .wrap>span:nth-child(-n+2):before{background:linear-gradient(90deg,#72b1ff 0 38px,#daeaff5c 38px)}
+ body[data-scene=index] .hero .snd-btn{bottom:34px}
+ body[data-scene=index] .hero .hero-cap{bottom:44px}
+}
+@media(min-width:971px) and (max-width:1230px){
+ body[data-scene=index] .hero .note .wrap{gap:15px}
+ body[data-scene=index] .hero .note .wrap>span{min-width:100px;font-size:12px}
+ body[data-scene=index] .hero .note .wrap>span b{font-size:16px}
+ html[lang=en] body[data-scene=index] .hero .note .wrap>span b{font-size:15px}
+}
+@media(min-width:768px) and (max-width:970px){
+ body[data-scene=index] .hero .note .wrap{gap:16px}
+ body[data-scene=index] .hero .note .wrap>span{min-width:0;font-size:12px}
+ body[data-scene=index] .hero .note .wrap>span b{font-size:14px}
+ body[data-scene=index] .hero .note .wrap>span:nth-child(-n+2) b{font-size:18px}
+ body[data-scene=index] .hero .hero-cap{bottom:117px}
+ body[data-scene=index] .hero .snd-btn{bottom:107px}
+}
+@media(max-width:767px){
+ body[data-scene=index] .hero .note .wrap>span{padding-top:11px;font-weight:500;color:white}
+ body[data-scene=index] .hero .note .wrap>span b{font-weight:750;color:white}
+ body[data-scene=index] .hero .note .wrap>span:before{background:#c0dfff88}
+ body[data-scene=index] .hero .cta .btn{min-height:48px}
+ body[data-scene=index] .hero:after{background:linear-gradient(180deg,#041527ed 0%,#072344dc 38%,#0a2a4fa6 49%,#061f3821 66%,#071b3512 80%,#03152e6b)}
+}
+/* Full bleed photo and navy gradient. Only the appropriate photo is requested. */
+body[data-scene] .sub-hero:not(.has-video){background:#071d37;isolation:isolate}
+body[data-scene] .sub-hero:not(.has-video)::before{
+ background-image:var(--photo,var(--hero-img,url("../video/hero_poster.jpg")));background-size:cover;background-position:var(--focus,center 49%);opacity:1;inset:0;filter:saturate(.86)
+}
+body[data-scene] .sub-hero:not(.has-video)::after{
+ background:linear-gradient(90deg,rgba(3,20,45,.98) 0%,rgba(5,30,63,.93) 24%,rgba(7,37,75,.80) 43%,rgba(6,40,78,.31) 70%,rgba(4,26,50,.07) 100%),
+ linear-gradient(180deg,rgba(4,22,44,.75) 0%,rgba(4,22,44,.18) 24%,transparent 56%,rgba(2,20,43,.32) 100%)
+}
+body[data-scene] .sub-hero:not(.has-video) .wrap>*{max-width:min(68%,810px)}
+body[data-scene] .sub-hero:not(.has-video) .kicker{color:#d4e9ff;letter-spacing:.078em;font-weight:650;font-size:14px}
+body[data-scene] .sub-hero:not(.has-video) .kicker::before{width:29px;height:3px;background:var(--signal)}
+body[data-scene] .sub-hero:not(.has-video) h1{letter-spacing:-.038em;line-height:1.24;font-weight:770;text-shadow:0 2px 14px #011c382b}
+body[data-scene] .sub-hero:not(.has-video) .rl::after{height:.05em;bottom:.018em}
+body[data-scene] .sub-hero:not(.has-video) p{color:#edf5ff;line-height:1.67;font-weight:480}
+body[data-scene] .sub-hero:not(.has-video) .hero-key{border:0;padding:0;background:none;margin:1px 0 0;font-weight:500;font-size:clamp(16px,1.4vw,21px);letter-spacing:-.018em;color:#f3f7ff}
+body[data-scene] .sub-hero .hero-key span{display:block}
+body[data-scene] .sub-hero .btn-white{box-shadow:none;color:var(--ens)}
+body[data-scene] .sub-hero .btn-ghost{background:rgba(4,23,46,.52);border-color:#e2efffc4}
+body[data-scene] .sub-hero .btn:hover{background:var(--ens);color:white}
+body[data-scene] .sub-hero .hero-cta .btn{border-radius:5px}
+body[data-scene] .sub-hero .mo-pill{background:#092648bd;border-color:#b3c8e99e}
+body[data-scene] .sub-hero .mo-pill b{white-space:nowrap;flex:none}
+body[data-scene] .sub-hero .crumb,body[data-scene] .sub-hero .crumb a{opacity:1;color:#dbe9ff}
+body[data-scene] .sub-hero .news-meta,body[data-scene] .sub-hero .news-sub{color:#edf4fb;opacity:1}
+body[data-scene] .sub-hero.has-video .sup27-badge{background:#1857a5;color:white;border:1px solid #ffffff6b}
+body[data-scene=company] .sub-hero{--focus:center 43%}
+body[data-scene=ai-predictive-maintenance] .sub-hero{--focus:50% 46%}
+body[data-scene=control-panel-manufacturing] .sub-hero{--focus:50% 52%}
+body[data-scene=integrated-control-system] .sub-hero{--focus:50% 36%}
+body[data-scene=hydrogen-control-system] .sub-hero{--focus:center 46%}
+body[data-scene=partner] .sub-hero{--focus:center 38%}
+@media(min-width:971px){
+ body[data-scene] .sub-hero:not(.has-video):has(.hero-cta){padding:clamp(175px,13vw,220px) 0 clamp(96px,7.6vw,136px)}
+ body[data-scene] .sub-hero:not(.has-video) h1{font-size:clamp(40px,4.05vw,60px)}
+ body[data-scene] .sub-hero:not(.has-video) .hero-cta{margin-top:31px!important}
+ body[data-scene] .sub-hero:not(.has-video) .hero-cta .btn{padding-inline:22px;min-height:52px}
+ html[lang=en] body[data-scene] .sub-hero:not(.has-video) h1{font-size:clamp(39px,3.72vw,55px);word-break:normal}
+}
+@media(min-width:768px) and (max-width:970px){
+ body[data-scene] .sub-hero:not(.has-video) .wrap>*{max-width:78%}
+ body[data-scene] .sub-hero:not(.has-video) .btn{padding-inline:16px}
+}
+@media(max-width:767px){
+ body[data-scene] .sub-hero:not(.has-video) .wrap>*{max-width:100%}
+ body[data-scene] .sub-hero:not(.has-video){padding:127px 0 84px}
+ body[data-scene] .sub-hero:not(.has-video):has(.hero-cta){padding:124px 0 112px}
+ body[data-scene] .sub-hero:not(.has-video)::before{background-position:var(--mobile-focus,68% 50%);background-size:cover}
+ body[data-scene] .sub-hero:not(.has-video)::after{background:linear-gradient(90deg,#031932bb,#08294d30),linear-gradient(180deg,#03172fdf 0%,#07264ace 41%,#071d34a6 66%,#051a313d 100%)}
+ body[data-scene] .sub-hero:not(.has-video) .kicker{font-size:12px;letter-spacing:.055em}
+ body[data-scene] .sub-hero:not(.has-video) h1{line-height:1.32;letter-spacing:-.034em;font-size:clamp(27px,7.35vw,40px);text-wrap:pretty}
+ body[data-scene] .sub-hero:not(.has-video) .hero-cta{gap:9px!important;margin-top:27px!important}
+ body[data-scene] .sub-hero:not(.has-video) .btn{font-size:14px;padding:11px 15px;min-height:46px}
+ body[data-scene] .sub-hero:not(.has-video) .hero-key{font-size:clamp(14px,3.9vw,17px)}
+ body[data-scene] .sub-hero:not(.has-video) .hero-cta [data-pop-thumb]{background:#092640aa}
+ body[data-scene=control-panel-manufacturing] .sub-hero,body[data-scene=integrated-control-system] .sub-hero{--mobile-focus:92% 50%}
+ body[data-scene=ai-predictive-maintenance] .sub-hero{--mobile-focus:70% 50%}
+ body[data-scene=manufacturing] .sub-hero{--mobile-focus:43% 50%}
+ body[data-di=article] .sub-hero:not(.has-video){padding:124px 0 75px!important}
+}
+
+body[data-scene] .prod-img figcaption{background:#102e53;color:#eef6ff;padding:14px 18px;font-weight:480;border:0}
+body[data-scene] .pt-fig,body[data-scene] .sec .sfig{background-color:#f7fbff;background-image:linear-gradient(#1857a509 1px,transparent 1px),linear-gradient(90deg,#1857a509 1px,transparent 1px);background-size:24px 24px}
+body[data-scene] .sec .sfig{border:1px solid #c2d3e7;border-radius:5px;padding:0 22px 18px;overflow:hidden}
+body[data-scene] .sec .sfig .sfig-t{margin:0 -22px 20px;background:#0e315b;border-left:6px solid var(--ens);padding:15px 22px;color:white;font-size:17px;line-height:1.5}
+body[data-scene] .sfig .sfig-n{color:#3a526e;background:#fff;padding:14px 18px;border-left:2px solid #9ebadd}
+body[data-scene] .sec .ref-tbl thead th{background:#103762;padding-block:17px}
+body[data-scene] .sec .ref-tbl tbody td.cat{font-weight:700}
+body[data-scene] .sec:has(.faq){background:#f2f6fb}
+body[data-scene] .faq{border-top:2px solid #173f73;margin-top:28px}
+body[data-scene] .faq details{background:none}
+body[data-scene] .faq summary{font-size:clamp(16px,1.25vw,19px);padding:22px 18px 22px 58px;position:relative;letter-spacing:-.013em}
+body[data-scene] .faq summary:before{position:absolute;content:"Q";color:var(--ens);top:21px;left:20px;font-size:1.06em;font-weight:750}
+body[data-scene] .faq details[open]{background:white;box-shadow:inset 4px 0 var(--ens)}
+body[data-scene] .faq details[open] summary{color:var(--ens);padding-bottom:8px;background:none}
+body[data-scene] .faq details[open] summary:after{color:var(--signal)}
+body[data-scene] .faq details p{padding:2px 42px 26px 58px;max-width:82ch;line-height:1.83;color:#405671}
+body[data-scene] .faq-more{justify-self:start;background:white;color:var(--ens);border-radius:4px;padding:12px 20px;border:1px solid #a6bdd8}
+body[data-scene] .press-list a{padding-block:23px}
+body[data-scene] .press-list .pt{font-size:clamp(16px,1.35vw,20px);color:var(--ink2)}
+body[data-scene] .press-list .pd{font-weight:560;color:#446282}
+body[data-scene] .press-list a:hover{background:#f4f8fd}
+body[data-di=article] .policy>p:first-of-type{font-size:clamp(17px,1.42vw,21px);line-height:1.75;border-left:4px solid var(--ens);padding-left:22px;margin-bottom:32px;letter-spacing:-.02em}
+body[data-di=article] .policy p{letter-spacing:-.014em}
+body[data-scene] .rpanel{border-radius:5px;box-shadow:none;border-color:#c9d6e8}
+body[data-scene] .rp-h i{border-radius:4px;background:#e7f1fe;color:#1857a5}
+body[data-scene] .rpanel.open .rp-h i{background:var(--ens);color:white}
+body[data-scene] .rpanel.open .rp-h{background:#eef5fe}
+@media(min-width:1051px){
+ body[data-scene] .sec>.wrap:has(>.faq){display:grid;grid-template-columns:minmax(218px,26%) minmax(0,1fr);gap:0 6%;align-items:start}
+ body[data-scene] .sec>.wrap:has(>.faq)>div:first-child{grid-column:1;grid-row:1}
+ body[data-scene] .sec>.wrap:has(>.faq)>:not(:first-child){grid-column:2}
+ body[data-scene] .sec .wrap>.faq{margin:0}
+ body[data-scene] .sec .wrap:has(>.faq) h2{font-size:clamp(33px,2.65vw,40px)}
+}
+@media(max-width:767px){
+ body[data-scene] .sec .sfig{padding:0 11px 12px}
+ body[data-scene] .sec .sfig .sfig-t{margin:0 -11px 14px;padding:12px 14px;font-size:15px}
+ body[data-scene] .faq summary{padding:17px 12px 17px 38px;font-size:16px}
+ body[data-scene] .faq summary:before{top:16px;left:12px}
+ body[data-scene] .faq details p{padding:0 16px 21px 38px;font-size:15px}
+}
