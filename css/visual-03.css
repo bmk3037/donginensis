@@ -184,3 +184,8 @@ body[data-scene] .rpanel.open .rp-h{background:#eef5fe}
  body[data-scene] .faq summary:before{top:16px;left:12px}
  body[data-scene] .faq details p{padding:0 16px 21px 38px;font-size:15px}
 }
+
+/* Separate the inquiry from the FAQ on service pages. */
+body[data-scene] section.sec:has(.faq) + section.form-sec#inquiry {
+  background-color: #deebf9;
+}
