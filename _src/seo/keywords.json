@@ -265,7 +265,11 @@
    "스마트공장 공급기업",
    "스마트공장 지원사업",
    "설비 데이터",
-   "MES"
+   "MES",
+   "MES 연동",
+   "설비 데이터 수집",
+   "경남",
+   "스마트공장 구축 업체"
   ],
   "en_main": [
    "smart factory"
@@ -274,7 +278,10 @@
    "equipment data",
    "MES",
    "Busan",
-   "Korea"
+   "Korea",
+   "MES integration",
+   "smart factory supplier",
+   "Gyeongnam"
   ]
  },
  "inverter.html": {
