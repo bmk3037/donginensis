@@ -11,6 +11,10 @@
   녹음 속 쉼 위치에서 자막을 나눈다(쉼이 뚜렷하지 않으면 글자 수 비율). 25쪽(마무리)은 01.mp3 첫 문장 「설비를 제어하고, 데이터를 연결하다.」를 다시 쓴다
   (예전 마무리였던 견적 의뢰 쪽 녹음 대신, 대표 요청 2026.12.13). 새로 녹음하면 REC_SRC 에서 25를 빼면 된다.
 - 시간표는 timeline_kr.json 에 저장해 두어, 녹음 없이도 그림만 다시 만들 수 있다.
+- 2026.12.15 대본 v3(쪽맞춤): 쪽마다 화면에 보이는 내용을 읽도록 다시 쓰고, 타입캐스트 '필재' 1.0배로 문장마다 녹음해 붙임(4분 1초).
+  timeline_kr.json 의 쪽마다 marks = [[쪽 시작 기준 초, [x0,y0,x1,y1] (1920×1080)]] 는 말에 맞춰 뜨는 빨간 강조 상자.
+  나레이션 화면에서는 사진이 쪽 길이 동안 한 방향으로 천천히 다가오고(narr_motion), 표지는 손대지 않는다.
+  REC_DIR 로 다시 녹음하면 marks 가 빠지므로, 그때는 저장된 timeline_kr.json 의 marks 를 옮겨 붙인다.
 - 쪽 연출·플레이어는 build_sales_motion.py(쪽 구조 자동 연출) · profile_motion_template.html 을 그대로 쓴다. 나레이션 화면은 쪽 전체를 바로 보여 준다.
 """
 import json, os, re, sys, glob, shutil, subprocess
@@ -29,7 +33,7 @@ IMG = 'img/company-profile'
 AUDIO = 'video/company-profile-narr_kr.mp3'
 PAGE = 'company-profile.html'
 OG = 'img/og_company_profile.jpg'
-VER = '20261213b'
+VER = '20261215a'
 REC_SRC = {25: ('01', 1)}          # 쪽 → (녹음 파일, 그 파일의 몇 번째 문장만) — 25쪽은 01.mp3 첫 문장
 GAP_IN, GAP_OUT, GAP_END = 0.45, 0.7, 2.8   # 마지막 쪽은 끝난 뒤에도 잠시 머문다
 FF, FP = BS.FF, BS.FP
@@ -134,6 +138,27 @@ def og_image(outdir):
     im.crop((0, top, 1200, top + 630)).save(f'{outdir}/{OG}', quality=88)
 
 
+def narr_motion(t):
+    """나레이션 화면: 사진은 쪽 길이 동안 한 방향으로 천천히 밀고, 쪽 전체도 아주 조금 밀고, 말에 맞춰 빨간 강조 상자(marks). 표지는 그대로."""
+    def rep(a, b):
+        if t.count(a) != 1: raise SystemExit(f'narr_motion: 템플릿에서 못 찾음 {a[:40]}')
+        return t.replace(a, b)
+    t = rep('.cnt{', '.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}\n'
+            '.mk{position:absolute;border:4px solid #E5392B;border-radius:16px;box-shadow:0 0 0 7px rgba(229,57,43,.13),0 10px 30px rgba(229,57,43,.18);pointer-events:none;visibility:hidden}\n.cnt{')
+    t = rep('function makeCanvas(pg,fast){', 'function makeCanvas(pg,fast,NAR){')
+    t = rep("im.style.transform='scale('+(1+.12*Math.exp(-Math.max(0,u-Dd)/tau))+')'});",
+            "im.style.transform='scale('+(NAR?1+.075*cl(t/NAR.dur):1+.12*Math.exp(-Math.max(0,u-Dd)/tau))+')'});")
+    t = rep("  return {el:cv,update:function(t){for(var i=0;i<items.length;i++)items[i](t)},swap:swap+.25}}",
+            """  if(NAR){var cam=mk('div','cam');while(cv.firstChild)cam.appendChild(cv.firstChild);cv.appendChild(cam);
+    var MK=NAR.marks||[];MK.forEach(function(m,k){var b=m[1],P=8,e=mk('div','mk',cam),a=m[0],z=MK[k+1]?Math.min(a+2.8,MK[k+1][0]+.12):a+2.8;
+      e.style.left=(b[0]-P)+'px';e.style.top=(b[1]-P)+'px';e.style.width=(b[2]-b[0]+2*P)+'px';e.style.height=(b[3]-b[1]+2*P)+'px';
+      items.push(function(t){var u=(t-a)/.32,o=Math.min(cl(u),1-cl((t-z)/.35));if(o<=0){vis(e,0);return}vis(e,1);e.style.opacity=o;e.style.transform='scale('+(1+.05*(1-out3(u)))+')'})});
+    items.push(function(t){cam.style.transform='scale('+(1+.03*cl(t/NAR.dur))+')'})}
+  return {el:cv,update:function(t){for(var i=0;i<items.length;i++)items[i](t)},swap:swap+.25}}""")
+    t = rep("var cv=makeCanvas(byP[it.p],'count');w.appendChild(cv.el);", "var cv=makeCanvas(byP[it.p],'count',it);w.appendChild(cv.el);")
+    return t
+
+
 def build(outdir, rec):
     script = json.load(open(SCRIPT, encoding='utf-8'))
     doc = fitz.open(BS.PDF); assert doc.page_count == len(script), (doc.page_count, len(script))
@@ -177,6 +202,7 @@ def build(outdir, rec):
         if a not in tpl: raise SystemExit(f'템플릿에서 못 찾음: {a[:50]}')
         tpl = tpl.replace(a, b)
     html_out = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':'))).replace('<!--SLIDES-->', slides)
+    html_out = narr_motion(html_out)
     open(f'{outdir}/{PAGE}', 'w', encoding='utf-8').write(html_out)
     og_image(outdir)
     sz = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(imgdir) for f in fs)
