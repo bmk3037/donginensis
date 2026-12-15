@@ -108,7 +108,7 @@ def timeline_from_recordings(script, rec, viddir):
 
 def slides_html(pages, total):
     n = len(pages); out = []
-    mm = f'{int(total // 60)}분 {int(round(total % 60))}초'
+    mm = f'{int(total // 60)}분 {int(total % 60)}초'   # 재생기 m:ss 와 같게 버림
     for pg in pages:
         p = pg['p']
         if p == 1:
