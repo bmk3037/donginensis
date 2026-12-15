@@ -225,14 +225,17 @@
   ],
   "sub": [
    "지능형 제어반",
-   "설비 모니터링"
+   "설비 모니터링",
+   "디지털 트윈",
+   "3D"
   ],
   "en_main": [
    "digital twin"
   ],
   "en_sub": [
    "Intelligent Control Panel",
-   "equipment monitoring"
+   "equipment monitoring",
+   "3D"
   ]
  },
  "hydrogen-control-system.html": {
