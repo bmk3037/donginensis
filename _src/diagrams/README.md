@@ -10,6 +10,7 @@
 |---|---|---|
 | `security` | `manufacturing.html` · 영문 `#security` | 연결 구조와 보안 원칙 |
 | `business` | `company.html` `#business` | 지능형 제어반을 중심으로 (영문 페이지엔 이 절이 아직 없음) |
+| (`fig_dc_cards.py`) | `equipment-data-collection.html` · 영문 | 삽화 카드 3장(수집 방식·끊김 대비·암호화 전송) — `_src/seo/build_data_collection.py`가 페이지를 만들 때 같이 그림 |
 | `h2scope` | `hydrogen-control-system.html` · 영문 `#h2scope` | 수소 설비별 제어 범위 |
 
 ## 색
