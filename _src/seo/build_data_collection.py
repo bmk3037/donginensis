@@ -99,12 +99,12 @@ BODY_KO = '''<section class="sub-hero">
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
-      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다.</p>
+      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
         <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
         <li><span class="ic">03</span><div><b>회전 · 진동</b><span>회전속도, 진동</span></div></li>
-        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력</span></div></li>
+        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력 — 이 기록으로 설비 가동률을 계산합니다</span></div></li>
       </ul>
     </div>
     <figure class="prod-img rv">
@@ -205,12 +205,12 @@ BODY_EN = '''<section class="sub-hero">
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">What equipment data<br><span class="b">collection gathers</span></h2>
-      <p class="lead">Equipment data collection automatically records values from running machines at set intervals and sends them to a server. Readings once written by hand are kept 24 hours a day, and you are alerted as soon as one goes out of range.</p>
+      <p class="lead">Equipment data collection automatically records values from running machines at set intervals and sends them to a server. Readings once written by hand are kept 24 hours a day, and you are alerted as soon as one goes out of range. It is the first step of smart factory data collection and the basis for remote monitoring, equipment uptime tracking and predictive maintenance.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>Temperature</b><span>Motor winding (U, V, W), bearing, ambient temperature and humidity</span></div></li>
         <li><span class="ic">02</span><div><b>Electrical</b><span>Voltage, current and energy, read from drives (VFDs), motor protection relays and meters</span></div></li>
         <li><span class="ic">03</span><div><b>Speed and vibration</b><span>Rotational speed and vibration</span></div></li>
-        <li><span class="ic">04</span><div><b>Run status</b><span>Run, stop and fault signals with alarm history</span></div></li>
+        <li><span class="ic">04</span><div><b>Run status</b><span>Run, stop and fault signals with alarm history, used to calculate equipment uptime</span></div></li>
       </ul>
     </div>
     <figure class="prod-img rv">
@@ -289,36 +289,32 @@ BODY_EN = '''<section class="sub-hero">
 CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 설비를 <em>제어하는 PLC가 데이터까지 직접 서버로 보냅니다.</em> 설비에 내린 지령과 그 결과(측정값·상태·알람)가 같은 시각에 함께 기록되어, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.</p>
     %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
-      <thead><tr><th>구분</th><th>① 일반 센서로 직접 수집</th><th>② Edge 게이트웨이(산업용 PC 포함)</th><th>③ 지능형 제어반 — 제어와 데이터를 한 번에</th></tr></thead>
+      <thead><tr><th>구분</th><th>① 센서를 따로 붙여 수집</th><th>② Edge 게이트웨이</th><th>③ 지능형 제어반</th></tr></thead>
       <tbody>
-        <tr><th>아는 것</th><td>붙인 센서의 값(온도·진동 등)</td><td>PLC·인버터에서 읽어 온 값</td><td class="me">측정값 + 운전 지령·상태·알람·인터록</td></tr>
-        <tr><th>값의 이유</th><td>알기 어려움 — 부하 변화인지 이상인지 구분이 어려움</td><td>읽도록 설정한 값까지만</td><td class="me">같은 PLC가 같은 시각에 「무엇을 시켰고 어떻게 됐는지」 기록</td></tr>
-        <tr><th>데이터 전송</th><td>센서 → 수신기·전용 플랫폼</td><td>제어반 → 게이트웨이 → 서버</td><td class="me">제어반 PLC → 서버 직접(MQTT·HTTPS, TLS)</td></tr>
-        <tr><th>추가 장비 · 관리</th><td>센서·수신기, 배터리·무선 연결 관리</td><td>게이트웨이(PC), 장애·보안 업데이트 관리</td><td class="me">없음 — 제어반 하나</td></tr>
-        <tr><th>잘 맞는 경우</th><td>설비 몇 대를 빨리 시험해 볼 때</td><td>제어반을 손대지 않고 기존 신호만 읽을 때</td><td class="me">제어반을 새로 짓거나 교체할 때, 데이터를 AI·예지보전에 제대로 쓰려 할 때</td></tr>
+        <tr><th>아는 것</th><td>센서 값만</td><td>읽어 온 값만</td><td class="me">값 + 지령·상태·알람</td></tr>
+        <tr><th>추가 장비</th><td>센서·수신기</td><td>게이트웨이 PC</td><td class="me">없음</td></tr>
+        <tr><th>이럴 때 맞음</th><td>몇 대만 빨리 시험할 때</td><td>기존 제어반을 그대로 둘 때</td><td class="me">제어반 신설·교체, AI까지 쓸 때</td></tr>
       </tbody>
     </table></div>
     <ul class="dc-cmp-m rv">
-      <li><b>① 일반 센서로 직접 수집</b><span>아는 것: 붙인 센서의 값(온도·진동 등)</span><span>값의 이유: 알기 어려움 — 부하 변화인지 이상인지 구분이 어려움</span><span>데이터 전송: 센서 → 수신기·전용 플랫폼</span><span>추가 장비·관리: 센서·수신기, 배터리·무선 연결</span><span>잘 맞는 경우: 설비 몇 대를 빨리 시험해 볼 때</span></li>
-      <li><b>② Edge 게이트웨이(산업용 PC 포함)</b><span>아는 것: PLC·인버터에서 읽어 온 값</span><span>값의 이유: 읽도록 설정한 값까지만</span><span>데이터 전송: 제어반 → 게이트웨이 → 서버</span><span>추가 장비·관리: 게이트웨이(PC), 장애·보안 업데이트</span><span>잘 맞는 경우: 제어반을 손대지 않고 기존 신호만 읽을 때</span></li>
-      <li class="me"><b>③ 지능형 제어반 — 제어와 데이터를 한 번에</b><span>아는 것: 측정값 + 운전 지령·상태·알람·인터록</span><span>값의 이유: 같은 PLC가 같은 시각에 「무엇을 시켰고 어떻게 됐는지」 기록</span><span>데이터 전송: 제어반 PLC → 서버 직접(MQTT·HTTPS, TLS)</span><span>추가 장비·관리: 없음 — 제어반 하나</span><span>잘 맞는 경우: 제어반을 새로 짓거나 교체할 때, AI·예지보전까지 쓸 때</span></li>
+      <li><b>① 센서를 따로 붙여 수집</b><span>아는 것: 센서 값만</span><span>추가 장비: 센서·수신기</span><span>이럴 때: 몇 대만 빨리 시험할 때</span></li>
+      <li><b>② Edge 게이트웨이</b><span>아는 것: 읽어 온 값만</span><span>추가 장비: 게이트웨이 PC</span><span>이럴 때: 기존 제어반을 그대로 둘 때</span></li>
+      <li class="me"><b>③ 지능형 제어반</b><span>아는 것: 값 + 지령·상태·알람</span><span>추가 장비: 없음</span><span>이럴 때: 제어반 신설·교체, AI까지 쓸 때</span></li>
     </ul>"""
 CMP_EN = """<p class="dc-key rv"><b>The key difference</b>In the Intelligent Control Panel, <em>the PLC that controls the equipment sends the data straight to the server.</em> Commands given to the equipment and their results (readings, status, alarms) are recorded at the same moment, so you can see why a value came out the way it did.</p>
     %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
-      <thead><tr><th></th><th>① Collect from add-on sensors</th><th>② Edge gateway (incl. industrial PC)</th><th>③ Intelligent Control Panel: control and data in one</th></tr></thead>
+      <thead><tr><th></th><th>① Add-on sensors</th><th>② Edge gateway</th><th>③ Intelligent Control Panel</th></tr></thead>
       <tbody>
-        <tr><th>What it knows</th><td>Values of the attached sensors (temperature, vibration…)</td><td>Values read from PLCs and drives</td><td class="me">Readings + run commands, status, alarms and interlocks</td></tr>
-        <tr><th>Why a value changed</th><td>Hard to tell load changes from faults</td><td>Only what it is set up to read</td><td class="me">The same PLC records what it commanded and what happened, at the same moment</td></tr>
-        <tr><th>Data path</th><td>Sensor → receiver or vendor platform</td><td>Panel → gateway → server</td><td class="me">Panel PLC → server directly (MQTT/HTTPS, TLS)</td></tr>
-        <tr><th>Extra devices · upkeep</th><td>Sensors and receivers; batteries and wireless links</td><td>Gateway (PC); failures and security updates</td><td class="me">None: one panel</td></tr>
-        <tr><th>Best fit</th><td>Quickly trying a few machines</td><td>Reading existing signals without touching the panel</td><td class="me">New or replacement panels, and data meant for AI and predictive maintenance</td></tr>
+        <tr><th>Knows</th><td>Sensor values only</td><td>Values it reads only</td><td class="me">Values + commands, status, alarms</td></tr>
+        <tr><th>Extra devices</th><td>Sensors, receiver</td><td>Gateway PC</td><td class="me">None</td></tr>
+        <tr><th>Best for</th><td>A quick trial on a few machines</td><td>Keeping the existing panel as is</td><td class="me">New or replacement panels, using data for AI</td></tr>
       </tbody>
     </table></div>
     <ul class="dc-cmp-m rv">
-      <li><b>① Collect from add-on sensors</b><span>Knows: values of the attached sensors</span><span>Why a value changed: hard to tell load changes from faults</span><span>Data path: sensor → receiver or vendor platform</span><span>Upkeep: sensors, receivers, batteries, wireless links</span><span>Best fit: quickly trying a few machines</span></li>
-      <li><b>② Edge gateway (incl. industrial PC)</b><span>Knows: values read from PLCs and drives</span><span>Why a value changed: only what it is set up to read</span><span>Data path: panel → gateway → server</span><span>Upkeep: gateway failures and security updates</span><span>Best fit: reading existing signals without touching the panel</span></li>
-      <li class="me"><b>③ Intelligent Control Panel: control and data in one</b><span>Knows: readings + run commands, status, alarms and interlocks</span><span>Why a value changed: the same PLC records what it commanded and what happened</span><span>Data path: panel PLC → server directly (MQTT/HTTPS, TLS)</span><span>Upkeep: none, one panel</span><span>Best fit: new or replacement panels, AI and predictive maintenance</span></li>
+      <li><b>① Add-on sensors</b><span>Knows: sensor values only</span><span>Extra devices: sensors, receiver</span><span>Best for: a quick trial on a few machines</span></li>
+      <li><b>② Edge gateway</b><span>Knows: values it reads only</span><span>Extra devices: gateway PC</span><span>Best for: keeping the existing panel as is</span></li>
+      <li class="me"><b>③ Intelligent Control Panel</b><span>Knows: values + commands, status, alarms</span><span>Extra devices: none</span><span>Best for: new or replacement panels, using data for AI</span></li>
     </ul>"""
 
 # 문제 카드: 아이콘은 다른 상세페이지의 같은 뜻 아이콘을 그대로 가져온다(아이콘 세트 통일)
