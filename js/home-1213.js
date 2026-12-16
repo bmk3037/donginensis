@@ -425,3 +425,30 @@ function popStack(){
   },{threshold:.1});
   [].forEach.call(forms,function(f){ io.observe(f); });
 })();
+
+// 자료 내려받은 뒤 문의 안내(2026.12.16): 자료실 등에서 파일을 연 방문자에게 한 번만, 닫을 때까지 오른쪽 아래에 작게 띄움
+(function(){
+  if(/(members|internal)\.html$/.test(location.pathname)) return;
+  var en=document.documentElement.lang==='en', shown=false;
+  try{ if(sessionStorage.getItem('dlPop')) return; }catch(e){}
+  var own=document.getElementById('inquiry')||document.getElementById('contact');
+  var href=own?('#'+own.id):(en?'index.html#contact':'index.html#contact');
+  function show(){
+    if(shown) return; shown=true; try{ sessionStorage.setItem('dlPop','1'); }catch(e){}
+    var p=document.createElement('aside'); p.className='prof-pop dl-pop'; p.setAttribute('aria-label',en?'Questions about this document':'자료 문의');
+    p.innerHTML='<button type="button" class="pp-x" aria-label="'+(en?'Close':'닫기')+'">×</button>'+
+      '<div class="pp-tx"><small>'+(en?'QUESTIONS?':'자료를 보셨나요?')+'</small><b>'+(en?'Our engineers will answer':'궁금한 점은 담당 엔지니어가 답해 드립니다')+'</b>'+
+      '<span>'+(en?'Tell us about your equipment, and we will contact you.':'회사명·연락처만 남기시면 먼저 연락드립니다.')+'</span>'+
+      '<div class="pp-btns"><a class="dl-iq" href="'+href+'">'+(en?'Send inquiry':'간단 문의')+'</a><a href="tel:'+(en?'+82518623668':'0518623668')+'">'+(en?'Call +82-51-862-3668':'전화 051-862-3668')+'</a></div></div>';
+    popStack().appendChild(p);
+    requestAnimationFrame(function(){ p.classList.add('on'); });
+    function close(){ p.classList.remove('on'); setTimeout(function(){ p.remove(); },400); }
+    p.querySelector('.pp-x').addEventListener('click',close);
+    p.querySelector('.dl-iq').addEventListener('click',function(){ try{ if(window.gtag) gtag('event','download_cta_click',{page_path:location.pathname}); }catch(e){} close(); });
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(/^files\/(?!private|internal)/.test(h.replace(/^\.\.\//,''))||/\.(pdf|zip)(\?|#|$)/i.test(h)) setTimeout(show,1500);
+  });
+})();
