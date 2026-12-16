@@ -41,6 +41,7 @@
 - 새 그림은 `_src/diagrams/kit.py`로 만들고 원본(`fig_*.py`)을 그 폴더에 남긴다. 다시 만들기: `python3 _src/diagrams/build.py`.
 
 ## 검색 최적화(SEO)
+- **「설비 데이터 수집」 관련 검색은 1위를 목표로 한다(대표 지시 2026.12.16).** 이 검색어는 전용 페이지 `equipment-data-collection.html`(영문 `en/` 같은 이름)이 맡는다 — 다른 페이지의 1순위로 두지 않고, 관련 페이지 본문에서 이 페이지로 링크한다. 페이지는 `python3 _src/seo/build_data_collection.py`로 만든다(머리말·바닥글·문의 양식은 smart-factory.html에서 가져옴). 「국내 1위·유일·최초」 같은 말은 페이지에 쓰지 않는다.
 - 페이지 제목·설명·본문을 바꿀 때는 `python3 _src/seo/check_seo.py`(국문)·`… en`(영문)으로 목표 검색어(`_src/seo/keywords.json`)가 빠지지 않았는지 확인한다. 절차는 `.claude/skills/seo/SKILL.md`.
 
 ## 저장소 용량
