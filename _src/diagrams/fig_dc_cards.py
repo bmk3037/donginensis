@@ -14,7 +14,7 @@ def panel(x, y, w=56, h=96):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#fff" stroke="{INK}" stroke-width="2"/>'
             f'<rect x="{x + 9}" y="{y + 11}" width="{w - 18}" height="19" rx="2" fill="{BLUE}"/>'
             f'<path d="M{x + 13} {y + 25} l7 -5 l7 4 l9 -7 l7 4" fill="none" stroke="#7FB3F5" stroke-width="1.5"/>'
-            f'<circle cx="{x + w / 2 - 10}" cy="{y + 42}" r="3.6" fill="#1E9E5A"/><circle cx="{x + w / 2}" cy="{y + 42}" r="3.6" fill="{RED}"/><circle cx="{x + w / 2 + 10}" cy="{y + 42}" r="3.6" fill="#E8A33D"/>'
+            f'<circle cx="{x + w / 2 - 10}" cy="{y + 42}" r="3.6" fill="#1B7A36"/><circle cx="{x + w / 2}" cy="{y + 42}" r="3.6" fill="{RED}"/><circle cx="{x + w / 2 + 10}" cy="{y + 42}" r="3.6" fill="#E8A33D"/>'
             + ''.join(f'<line x1="{x + 14}" y1="{y + 56 + 8 * i}" x2="{x + w - 14}" y2="{y + 56 + 8 * i}" stroke="{LINE}" stroke-width="2"/>' for i in range(4)))
 
 

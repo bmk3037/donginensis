@@ -4,7 +4,7 @@ _src/seo/build_data_collection.py 가 불러 비교표 위(#dcflow)에 넣는다
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import ICON, icon, T, R, NAVY, BLUE, GRAY, LB, BG, SUBW, ZONE, arrow_h, arrow_v
+from kit import ICON, icon, T, R, NAVY, BLUE, GRAY, LB, BG, SUBW, ZONE, LINE, arrow_h, arrow_v
 
 ICON.update({
     'sensor': '<circle cx="12" cy="12" r="3.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
@@ -43,7 +43,7 @@ def node(x, y, w, h, ic, label, kind=None):
     if kind == 'me':
         o = R(x, y, w, h, 12, BLUE, BLUE) + icon(ic, x + 16, y + h / 2 - 13, 26, '#fff') + T(x + 52, y + h / 2 + 5, 15, label, '#fff', 800, 'start')
     else:
-        o = R(x, y, w, h, 12, '#fff', '#C9D3E0' if kind != 'add' else '#E8A33D', 1.4) + icon(ic, x + 14, y + h / 2 - 12, 24, BLUE if kind != 'add' else '#B26B00')
+        o = R(x, y, w, h, 12, '#fff', LINE, 1.4) + icon(ic, x + 14, y + h / 2 - 12, 24, BLUE if kind != 'add' else GRAY)
         o += T(x + 46, y + h / 2 + 5, 13.5, label, NAVY, 700, 'start')
     return o
 
@@ -60,7 +60,7 @@ def pc(L):
             kd = kind[0] if kind else None
             o.append(node(x, ny, w, nh, ic, label, kd))
             if kd == 'add':
-                o.append(T(x + w / 2, ny - 3, 10.5, L['add'], '#B26B00', 700))
+                o.append(T(x + w / 2, ny - 3, 10.5, L['add'], GRAY, 700))
             if k < len(cols) - 1:
                 nx = cols[k + 1][0]
                 if me and k == 0:   # 설비 ⇄ 제어반: 제어(←)와 데이터(→)를 함께
@@ -84,9 +84,9 @@ def mob(L):
         gapx = 14; tw = (300 - (n - 1) * gapx) / n; ty = y + 56
         for k, (ic, label, *kind) in enumerate(r['nodes']):
             kd = kind[0] if kind else None; x = 20 + k * (tw + gapx)
-            fill, stroke = (BLUE, BLUE) if kd == 'me' else ('#fff', '#E8A33D' if kd == 'add' else '#C9D3E0')
+            fill, stroke = (BLUE, BLUE) if kd == 'me' else ('#fff', LINE if kd == 'add' else '#C9D3E0')
             o.append(R(x, ty, tw, 46, 10, fill, stroke, 1.4))
-            o.append(icon(ic, x + tw / 2 - 11, ty + 12, 22, '#fff' if kd == 'me' else ('#B26B00' if kd == 'add' else BLUE)))
+            o.append(icon(ic, x + tw / 2 - 11, ty + 12, 22, '#fff' if kd == 'me' else (GRAY if kd == 'add' else BLUE)))
             words = label.split(' ')
             if len(label) > 9 and len(words) > 1:
                 half = (len(words) + 1) // 2
