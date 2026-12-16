@@ -337,14 +337,14 @@ PROC_EN = [('Site review · 1 week', 'Machine list, existing PLC and drive model
 
 CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrolling:touch}'
        '.dc-cmp table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.55}'
-       '.dc-cmp th,.dc-cmp td{border:1px solid #D3DDEA;padding:12px 14px;text-align:left;vertical-align:top}'
+       '.dc-cmp th,.dc-cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}'
        '.dc-cmp thead th{background:#1857A5;color:#fff;font-weight:700}.dc-cmp tbody th{color:#0A2A55;white-space:nowrap}'
        '.dc-cmp td.me{color:#1857A5;font-weight:700}'
-       '.dc-cmp-m{display:none;list-style:none;margin:24px 0 0;padding:0}.dc-cmp-m li{background:#fff;border:1px solid #D3DDEA;border-radius:12px;padding:16px 18px;margin-top:12px}'
+       '.dc-cmp-m{display:none;list-style:none;margin:24px 0 0;padding:0}.dc-cmp-m li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px}'
        '.dc-cmp-m li.me{border:2px solid #1857A5}.dc-cmp-m b{display:block;color:#0A2A55;font-size:16px;margin-bottom:6px}.dc-cmp-m li.me b{color:#1857A5}'
-       '.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:#4B5D76}'
+       '.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:var(--sub)}'
        '.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}'
-       '.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:#334256}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}'
+       '.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:var(--ink)}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}'
        '#dcflow{margin-top:24px}@media (max-width:900px){#dcflow .sf-pc{display:none}#dcflow .sf-m{display:block}}'
        '@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}'
        '[data-scene="equipment-data-collection"] .sub-hero{--photo:url("@@PRE@@img/sites/water-pump.jpg")}</style>')
