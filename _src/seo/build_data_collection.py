@@ -287,6 +287,7 @@ BODY_EN = '''<section class="sub-hero">
 
 
 CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 설비를 <em>제어하는 PLC가 데이터까지 직접 서버로 보냅니다.</em> 설비에 내린 지령과 그 결과(측정값·상태·알람)가 같은 시각에 함께 기록되어, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.</p>
+    %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
       <thead><tr><th>구분</th><th>① 일반 센서로 직접 수집</th><th>② Edge 게이트웨이(산업용 PC 포함)</th><th>③ 지능형 제어반 — 제어와 데이터를 한 번에</th></tr></thead>
       <tbody>
@@ -303,6 +304,7 @@ CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 
       <li class="me"><b>③ 지능형 제어반 — 제어와 데이터를 한 번에</b><span>아는 것: 측정값 + 운전 지령·상태·알람·인터록</span><span>값의 이유: 같은 PLC가 같은 시각에 「무엇을 시켰고 어떻게 됐는지」 기록</span><span>데이터 전송: 제어반 PLC → 서버 직접(MQTT·HTTPS, TLS)</span><span>추가 장비·관리: 없음 — 제어반 하나</span><span>잘 맞는 경우: 제어반을 새로 짓거나 교체할 때, AI·예지보전까지 쓸 때</span></li>
     </ul>"""
 CMP_EN = """<p class="dc-key rv"><b>The key difference</b>In the Intelligent Control Panel, <em>the PLC that controls the equipment sends the data straight to the server.</em> Commands given to the equipment and their results (readings, status, alarms) are recorded at the same moment, so you can see why a value came out the way it did.</p>
+    %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
       <thead><tr><th></th><th>① Collect from add-on sensors</th><th>② Edge gateway (incl. industrial PC)</th><th>③ Intelligent Control Panel: control and data in one</th></tr></thead>
       <tbody>
@@ -343,6 +345,7 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:#4B5D76}'
        '.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}'
        '.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:#334256}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}'
+       '#dcflow{margin-top:24px}@media (max-width:900px){#dcflow .sf-pc{display:none}#dcflow .sf-m{display:block}}'
        '@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}'
        '[data-scene="equipment-data-collection"] .sub-hero{--photo:url("@@PRE@@img/sites/water-pump.jpg")}</style>')
 
@@ -408,10 +411,11 @@ def build(L, body, faq):
     import sys
     sys.path.insert(0, f'{ROOT}/_src/diagrams')
     from fig_dc_cards import cards
+    from fig_dc_compare import figure as dc_flow
     from PIL import Image
     w1, h1 = Image.open(f'{ROOT}/img/apps/mfg-vibration.jpg').size
     body = (body.replace('%%PAIN%%', pain_html).replace('%%CMP%%', CMP_KO if ko else CMP_EN).replace('%%PROC%%', proc_html)
-            .replace('%%CARDS%%', cards('ko' if ko else 'en')).replace('%%W1%%', str(w1)).replace('%%H1%%', str(h1)))
+            .replace('%%CARDS%%', cards('ko' if ko else 'en')).replace('%%DCFLOW%%', dc_flow('ko' if ko else 'en')).replace('%%W1%%', str(w1)).replace('%%H1%%', str(h1)))
     page = head + header + '\n\n' + body.replace('%%FIG%%', '  ' + fig).replace('%%FAQ%%', faq_html) + '\n' + form + '\n\n' + footer
     open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
     print('->', L['out'], len(page))
