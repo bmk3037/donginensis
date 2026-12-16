@@ -26,7 +26,7 @@ def strip(x):
 KO = dict(
     lang='ko', src='smart-factory.html', out=PAGE, pre='',
     title='설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스',
-    desc='설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.',
+    desc='설비 데이터 수집, 데이터 수집 게이트웨이 없이 설비를 제어하는 PLC가 서버로 직접 보냅니다. 제어와 데이터를 한 번에 다뤄 온도·전류·진동·운전 상태를 모으고 MES 연동까지 맡습니다.',
     keywords='설비 데이터 수집, PLC 데이터 수집, 공장 데이터 수집, 생산설비 데이터 수집, 데이터 수집 게이트웨이, Modbus 데이터 수집, MQTT, 설비 모니터링, MES 연동, 지능형 제어반, 동인엔시스',
     og_locale='ko_KR', site='동인엔시스',
     svc_name='설비 데이터 수집', area='대한민국',
@@ -48,6 +48,8 @@ EN = dict(
 
 FAQ_KO = [
     ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
+    ('일반 센서만 붙여서 데이터를 모으면 되지 않나요?', '설비 몇 대를 빨리 시험해 볼 때는 센서만 붙이는 방법도 좋습니다. 다만 센서는 값만 알 뿐 설비에 어떤 지령이 내려졌는지는 모릅니다. 진동이 올라도 부하가 바뀐 것인지 이상인지 구분하기 어렵습니다. 지능형 제어반은 설비를 제어하는 PLC가 지령·상태·알람과 측정값을 같은 시각에 함께 기록해, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.'),
+    ('Edge 게이트웨이를 쓰는 것과 무엇이 다른가요?', 'Edge 게이트웨이는 제어반 밖에 장비를 하나 더 두고 PLC·인버터의 값을 읽어 서버로 넘깁니다. 지능형 제어반은 제어와 데이터를 한 번에 다룹니다. 설비를 제어하는 PLC가 직접 서버로 데이터를 보내므로 게이트웨이의 설치·장애·보안 업데이트를 따로 관리할 필요가 없고, 제어 지령과 결과가 함께 남습니다.'),
     ('어떤 데이터를 모을 수 있나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.'),
     ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
     ('오래된 설비도 데이터를 수집할 수 있나요?', '네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다.'),
@@ -59,6 +61,8 @@ FAQ_KO = [
 ]
 FAQ_EN = [
     ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
+    ('Can we just attach sensors to collect data?', 'Add-on sensors are a good way to try a few machines quickly. But a sensor only knows its value, not what the equipment was commanded to do, so it is hard to tell a load change from a fault when vibration rises. In the Intelligent Control Panel, the PLC that controls the equipment records commands, status, alarms and readings at the same moment, so you can see why a value came out the way it did.'),
+    ('How is this different from using an edge gateway?', 'An edge gateway adds a separate device outside the panel that reads values from PLCs and drives and passes them to the server. The Intelligent Control Panel handles control and data in one: the controlling PLC sends data straight to the server, so there is no gateway to install, troubleshoot or patch, and commands and results are kept together.'),
     ('What data can be collected?', 'Motor winding temperature (U, V, W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run/stop status are recorded 24 hours a day. Most values readable from PLCs, drives (VFDs), motor protection relays, sensors and meters can be collected; where a measurement is missing, we check on site whether a sensor needs to be added.'),
     ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
     ('Can we collect data from older equipment?', 'Yes. We first check the protocols and readable signals of the existing PLCs and drives. Equipment that can communicate is read by the panel’s master PLC and sent in one stream; equipment without communication is collected through hard-wired signals or added sensors.'),
@@ -113,9 +117,9 @@ BODY_KO = '''<section class="sub-hero">
 <section class="sec prob">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker">Methods</div>
-      <h2 class="h2">설비 데이터를 모으는<br><span class="b">세 가지 방법</span></h2>
-      <p class="lead">공장에서 설비 데이터를 수집하는 방법은 데이터 수집 게이트웨이를 다는 방법, 산업용 PC를 두는 방법, 제어반 PLC에서 바로 모으는 PLC 데이터 수집 방법 세 가지입니다. 동인엔시스는 세 번째 방법으로 수집 장비를 늘리지 않고, 모은 데이터는 MES 연동까지 이어 줍니다.</p>
+      <div class="kicker">Comparison</div>
+      <h2 class="h2">센서·Edge 게이트웨이와<br><span class="b">무엇이 다른가요</span></h2>
+      <p class="lead">공장에서 설비 데이터를 수집하는 방법은 설비에 일반 센서를 붙이는 방법, 데이터 수집 게이트웨이(Edge·산업용 PC)를 두는 방법, 제어반 PLC에서 바로 보내는 PLC 데이터 수집 방법 세 가지입니다. 동인엔시스는 제어와 데이터를 한 번에 다루는 세 번째 방법으로 수집 장비를 늘리지 않고, MES 연동까지 이어 줍니다.</p>
     </div>
     %%CMP%%
   </div>
@@ -219,9 +223,9 @@ BODY_EN = '''<section class="sub-hero">
 <section class="sec prob">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker">Methods</div>
-      <h2 class="h2">Three ways to collect<br><span class="b">equipment data</span></h2>
-      <p class="lead">There are three main ways to collect equipment data in a plant: add a data collection gateway, add an industrial PC, or use PLC data collection straight from the control panel. We use the third, so no collection devices are added.</p>
+      <div class="kicker">Comparison</div>
+      <h2 class="h2">How it differs from<br><span class="b">sensors and edge gateways</span></h2>
+      <p class="lead">There are three main ways to collect equipment data in a plant: attach add-on sensors, add a data collection gateway (edge or industrial PC), or use PLC data collection that sends straight from the control panel. We use the third, handling control and data in one, so no collection devices are added.</p>
     </div>
     %%CMP%%
   </div>
@@ -282,33 +286,37 @@ BODY_EN = '''<section class="sub-hero">
 '''
 
 
-CMP_KO = """<div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
-      <thead><tr><th>구분</th><th>① 수집 게이트웨이 추가</th><th>② 산업용 PC(엣지) 추가</th><th>③ 제어반 PLC에서 바로 (지능형 제어반)</th></tr></thead>
+CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 설비를 <em>제어하는 PLC가 데이터까지 직접 서버로 보냅니다.</em> 설비에 내린 지령과 그 결과(측정값·상태·알람)가 같은 시각에 함께 기록되어, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.</p>
+    <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
+      <thead><tr><th>구분</th><th>① 일반 센서로 직접 수집</th><th>② Edge 게이트웨이(산업용 PC 포함)</th><th>③ 지능형 제어반 — 제어와 데이터를 한 번에</th></tr></thead>
       <tbody>
-        <tr><th>추가 장비</th><td>게이트웨이</td><td>산업용 PC</td><td class="me">없음 — 제어용 PLC가 수집·전송까지</td></tr>
-        <tr><th>관리 지점</th><td>제어반 + 게이트웨이</td><td>제어반 + PC(운영체제·보안 업데이트)</td><td class="me">제어반 하나</td></tr>
-        <tr><th>제어와 데이터</th><td>따로 구성</td><td>따로 구성</td><td class="me">같은 PLC가 제어하면서 기록</td></tr>
-        <tr><th>잘 맞는 경우</th><td>제어반을 손대지 않고 신호만 읽을 때</td><td>현장에서 많은 계산이 필요할 때</td><td class="me">새로 짓거나 바꾸는 제어반, 노후 제어반 교체</td></tr>
+        <tr><th>아는 것</th><td>붙인 센서의 값(온도·진동 등)</td><td>PLC·인버터에서 읽어 온 값</td><td class="me">측정값 + 운전 지령·상태·알람·인터록</td></tr>
+        <tr><th>값의 이유</th><td>알기 어려움 — 부하 변화인지 이상인지 구분이 어려움</td><td>읽도록 설정한 값까지만</td><td class="me">같은 PLC가 같은 시각에 「무엇을 시켰고 어떻게 됐는지」 기록</td></tr>
+        <tr><th>데이터 전송</th><td>센서 → 수신기·전용 플랫폼</td><td>제어반 → 게이트웨이 → 서버</td><td class="me">제어반 PLC → 서버 직접(MQTT·HTTPS, TLS)</td></tr>
+        <tr><th>추가 장비 · 관리</th><td>센서·수신기, 배터리·무선 연결 관리</td><td>게이트웨이(PC), 장애·보안 업데이트 관리</td><td class="me">없음 — 제어반 하나</td></tr>
+        <tr><th>잘 맞는 경우</th><td>설비 몇 대를 빨리 시험해 볼 때</td><td>제어반을 손대지 않고 기존 신호만 읽을 때</td><td class="me">제어반을 새로 짓거나 교체할 때, 데이터를 AI·예지보전에 제대로 쓰려 할 때</td></tr>
       </tbody>
     </table></div>
     <ul class="dc-cmp-m rv">
-      <li><b>① 수집 게이트웨이 추가</b><span>추가 장비: 게이트웨이</span><span>관리 지점: 제어반 + 게이트웨이</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 제어반을 손대지 않고 신호만 읽을 때</span></li>
-      <li><b>② 산업용 PC(엣지) 추가</b><span>추가 장비: 산업용 PC</span><span>관리 지점: 제어반 + PC(운영체제·보안 업데이트)</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 현장에서 많은 계산이 필요할 때</span></li>
-      <li class="me"><b>③ 제어반 PLC에서 바로 (지능형 제어반)</b><span>추가 장비: 없음 — 제어용 PLC가 수집·전송까지</span><span>관리 지점: 제어반 하나</span><span>제어와 데이터: 같은 PLC가 제어하면서 기록</span><span>잘 맞는 경우: 새로 짓거나 바꾸는 제어반, 노후 제어반 교체</span></li>
+      <li><b>① 일반 센서로 직접 수집</b><span>아는 것: 붙인 센서의 값(온도·진동 등)</span><span>값의 이유: 알기 어려움 — 부하 변화인지 이상인지 구분이 어려움</span><span>데이터 전송: 센서 → 수신기·전용 플랫폼</span><span>추가 장비·관리: 센서·수신기, 배터리·무선 연결</span><span>잘 맞는 경우: 설비 몇 대를 빨리 시험해 볼 때</span></li>
+      <li><b>② Edge 게이트웨이(산업용 PC 포함)</b><span>아는 것: PLC·인버터에서 읽어 온 값</span><span>값의 이유: 읽도록 설정한 값까지만</span><span>데이터 전송: 제어반 → 게이트웨이 → 서버</span><span>추가 장비·관리: 게이트웨이(PC), 장애·보안 업데이트</span><span>잘 맞는 경우: 제어반을 손대지 않고 기존 신호만 읽을 때</span></li>
+      <li class="me"><b>③ 지능형 제어반 — 제어와 데이터를 한 번에</b><span>아는 것: 측정값 + 운전 지령·상태·알람·인터록</span><span>값의 이유: 같은 PLC가 같은 시각에 「무엇을 시켰고 어떻게 됐는지」 기록</span><span>데이터 전송: 제어반 PLC → 서버 직접(MQTT·HTTPS, TLS)</span><span>추가 장비·관리: 없음 — 제어반 하나</span><span>잘 맞는 경우: 제어반을 새로 짓거나 교체할 때, AI·예지보전까지 쓸 때</span></li>
     </ul>"""
-CMP_EN = """<div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
-      <thead><tr><th></th><th>① Add a gateway</th><th>② Add an industrial PC (edge)</th><th>③ Straight from the panel PLC (Intelligent Control Panel)</th></tr></thead>
+CMP_EN = """<p class="dc-key rv"><b>The key difference</b>In the Intelligent Control Panel, <em>the PLC that controls the equipment sends the data straight to the server.</em> Commands given to the equipment and their results (readings, status, alarms) are recorded at the same moment, so you can see why a value came out the way it did.</p>
+    <div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
+      <thead><tr><th></th><th>① Collect from add-on sensors</th><th>② Edge gateway (incl. industrial PC)</th><th>③ Intelligent Control Panel: control and data in one</th></tr></thead>
       <tbody>
-        <tr><th>Extra devices</th><td>Gateway</td><td>Industrial PC</td><td class="me">None: the control PLC also collects and transmits</td></tr>
-        <tr><th>Points to manage</th><td>Panel + gateway</td><td>Panel + PC (OS and security updates)</td><td class="me">One panel</td></tr>
-        <tr><th>Control and data</th><td>Separate</td><td>Separate</td><td class="me">The same PLC controls and records</td></tr>
-        <tr><th>Best fit</th><td>Reading signals without touching the panel</td><td>Heavy on-site computation</td><td class="me">New or replacement panels, upgrading old panels</td></tr>
+        <tr><th>What it knows</th><td>Values of the attached sensors (temperature, vibration…)</td><td>Values read from PLCs and drives</td><td class="me">Readings + run commands, status, alarms and interlocks</td></tr>
+        <tr><th>Why a value changed</th><td>Hard to tell load changes from faults</td><td>Only what it is set up to read</td><td class="me">The same PLC records what it commanded and what happened, at the same moment</td></tr>
+        <tr><th>Data path</th><td>Sensor → receiver or vendor platform</td><td>Panel → gateway → server</td><td class="me">Panel PLC → server directly (MQTT/HTTPS, TLS)</td></tr>
+        <tr><th>Extra devices · upkeep</th><td>Sensors and receivers; batteries and wireless links</td><td>Gateway (PC); failures and security updates</td><td class="me">None: one panel</td></tr>
+        <tr><th>Best fit</th><td>Quickly trying a few machines</td><td>Reading existing signals without touching the panel</td><td class="me">New or replacement panels, and data meant for AI and predictive maintenance</td></tr>
       </tbody>
     </table></div>
     <ul class="dc-cmp-m rv">
-      <li><b>① Add a gateway</b><span>Extra devices: gateway</span><span>Points to manage: panel + gateway</span><span>Control and data: separate</span><span>Best fit: reading signals without touching the panel</span></li>
-      <li><b>② Add an industrial PC (edge)</b><span>Extra devices: industrial PC</span><span>Points to manage: panel + PC (OS and security updates)</span><span>Control and data: separate</span><span>Best fit: heavy on-site computation</span></li>
-      <li class="me"><b>③ Straight from the panel PLC (Intelligent Control Panel)</b><span>Extra devices: none, the control PLC also collects and transmits</span><span>Points to manage: one panel</span><span>Control and data: the same PLC controls and records</span><span>Best fit: new or replacement panels, upgrading old panels</span></li>
+      <li><b>① Collect from add-on sensors</b><span>Knows: values of the attached sensors</span><span>Why a value changed: hard to tell load changes from faults</span><span>Data path: sensor → receiver or vendor platform</span><span>Upkeep: sensors, receivers, batteries, wireless links</span><span>Best fit: quickly trying a few machines</span></li>
+      <li><b>② Edge gateway (incl. industrial PC)</b><span>Knows: values read from PLCs and drives</span><span>Why a value changed: only what it is set up to read</span><span>Data path: panel → gateway → server</span><span>Upkeep: gateway failures and security updates</span><span>Best fit: reading existing signals without touching the panel</span></li>
+      <li class="me"><b>③ Intelligent Control Panel: control and data in one</b><span>Knows: readings + run commands, status, alarms and interlocks</span><span>Why a value changed: the same PLC records what it commanded and what happened</span><span>Data path: panel PLC → server directly (MQTT/HTTPS, TLS)</span><span>Upkeep: none, one panel</span><span>Best fit: new or replacement panels, AI and predictive maintenance</span></li>
     </ul>"""
 
 # 문제 카드: 아이콘은 다른 상세페이지의 같은 뜻 아이콘을 그대로 가져온다(아이콘 세트 통일)
@@ -334,6 +342,7 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '.dc-cmp-m li.me{border:2px solid #1857A5}.dc-cmp-m b{display:block;color:#0A2A55;font-size:16px;margin-bottom:6px}.dc-cmp-m li.me b{color:#1857A5}'
        '.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:#4B5D76}'
        '.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}'
+       '.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:#334256}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}'
        '@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}'
        '[data-scene="equipment-data-collection"] .sub-hero{--photo:url("@@PRE@@img/sites/water-pump.jpg")}</style>')
 
