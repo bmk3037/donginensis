@@ -104,7 +104,7 @@ BODY_KO = '''<section class="sub-hero">
         <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
         <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
         <li><span class="ic">03</span><div><b>회전 · 진동</b><span>회전속도, 진동</span></div></li>
-        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력 — 이 기록으로 설비 가동률을 계산합니다</span></div></li>
+        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력 — 이 기록으로 설비 가동률을 계산할 수 있습니다</span></div></li>
       </ul>
     </div>
     <figure class="prod-img rv">
@@ -210,7 +210,7 @@ BODY_EN = '''<section class="sub-hero">
         <li><span class="ic">01</span><div><b>Temperature</b><span>Motor winding (U, V, W), bearing, ambient temperature and humidity</span></div></li>
         <li><span class="ic">02</span><div><b>Electrical</b><span>Voltage, current and energy, read from drives (VFDs), motor protection relays and meters</span></div></li>
         <li><span class="ic">03</span><div><b>Speed and vibration</b><span>Rotational speed and vibration</span></div></li>
-        <li><span class="ic">04</span><div><b>Run status</b><span>Run, stop and fault signals with alarm history, used to calculate equipment uptime</span></div></li>
+        <li><span class="ic">04</span><div><b>Run status</b><span>Run, stop and fault signals with alarm history, which can be used to calculate equipment uptime</span></div></li>
       </ul>
     </div>
     <figure class="prod-img rv">
