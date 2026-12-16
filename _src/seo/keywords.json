@@ -270,7 +270,6 @@
    "설비 데이터",
    "MES",
    "MES 연동",
-   "설비 데이터 수집",
    "경남",
    "스마트공장 구축 업체"
   ],
@@ -285,6 +284,30 @@
    "MES integration",
    "smart factory supplier",
    "Gyeongnam"
+  ]
+ },
+ "equipment-data-collection.html": {
+  "main": [
+   "설비 데이터 수집"
+  ],
+  "sub": [
+   "PLC 데이터 수집",
+   "데이터 수집 게이트웨이",
+   "Modbus",
+   "MQTT",
+   "설비 모니터링",
+   "MES 연동",
+   "24시간"
+  ],
+  "en_main": [
+   "equipment data collection"
+  ],
+  "en_sub": [
+   "PLC data collection",
+   "gateway",
+   "Modbus",
+   "MQTT",
+   "MES"
   ]
  },
  "inverter.html": {

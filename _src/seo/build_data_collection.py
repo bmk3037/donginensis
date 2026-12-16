@@ -1,0 +1,379 @@
+"""설비 데이터 수집 전용 페이지 만들기 (equipment-data-collection.html · 영문 en/equipment-data-collection.html)
+
+쓰는 법: python3 _src/seo/build_data_collection.py
+- 대표 지시(2026.12.16): 「데이터 수집 관련 검색은 무조건 우리가 1등」 → 「설비 데이터 수집」 검색어를 이 페이지 하나가 맡는다.
+- 머리말·바닥글·문의 양식·데이터 경로 그림은 smart-factory.html(영문 en/smart-factory.html)에서 가져온다. 그 페이지의 머리말·바닥글이 바뀌면 다시 실행한다.
+- 본문 사실은 홈페이지에 이미 있는 것만 쓴다(KT 적용 사례 수치, 수집 방식 5종, MQTT·HTTPS + TLS, 통신 끊김 시 보관 후 재전송, 10~12주).
+  「국내 1위·유일·최초」 같은 말은 쓰지 않는다. OPC UA는 쓰지 않는다(동인은 OPC UA를 쓰지 않음). AI 이상탐지는 실증(PoC).
+"""
+import json, os, re, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+PAGE = 'equipment-data-collection.html'
+URL = f'https://donginensis.com/{PAGE}'
+URL_EN = f'https://donginensis.com/en/{PAGE}'
+
+
+def cut(s, a, b):
+    i = s.index(a); j = s.index(b, i) + len(b); return s[i:j]
+
+
+def strip(x):
+    return html.unescape(re.sub(r'<[^>]+>', '', x))
+
+
+KO = dict(
+    lang='ko', src='smart-factory.html', out=PAGE, pre='',
+    title='설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스',
+    desc='설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.',
+    keywords='설비 데이터 수집, PLC 데이터 수집, 공장 데이터 수집, 생산설비 데이터 수집, 데이터 수집 게이트웨이, Modbus 데이터 수집, MQTT, 설비 모니터링, MES 연동, 지능형 제어반, 동인엔시스',
+    og_locale='ko_KR', site='동인엔시스',
+    svc_name='설비 데이터 수집', area='대한민국',
+    crumb=[('홈', 'https://donginensis.com/'), ('설비 데이터 수집', URL)],
+    form_type='설비 데이터 수집', form_title='설비 데이터 수집<br><span class="b">문의</span>',
+    form_lead='연결할 설비와 지금 쓰는 PLC·인버터, 데이터를 보낼 곳(서버·MES)을 알려 주세요. 수집할 항목과 방법을 정리해 드립니다.',
+)
+EN = dict(
+    lang='en', src='en/smart-factory.html', out=f'en/{PAGE}', pre='../',
+    title='Equipment Data Collection from PLCs | DONG-IN ENSIS',
+    desc='Equipment data collection without a separate gateway: PLC data collection of motor temperature, current, vibration and status, sent to your server or MES.',
+    keywords='equipment data collection, PLC data collection, factory data collection, data collection gateway, Modbus, MQTT, equipment monitoring, MES integration, DONG-IN ENSIS',
+    og_locale='en_US', site='DONG-IN ENSIS',
+    svc_name='Equipment data collection', area='South Korea',
+    crumb=[('Home', 'https://donginensis.com/en/'), ('Equipment data collection', URL_EN)],
+    form_type='Equipment data collection', form_title='Equipment data collection<br><span class="b">inquiry</span>',
+    form_lead='Tell us which machines to connect, the PLCs and drives you use now, and where the data should go (server or MES). We will outline what to collect and how.',
+)
+
+FAQ_KO = [
+    ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
+    ('어떤 데이터를 모을 수 있나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.'),
+    ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
+    ('오래된 설비도 데이터를 수집할 수 있나요?', '네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다.'),
+    ('어떤 통신 방식을 지원하나요?', '현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.'),
+    ('통신이 끊기면 데이터가 사라지나요?', '아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.'),
+    ('수집한 데이터를 MES·ERP로 보낼 수 있나요?', '네. 모은 데이터를 표준 구조로 정리해 DataHub(클라우드 또는 고객사 서버)에 저장하고, API(REST·WebSocket)로 MES·ERP·AI 분석·디지털트윈에 보냅니다. MES·AI 기업과 함께할 때는 현장 설비 연동(OT) 구간을 맡습니다.'),
+    ('외부 클라우드를 쓸 수 없는 공장도 되나요?', '네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다.'),
+    ('구축 기간은 얼마나 걸리나요?', '지능형 제어반 표준 일정으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 10~12주입니다. 설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 달라질 수 있습니다.'),
+]
+FAQ_EN = [
+    ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
+    ('What data can be collected?', 'Motor winding temperature (U, V, W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run/stop status are recorded 24 hours a day. Most values readable from PLCs, drives (VFDs), motor protection relays, sensors and meters can be collected; where a measurement is missing, we check on site whether a sensor needs to be added.'),
+    ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
+    ('Can we collect data from older equipment?', 'Yes. We first check the protocols and readable signals of the existing PLCs and drives. Equipment that can communicate is read by the panel’s master PLC and sent in one stream; equipment without communication is collected through hard-wired signals or added sensors.'),
+    ('Which protocols are supported?', 'On the equipment side we read data over Modbus (TCP/RTU), EtherNet/IP, EtherCAT, hard-wired signals and Socket (five methods in our KT deployment). To the server we send over MQTT and HTTPS, with TLS encryption on the link.'),
+    ('Is data lost if the connection drops?', 'No. The site PLC keeps controlling the equipment, and readings taken while offline are stored in the panel and resent automatically when the connection returns.'),
+    ('Can collected data go to our MES or ERP?', 'Yes. Collected data is organized into a standard structure and stored in the DataHub (cloud or your own server), then delivered through an API (REST and WebSocket) to MES, ERP, AI analytics and digital twins. When working with MES and AI companies, we handle the field (OT) side.'),
+    ('What if our plant cannot use an external cloud?', 'The on-premises option installs on your own server or internal network and runs without an internet connection. The cloud option can also connect over LTE, separate from your plant network.'),
+    ('How long does it take?', 'In our standard Intelligent Control Panel schedule: site review 1 week, panel building 5 weeks, server setup 2 weeks, commissioning and stabilization 2–4 weeks, for 10–12 weeks in total. You can start with one or two machines and expand on the same structure. Timing depends on site conditions.'),
+]
+
+BODY_KO = '''<section class="sub-hero">
+  <div class="wrap">
+    <div class="kicker">Equipment Data Collection</div>
+    <h1>설비 데이터 수집,<br><span class="rl">제어반 PLC에서 바로</span> 시작합니다.</h1>
+    <p class="lead" style="max-width:640px;margin-top:18px">별도 수집 게이트웨이나 산업용 PC 없이, 설비를 제어하는 PLC가 운전 데이터를 모아 서버와 MES로 보냅니다.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
+      <a href="#inquiry" class="btn btn-white">설비 데이터 수집 문의 →</a>
+      <a href="tel:0518623668" class="btn btn-ghost">전화 상담 051-862-3668</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap prod-grid">
+    <div class="rv">
+      <div class="kicker">What</div>
+      <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
+      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다.</p>
+      <ul class="feat">
+        <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
+        <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
+        <li><span class="ic">03</span><div><b>운동 · 진동</b><span>회전속도, 진동</span></div></li>
+        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력</span></div></li>
+      </ul>
+    </div>
+    <figure class="prod-img rv">
+      <img src="img/ai/twin-screen.jpg" width="1600" height="900" alt="설비 데이터 수집 화면 – 모터 권선온도·베어링 온도·회전속도·전류를 보여 주는 설비 모니터링 화면" loading="lazy" style="height:auto">
+      <figcaption>수집한 설비 데이터를 보는 화면 예시 – TestBench #1 디지털트윈 시연(시연용 모의 데이터)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Methods</div>
+      <h2 class="h2">설비 데이터를 모으는<br><span class="b">세 가지 방법</span></h2>
+      <p class="lead">공장에서 설비 데이터를 수집하는 방법은 데이터 수집 게이트웨이를 다는 방법, 산업용 PC를 두는 방법, 제어반 PLC에서 바로 모으는 PLC 데이터 수집 방법 세 가지입니다. 동인엔시스는 세 번째 방법으로 수집 장비를 늘리지 않고, 모은 데이터는 MES 연동까지 이어 줍니다.</p>
+    </div>
+    <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
+      <thead><tr><th>구분</th><th>① 수집 게이트웨이 추가</th><th>② 산업용 PC(엣지) 추가</th><th class="me">③ 제어반 PLC에서 바로 (지능형 제어반)</th></tr></thead>
+      <tbody>
+        <tr><th>추가 장비</th><td>게이트웨이</td><td>산업용 PC</td><td class="me">없음 — 제어용 PLC가 수집·전송까지</td></tr>
+        <tr><th>관리 지점</th><td>제어반 + 게이트웨이</td><td>제어반 + PC(운영체제·보안 업데이트)</td><td class="me">제어반 하나</td></tr>
+        <tr><th>제어와 데이터</th><td>따로 구성</td><td>따로 구성</td><td class="me">같은 PLC가 제어하면서 기록</td></tr>
+        <tr><th>잘 맞는 경우</th><td>제어반을 손대지 않고 신호만 읽을 때</td><td>현장에서 많은 계산이 필요할 때</td><td class="me">새로 짓거나 바꾸는 제어반, 노후 제어반 교체</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="dc-cmp-m rv">
+      <li><b>① 수집 게이트웨이 추가</b><span>추가 장비: 게이트웨이</span><span>관리 지점: 제어반 + 게이트웨이</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 제어반을 손대지 않고 신호만 읽을 때</span></li>
+      <li><b>② 산업용 PC(엣지) 추가</b><span>추가 장비: 산업용 PC</span><span>관리 지점: 제어반 + PC(운영체제·보안 업데이트)</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 현장에서 많은 계산이 필요할 때</span></li>
+      <li class="me"><b>③ 제어반 PLC에서 바로 (지능형 제어반)</b><span>추가 장비: 없음 — 제어용 PLC가 수집·전송까지</span><span>관리 지점: 제어반 하나</span><span>제어와 데이터: 같은 PLC가 제어하면서 기록</span><span>잘 맞는 경우: 새로 짓거나 바꾸는 제어반, 노후 제어반 교체</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+%%FIG%%
+</section>
+
+<section class="sec arch">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Case · KT</div>
+      <h2 class="h2">수집장비 없이 PLC 하나로<br><span class="b">원격 데이터 수집</span></h2>
+      <p class="lead">KT 프로젝트에서 수집장비 없이 PLC 하나로 기계 운전 데이터를 모아 HTTPS·MQTT로 원격 진단·서비스 서버에 보냈습니다.</p>
+    </div>
+    <ul class="dc-stats rv">
+      <li><b>5<small>종</small></b><span>수집 방식</span><em>Modbus · EtherNet/IP · EtherCAT · 하드와이어 · Socket</em></li>
+      <li><b>1<small>대</small></b><span>제어기</span><em>Schneider M262</em></li>
+      <li><b>2<small>종</small></b><span>자체 개발</span><em>PLC용 HTTPS·JSON 라이브러리 · 패킷 분석 프로그램</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Reliability</div>
+      <h2 class="h2">끊겨도 남고,<br><span class="b">안전하게 보냅니다</span></h2>
+    </div>
+    <ul class="feat rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px">
+      <li><span class="ic">01</span><div><b>통신이 끊겨도 기록 유지</b><span>끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.</span></div></li>
+      <li><span class="ic">02</span><div><b>암호화 전송</b><span>MQTT·HTTPS 통신 구간을 TLS로 암호화합니다.</span></div></li>
+      <li><span class="ic">03</span><div><b>제어 권한은 현장에</b><span>서버는 설비를 직접 제어하지 않고, 인터록과 최종 제어는 현장 PLC가 보유합니다.</span></div></li>
+      <li><span class="ic">04</span><div><b>클라우드 · 온프레미스</b><span>클라우드형과 고객사 서버(사내망) 설치형 모두 같은 데이터 구조와 API로 제공합니다.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Process</div>
+      <h2 class="h2">설비 데이터 수집<br><span class="b">도입 절차 · 10~12주</span></h2>
+    </div>
+    <ol class="dc-steps rv">
+      <li><b>현장 분석 · 1주</b><span>설비 목록, 기존 PLC·인버터 기종과 통신 방식, 읽을 수 있는 신호 확인</span></li>
+      <li><b>제어반 제작 · 5주</b><span>설계·제작·PLC 프로그램, 출하 전 공장검사</span></li>
+      <li><b>서버 구성 · 2주</b><span>DataHub(클라우드 또는 온프레미스)·대시보드·API</span></li>
+      <li><b>시운전 · 안정화 · 2~4주</b><span>현장 설치, 알람 기준 설정, 운영 교육</span></li>
+    </ol>
+    <p class="fine rv" style="margin-top:14px">설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 일정은 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">FAQ</div>
+      <h2 class="h2">설비 데이터 수집<br><span class="b">자주 묻는 질문</span></h2>
+    </div>
+    <div class="faq rv">%%FAQ%%</div>
+    <div class="dc-links rv"><a href="manufacturing.html">제조기업 설비 모니터링 →</a><a href="smart-factory.html">스마트공장 구축 →</a><a href="partner.html">MES·AI 기업 협업(OT 구간) →</a><a href="ai-predictive-maintenance.html">AI 예지보전 →</a><a href="digital-twin.html">디지털트윈 시연 →</a></div>
+  </div>
+</section>
+'''
+
+BODY_EN = '''<section class="sub-hero">
+  <div class="wrap">
+    <div class="kicker">Equipment Data Collection</div>
+    <h1>Equipment data collection,<br><span class="rl">straight from the panel PLC.</span></h1>
+    <p class="lead" style="max-width:640px;margin-top:18px">No separate data collection gateway or industrial PC: the PLC that controls your equipment collects operating data and sends it to your server and MES.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
+      <a href="#inquiry" class="btn btn-white">Ask about data collection →</a>
+      <a href="tel:+82518623668" class="btn btn-ghost">Call +82-51-862-3668</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap prod-grid">
+    <div class="rv">
+      <div class="kicker">What</div>
+      <h2 class="h2">What equipment data<br><span class="b">collection gathers</span></h2>
+      <p class="lead">Equipment data collection automatically records values from running machines at set intervals and sends them to a server. Readings once written by hand are kept 24 hours a day, and you are alerted as soon as one goes out of range.</p>
+      <ul class="feat">
+        <li><span class="ic">01</span><div><b>Temperature</b><span>Motor winding (U, V, W), bearing, ambient temperature and humidity</span></div></li>
+        <li><span class="ic">02</span><div><b>Electrical</b><span>Voltage, current and energy, read from drives (VFDs), motor protection relays and meters</span></div></li>
+        <li><span class="ic">03</span><div><b>Motion and vibration</b><span>Speed and vibration</span></div></li>
+        <li><span class="ic">04</span><div><b>Run status</b><span>Run, stop and fault signals with alarm history</span></div></li>
+      </ul>
+    </div>
+    <figure class="prod-img rv">
+      <img src="../img/ai/twin-screen.jpg" width="1600" height="900" alt="Equipment data collection screen showing motor winding temperature, bearing temperature, speed and current" loading="lazy" style="height:auto">
+      <figcaption>Example screen of collected equipment data – TestBench #1 digital twin demo (simulated data)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Methods</div>
+      <h2 class="h2">Three ways to collect<br><span class="b">equipment data</span></h2>
+      <p class="lead">There are three main ways to collect equipment data in a plant: add a data collection gateway, add an industrial PC, or use PLC data collection straight from the control panel. We use the third, so no collection devices are added.</p>
+    </div>
+    <div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
+      <thead><tr><th></th><th>① Add a gateway</th><th>② Add an industrial PC (edge)</th><th class="me">③ Straight from the panel PLC (Intelligent Control Panel)</th></tr></thead>
+      <tbody>
+        <tr><th>Extra devices</th><td>Gateway</td><td>Industrial PC</td><td class="me">None: the control PLC also collects and transmits</td></tr>
+        <tr><th>Points to manage</th><td>Panel + gateway</td><td>Panel + PC (OS and security updates)</td><td class="me">One panel</td></tr>
+        <tr><th>Control and data</th><td>Separate</td><td>Separate</td><td class="me">The same PLC controls and records</td></tr>
+        <tr><th>Best fit</th><td>Reading signals without touching the panel</td><td>Heavy on-site computation</td><td class="me">New or replacement panels, upgrading old panels</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="dc-cmp-m rv">
+      <li><b>① Add a gateway</b><span>Extra devices: gateway</span><span>Points to manage: panel + gateway</span><span>Control and data: separate</span><span>Best fit: reading signals without touching the panel</span></li>
+      <li><b>② Add an industrial PC (edge)</b><span>Extra devices: industrial PC</span><span>Points to manage: panel + PC (OS and security updates)</span><span>Control and data: separate</span><span>Best fit: heavy on-site computation</span></li>
+      <li class="me"><b>③ Straight from the panel PLC (Intelligent Control Panel)</b><span>Extra devices: none, the control PLC also collects and transmits</span><span>Points to manage: one panel</span><span>Control and data: the same PLC controls and records</span><span>Best fit: new or replacement panels, upgrading old panels</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+%%FIG%%
+</section>
+
+<section class="sec arch">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Case · KT</div>
+      <h2 class="h2">Remote data collection<br><span class="b">with one PLC, no gateway</span></h2>
+      <p class="lead">In a KT project, one PLC collected machine operating data without a separate collection device and sent it over HTTPS and MQTT to a remote diagnostics and service server.</p>
+    </div>
+    <ul class="dc-stats rv">
+      <li><b>5</b><span>Collection methods</span><em>Modbus · EtherNet/IP · EtherCAT · hard-wired · Socket</em></li>
+      <li><b>1</b><span>Controller</span><em>Schneider M262</em></li>
+      <li><b>2</b><span>In-house tools</span><em>HTTPS/JSON library for PLCs · packet analysis program</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Reliability</div>
+      <h2 class="h2">Kept through outages,<br><span class="b">sent securely</span></h2>
+    </div>
+    <ul class="feat rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px">
+      <li><span class="ic">01</span><div><b>Kept through link loss</b><span>Readings taken while offline are stored in the panel and resent automatically when the connection returns.</span></div></li>
+      <li><span class="ic">02</span><div><b>Encrypted transfer</b><span>MQTT and HTTPS links are encrypted with TLS.</span></div></li>
+      <li><span class="ic">03</span><div><b>Control stays on site</b><span>The server never controls equipment directly; interlocks and final control stay with the site PLC.</span></div></li>
+      <li><span class="ic">04</span><div><b>Cloud or on-premises</b><span>Both options use the same data structure and API.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Process</div>
+      <h2 class="h2">Getting started<br><span class="b">10–12 weeks</span></h2>
+    </div>
+    <ol class="dc-steps rv">
+      <li><b>Site review · 1 week</b><span>Machine list, existing PLC and drive models and protocols, readable signals</span></li>
+      <li><b>Panel building · 5 weeks</b><span>Design, build and PLC programming, factory acceptance test</span></li>
+      <li><b>Server setup · 2 weeks</b><span>DataHub (cloud or on-premises), dashboards and API</span></li>
+      <li><b>Commissioning · 2–4 weeks</b><span>Installation, alarm limits and operator training</span></li>
+    </ol>
+    <p class="fine rv" style="margin-top:14px">Start with one or two machines and expand on the same structure. Timing depends on site conditions.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">FAQ</div>
+      <h2 class="h2">Equipment data collection<br><span class="b">FAQ</span></h2>
+    </div>
+    <div class="faq rv">%%FAQ%%</div>
+    <div class="dc-links rv"><a href="manufacturing.html">Equipment monitoring for manufacturers →</a><a href="smart-factory.html">Smart factory →</a><a href="partner.html">For MES and AI partners (OT side) →</a><a href="ai-predictive-maintenance.html">AI predictive maintenance →</a><a href="digital-twin.html">Digital twin demo →</a></div>
+  </div>
+</section>
+'''
+
+CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrolling:touch}'
+       '.dc-cmp table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.55}'
+       '.dc-cmp th,.dc-cmp td{border:1px solid #D3DDEA;padding:12px 14px;text-align:left;vertical-align:top}'
+       '.dc-cmp thead th{background:#1857A5;color:#fff;font-weight:700}.dc-cmp tbody th{color:#0A2A55;white-space:nowrap}'
+       '.dc-cmp td.me{color:#0A2A55;font-weight:700}.dc-cmp thead th.me{background:#0F3F7E}'
+       '.dc-stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}'
+       '.dc-stats li{border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:20px 22px;color:#fff}'
+       '.dc-stats b{display:block;font-size:40px;line-height:1}.dc-stats small{font-size:18px;margin-left:2px}'
+       '.dc-stats span{display:block;margin-top:8px;font-weight:700}.dc-stats em{display:block;margin-top:6px;font-style:normal;font-size:14px;color:rgba(255,255,255,.82)}'
+       '.dc-steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}'
+       '.dc-steps li{background:#fff;border:1px solid #D3DDEA;border-radius:12px;padding:18px 18px 20px;counter-increment:s}'
+       '.dc-steps li::before{content:counter(s);display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#1857A5;color:#fff;font-weight:700;margin-bottom:10px}'
+       '.dc-steps b{display:block;color:#0A2A55;font-size:16px}.dc-steps span{display:block;margin-top:6px;font-size:14.5px;line-height:1.6;color:#4B5D76}'
+       '.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.dc-links a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:40px;border:1px solid #1857A5;color:#1857A5;font-weight:700;font-size:14.5px;text-decoration:none}'
+       '@media (max-width:900px){.dc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+       '.dc-cmp-m{display:none;list-style:none;margin:24px 0 0;padding:0}.dc-cmp-m li{background:#fff;border:1px solid #D3DDEA;border-radius:12px;padding:16px 18px;margin-top:12px}.dc-cmp-m li.me{border:2px solid #1857A5}.dc-cmp-m b{display:block;color:#0A2A55;font-size:16px;margin-bottom:6px}.dc-cmp-m li.me b{color:#1857A5}.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:#4B5D76}'
+       '@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}'
+       '@media (max-width:640px){.dc-stats,.dc-steps{grid-template-columns:minmax(0,1fr)}}'
+       '[data-scene="equipment-data-collection"] .sub-hero{--photo:url("@@PRE@@img/news/scene-edge-controller.jpg")}</style>')
+
+
+def build(L, body, faq):
+    src = open(f'{ROOT}/{L["src"]}', encoding='utf-8').read()
+    pre = L['pre']
+    head_top = src[:src.index('<title>')]
+    gtag = cut(src, '<!-- Google tag (gtag.js) -->', "gtag('config', 'G-V7LTK4943Q');\n</script>")
+    styles = [m for m in re.findall(r'<link rel="stylesheet"[^>]*>', src)]
+    header = cut(src, '<header class="hd" id="hd">', '</header>')
+    footer = src[src.index('<footer class="ft">'):]
+    form = cut(src, '<section class="sec form-sec" id="inquiry">', '</section>')
+    fig = cut(src, '<div class="wrap"><div class="sfig rv"><p class="sfig-t">' + ('설비에서 MES까지' if L['lang'] == 'ko' else 'From machines to MES'), '</div>')
+    # 그림 블록은 </svg></div> 로 끝남 — 위 cut 은 첫 </div> 까지라 svg 두 장이 다 들어오도록 다시 자름
+    i = src.index(fig[:80]); j = src.index('</svg></div>', src.index('class="sf-m"', i)) + len('</svg></div>')
+    fig = src[i:j] + '</div>'
+    # 머리말: 언어 전환 링크, 현재 페이지 표시
+    other = f'en/{PAGE}' if L['lang'] == 'ko' else f'../{PAGE}'
+    header = header.replace('href="en/smart-factory.html"', f'href="{other}"').replace('href="../smart-factory.html"', f'href="{other}"')
+    # 문의 양식
+    form = re.sub(r'(<input type="hidden" name="form_type" value=")[^"]*(")', lambda m: m.group(1) + L['form_type'] + m.group(2), form)
+    form = re.sub(r'(<div class="kicker">Inquiry</div>\s*<h2 class="h2">).*?(</h2>)', lambda m: m.group(1) + L['form_title'] + m.group(2), form, flags=re.S)
+    form = re.sub(r'(</h2>\s*<p class="lead">).*?(</p>)', lambda m: m.group(1) + L['form_lead'] + m.group(2), form, count=1, flags=re.S)
+    url = URL if L['lang'] == 'ko' else URL_EN
+    t, d = html.escape(L['title'], quote=True), html.escape(L['desc'], quote=True)
+    ld_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in faq]}
+    ld_svc = {'@context': 'https://schema.org', '@type': 'Service', 'url': url, 'name': L['svc_name'], 'description': L['desc'],
+              'serviceType': L['svc_name'], 'areaServed': L['area'],
+              'provider': {'@type': 'Organization', 'name': L['site'], 'url': 'https://donginensis.com/'}}
+    ld_bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(L['crumb'])]}
+    head = (head_top +
+            f'<title>{t}</title>\n<meta name="description" content="{d}">\n<meta name="keywords" content="{html.escape(L["keywords"], quote=True)}">\n'
+            f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="ko" href="{URL}">\n<link rel="alternate" hreflang="en" href="{URL_EN}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{URL}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="{L["site"]}">\n'
+            f'<meta property="og:locale" content="{L["og_locale"]}">\n<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://donginensis.com/img/news/scene-edge-controller.jpg">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
+            + '\n'.join(s for s in styles if 'pretendard' in s or 'style.css' in s) + '\n' + gtag + '\n'
+            + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>\n' for x in (ld_faq, ld_svc, ld_bc))
+            + f'<link rel="alternate" type="application/rss+xml" title="{L["site"]}" href="https://donginensis.com/rss.xml">\n'
+            + CSS.replace('@@PRE@@', '../') + '\n'   # --photo 는 css/visual-03.css 안에서 풀리므로 늘 ../img
+            + '\n'.join(s for s in styles if 'finish-1213' in s or 'visual-03' in s) + '</head>\n'
+            f'<body data-scene="equipment-data-collection" data-di="page">\n')
+    faq_html = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>\n      ' for q, a in faq).rstrip()
+    page = head + header + '\n\n' + body.replace('%%FIG%%', '  ' + fig).replace('%%FAQ%%', faq_html) + '\n' + form + '\n\n' + footer
+    open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
+    print('->', L['out'], len(page))
+
+
+if __name__ == '__main__':
+    build(KO, BODY_KO, FAQ_KO)
+    build(EN, BODY_EN, FAQ_EN)

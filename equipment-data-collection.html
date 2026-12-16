@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* 인쇄물(전시회 배너) QR이 임시 주소로 연결되어 있어, 접속 시 정식 주소로 이동 */if(/\.workers\.dev$/.test(location.hostname)){location.replace('https://donginensis.com'+location.pathname+(location.search||'?utm_source=banner&utm_medium=qr&utm_campaign=flyasia2026')+location.hash);}</script>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스</title>
+<meta name="description" content="설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.">
+<meta name="keywords" content="설비 데이터 수집, PLC 데이터 수집, 공장 데이터 수집, 생산설비 데이터 수집, 데이터 수집 게이트웨이, Modbus 데이터 수집, MQTT, 설비 모니터링, MES 연동, 지능형 제어반, 동인엔시스">
+<link rel="canonical" href="https://donginensis.com/equipment-data-collection.html">
+<link rel="alternate" hreflang="ko" href="https://donginensis.com/equipment-data-collection.html">
+<link rel="alternate" hreflang="en" href="https://donginensis.com/en/equipment-data-collection.html">
+<link rel="alternate" hreflang="x-default" href="https://donginensis.com/equipment-data-collection.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동인엔시스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스">
+<meta property="og:description" content="설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.">
+<meta property="og:url" content="https://donginensis.com/equipment-data-collection.html">
+<meta property="og:image" content="https://donginensis.com/img/news/scene-edge-controller.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스">
+<meta name="twitter:description" content="설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=20261213flow">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V7LTK4943Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-V7LTK4943Q');
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"설비 데이터 수집이란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다."}},{"@type":"Question","name":"어떤 데이터를 모을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다."}},{"@type":"Question","name":"별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다."}},{"@type":"Question","name":"오래된 설비도 데이터를 수집할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다."}},{"@type":"Question","name":"어떤 통신 방식을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다."}},{"@type":"Question","name":"통신이 끊기면 데이터가 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다."}},{"@type":"Question","name":"수집한 데이터를 MES·ERP로 보낼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 모은 데이터를 표준 구조로 정리해 DataHub(클라우드 또는 고객사 서버)에 저장하고, API(REST·WebSocket)로 MES·ERP·AI 분석·디지털트윈에 보냅니다. MES·AI 기업과 함께할 때는 현장 설비 연동(OT) 구간을 맡습니다."}},{"@type":"Question","name":"외부 클라우드를 쓸 수 없는 공장도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다."}},{"@type":"Question","name":"구축 기간은 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"지능형 제어반 표준 일정으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 10~12주입니다. 설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 달라질 수 있습니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","url":"https://donginensis.com/equipment-data-collection.html","name":"설비 데이터 수집","description":"설비 데이터 수집을 별도 데이터 수집 게이트웨이 없이 제어반 PLC에서 바로 시작합니다. 모터·펌프의 온도·전류·진동과 운전 상태를 모아 서버 저장과 MES 연동까지 맡습니다.","serviceType":"설비 데이터 수집","areaServed":"대한민국","provider":{"@type":"Organization","name":"동인엔시스","url":"https://donginensis.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://donginensis.com/"},{"@type":"ListItem","position":2,"name":"설비 데이터 수집","item":"https://donginensis.com/equipment-data-collection.html"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="동인엔시스" href="https://donginensis.com/rss.xml">
+<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrolling:touch}.dc-cmp table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.55}.dc-cmp th,.dc-cmp td{border:1px solid #D3DDEA;padding:12px 14px;text-align:left;vertical-align:top}.dc-cmp thead th{background:#1857A5;color:#fff;font-weight:700}.dc-cmp tbody th{color:#0A2A55;white-space:nowrap}.dc-cmp td.me{color:#0A2A55;font-weight:700}.dc-cmp thead th.me{background:#0F3F7E}.dc-stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.dc-stats li{border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:20px 22px;color:#fff}.dc-stats b{display:block;font-size:40px;line-height:1}.dc-stats small{font-size:18px;margin-left:2px}.dc-stats span{display:block;margin-top:8px;font-weight:700}.dc-stats em{display:block;margin-top:6px;font-style:normal;font-size:14px;color:rgba(255,255,255,.82)}.dc-steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}.dc-steps li{background:#fff;border:1px solid #D3DDEA;border-radius:12px;padding:18px 18px 20px;counter-increment:s}.dc-steps li::before{content:counter(s);display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#1857A5;color:#fff;font-weight:700;margin-bottom:10px}.dc-steps b{display:block;color:#0A2A55;font-size:16px}.dc-steps span{display:block;margin-top:6px;font-size:14.5px;line-height:1.6;color:#4B5D76}.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.dc-links a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:40px;border:1px solid #1857A5;color:#1857A5;font-weight:700;font-size:14.5px;text-decoration:none}@media (max-width:900px){.dc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}.dc-cmp-m{display:none;list-style:none;margin:24px 0 0;padding:0}.dc-cmp-m li{background:#fff;border:1px solid #D3DDEA;border-radius:12px;padding:16px 18px;margin-top:12px}.dc-cmp-m li.me{border:2px solid #1857A5}.dc-cmp-m b{display:block;color:#0A2A55;font-size:16px;margin-bottom:6px}.dc-cmp-m li.me b{color:#1857A5}.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:#4B5D76}@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}@media (max-width:640px){.dc-stats,.dc-steps{grid-template-columns:minmax(0,1fr)}}[data-scene="equipment-data-collection"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg")}</style>
+<link rel="stylesheet" href="css/finish-1213.css">
+<link rel="stylesheet" media="screen" href="css/visual-03.css"></head>
+<body data-scene="equipment-data-collection" data-di="page">
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="(주)동인엔시스 홈">
+      <img class="w" src="img/logo_white.png" alt="(주)동인엔시스">
+      <img class="c" src="img/logo_color.png" alt="(주)동인엔시스">
+    </a>
+    <nav class="gnb" aria-label="주메뉴">
+      <a href="company.html">회사소개</a>
+      <div class="gnb-dd"><a href="index.html#product" aria-haspopup="true">지능형 제어반</a><div class="dd"><a href="inverter.html">인버터·PLC 공급</a><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="plc-schneider-motion.html" class="dd2">모션 제어 (슈나이더·벡호프)</a><a href="integrated-control-system.html">통합제어시스템</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a></div></div>
+      <a href="manufacturing.html">제조기업 도입</a>
+      <a href="partner.html">IT기업 협업</a>
+      <a href="applications.html">적용 분야</a>
+      <a href="index.html#media">미디어</a>
+      <a href="resources.html">자료실</a>
+    </nav>
+    <div class="hd-r">
+      <div class="hsns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+      <a href="en/equipment-data-collection.html" class="lang" hreflang="en">ENG</a>
+      <a href="#inquiry" class="btn btn-blue">문의하기</a>
+      <button class="mbtn" id="mbtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+    <a href="company.html">회사소개</a>
+    <a href="index.html#product">지능형 제어반</a>
+    <a href="inverter.html" class="msub">인버터·PLC 공급</a>
+    <a href="control-panel-manufacturing.html" class="msub">제어반 제작</a>
+    <a href="plc-programming.html" class="msub">PLC 프로그램 개발</a>
+    <a href="plc-schneider-motion.html" class="msub msub2">모션 제어 (슈나이더·벡호프)</a>
+    <a href="integrated-control-system.html" class="msub">통합제어시스템</a>
+    <a href="ai-predictive-maintenance.html" class="msub">AI 예지보전</a>
+    <a href="smart-factory.html" class="msub">스마트공장 구축</a>
+    <a href="manufacturing.html">제조기업 도입</a>
+    <a href="partner.html">IT기업 협업</a>
+    <a href="applications.html">적용 분야</a>
+    <a href="index.html#media">미디어</a>
+    <a href="resources.html">자료실</a>
+    <a href="#inquiry">문의하기</a>
+    <div class="mnav-sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+  </nav>
+</header>
+
+<section class="sub-hero">
+  <div class="wrap">
+    <div class="kicker">Equipment Data Collection</div>
+    <h1>설비 데이터 수집,<br><span class="rl">제어반 PLC에서 바로</span> 시작합니다.</h1>
+    <p class="lead" style="max-width:640px;margin-top:18px">별도 수집 게이트웨이나 산업용 PC 없이, 설비를 제어하는 PLC가 운전 데이터를 모아 서버와 MES로 보냅니다.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
+      <a href="#inquiry" class="btn btn-white">설비 데이터 수집 문의 →</a>
+      <a href="tel:0518623668" class="btn btn-ghost">전화 상담 051-862-3668</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap prod-grid">
+    <div class="rv">
+      <div class="kicker">What</div>
+      <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
+      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다.</p>
+      <ul class="feat">
+        <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
+        <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
+        <li><span class="ic">03</span><div><b>운동 · 진동</b><span>회전속도, 진동</span></div></li>
+        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력</span></div></li>
+      </ul>
+    </div>
+    <figure class="prod-img rv">
+      <img src="img/ai/twin-screen.jpg" width="1600" height="900" alt="설비 데이터 수집 화면 – 모터 권선온도·베어링 온도·회전속도·전류를 보여 주는 설비 모니터링 화면" loading="lazy" style="height:auto">
+      <figcaption>수집한 설비 데이터를 보는 화면 예시 – TestBench #1 디지털트윈 시연(시연용 모의 데이터)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Methods</div>
+      <h2 class="h2">설비 데이터를 모으는<br><span class="b">세 가지 방법</span></h2>
+      <p class="lead">공장에서 설비 데이터를 수집하는 방법은 데이터 수집 게이트웨이를 다는 방법, 산업용 PC를 두는 방법, 제어반 PLC에서 바로 모으는 PLC 데이터 수집 방법 세 가지입니다. 동인엔시스는 세 번째 방법으로 수집 장비를 늘리지 않고, 모은 데이터는 MES 연동까지 이어 줍니다.</p>
+    </div>
+    <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
+      <thead><tr><th>구분</th><th>① 수집 게이트웨이 추가</th><th>② 산업용 PC(엣지) 추가</th><th class="me">③ 제어반 PLC에서 바로 (지능형 제어반)</th></tr></thead>
+      <tbody>
+        <tr><th>추가 장비</th><td>게이트웨이</td><td>산업용 PC</td><td class="me">없음 — 제어용 PLC가 수집·전송까지</td></tr>
+        <tr><th>관리 지점</th><td>제어반 + 게이트웨이</td><td>제어반 + PC(운영체제·보안 업데이트)</td><td class="me">제어반 하나</td></tr>
+        <tr><th>제어와 데이터</th><td>따로 구성</td><td>따로 구성</td><td class="me">같은 PLC가 제어하면서 기록</td></tr>
+        <tr><th>잘 맞는 경우</th><td>제어반을 손대지 않고 신호만 읽을 때</td><td>현장에서 많은 계산이 필요할 때</td><td class="me">새로 짓거나 바꾸는 제어반, 노후 제어반 교체</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="dc-cmp-m rv">
+      <li><b>① 수집 게이트웨이 추가</b><span>추가 장비: 게이트웨이</span><span>관리 지점: 제어반 + 게이트웨이</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 제어반을 손대지 않고 신호만 읽을 때</span></li>
+      <li><b>② 산업용 PC(엣지) 추가</b><span>추가 장비: 산업용 PC</span><span>관리 지점: 제어반 + PC(운영체제·보안 업데이트)</span><span>제어와 데이터: 따로 구성</span><span>잘 맞는 경우: 현장에서 많은 계산이 필요할 때</span></li>
+      <li class="me"><b>③ 제어반 PLC에서 바로 (지능형 제어반)</b><span>추가 장비: 없음 — 제어용 PLC가 수집·전송까지</span><span>관리 지점: 제어반 하나</span><span>제어와 데이터: 같은 PLC가 제어하면서 기록</span><span>잘 맞는 경우: 새로 짓거나 바꾸는 제어반, 노후 제어반 교체</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap"><div class="sfig rv"><p class="sfig-t">설비에서 MES까지, 데이터가 가는 길</p><svg class="sf-pc" viewBox="0 0 1000 320" role="img" aria-label="신규 설비와 기존 설비 데이터를 지능형 제어반의 Master PLC가 받아 한 번에, 게이트웨이나 산업용 PC 없이 MQTT·HTTPS로 DataHub(클라우드 또는 온프레미스)에 보내 표준화·저장하고, 웹·모바일 대시보드·알람과 API로 MES·ERP에 보냄"><rect x="8" y="8" width="466" height="304" rx="16" fill="#F5F7FA" stroke="#9DBCE3" stroke-dasharray="6 5"/><text x="28" y="36" font-size="13" font-weight="800" fill="#1857A5" text-anchor="start">현장 설비 연동(OT) 구간</text><rect x="24" y="64" width="204" height="68" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="37" y="79" width="38" height="38" rx="10" fill="#EAF1FA"/><g transform="translate(45 87) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 12h5M6.5 6.5v11M9.5 6.5v11M12.5 6.5v11M5 17.5v2h9v-2"/></g><text x="88" y="95" font-size="15.5" font-weight="800" fill="#0A2A55" text-anchor="start">신규 설비</text><text x="88" y="112" font-size="12" font-weight="600" fill="#5A6577" text-anchor="start">모터·펌프·팬·압축기</text><rect x="24" y="200" width="204" height="68" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="37" y="215" width="38" height="38" rx="10" fill="#EAF1FA"/><g transform="translate(45 223) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 4v5M11 4v5M15 4v5"/><path d="M6.5 13h3M6.5 16h3"/><circle cx="16" cy="14.5" r="1.6"/></g><text x="88" y="231" font-size="15.5" font-weight="800" fill="#0A2A55" text-anchor="start">기존 설비</text><text x="88" y="248" font-size="12" font-weight="600" fill="#5A6577" text-anchor="start">PLC·VFD·EOCR·센서</text><path d="M228 98H248" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M228 234H248" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M248 98V234" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M248 166H262" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M257 161l7 5-7 5" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="268" y="96" width="190" height="140" rx="16" fill="#1857A5"/><rect x="343" y="110" width="40" height="40" rx="10" fill="#fff" fill-opacity=".16"/><g transform="translate(351 118) scale(1)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><rect x="7.5" y="5" width="9" height="5.5" rx=".8"/><path d="M8 13.5h3M8 16h3M12 21.5v-8.5"/><circle cx="15" cy="14" r="1"/><circle cx="15" cy="17" r="1"/></g><text x="363" y="178" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">지능형 제어반</text><text x="363" y="199" font-size="11.5" font-weight="600" fill="#E3EDFA" text-anchor="middle">Master PLC · 제어 + 데이터 수집</text><rect x="272" y="252" width="182" height="28" rx="14" fill="#E7F5EC"/><text x="363" y="270.5" font-size="12" font-weight="800" fill="#1E8A43" text-anchor="middle">✓ 게이트웨이 · 산업용 PC 없이</text><path d="M458 166H606" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M601 161l7 5-7 5" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="487" y="122" width="22" height="22" rx="6" fill="#EAF1FA"/><g transform="translate(489 124) scale(0.75)" fill="none" stroke="#1857A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></g><text x="515" y="138" font-size="13" font-weight="800" fill="#1857A5" text-anchor="start">MQTT · HTTPS</text><text x="533" y="190" font-size="11.5" font-weight="600" fill="#5A6577" text-anchor="middle">TLS 암호화</text><rect x="612" y="96" width="146" height="140" rx="16" fill="#fff" stroke="#1857A5" stroke-width="1.8"/><rect x="665" y="110" width="40" height="40" rx="10" fill="#EAF1FA"/><g transform="translate(673 118) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M9.5 14.5h5M12 12v5"/></g><text x="685" y="176" font-size="19" font-weight="800" fill="#0A2A55" text-anchor="middle">DataHub</text><text x="685" y="196" font-size="12" font-weight="700" fill="#1857A5" text-anchor="middle">표준화 · 저장</text><text x="685" y="214" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="middle">클라우드 또는 온프레미스</text><path d="M758 166H776" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M776 98V234" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M776 98H792" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M776 234H792" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M787 93l7 5-7 5" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M787 229l7 5-7 5" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="798" y="64" width="196" height="68" rx="12" fill="#EAF1FA" stroke="#9DBCE3" stroke-width="1.2"/><rect x="811" y="81" width="34" height="34" rx="10" fill="#fff"/><g transform="translate(817 87) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/><path d="M5.5 13l3-3 2.5 2 3.5-4 3 2.5"/></g><text x="858" y="95" font-size="15" font-weight="800" fill="#0A2A55" text-anchor="start">대시보드·알람</text><text x="858" y="112" font-size="11.5" font-weight="600" fill="#5A6577" text-anchor="start">웹·모바일로 확인</text><rect x="798" y="200" width="196" height="68" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="811" y="217" width="34" height="34" rx="10" fill="#EAF1FA"/><g transform="translate(817 223) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="6" rx="1.5"/><rect x="3" y="14.5" width="18" height="6" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6M12 9.5v5"/></g><text x="858" y="231" font-size="15" font-weight="800" fill="#0A2A55" text-anchor="start">MES · ERP</text><text x="858" y="248" font-size="11.5" font-weight="600" fill="#5A6577" text-anchor="start">API로 분석 시스템까지</text></svg><svg class="sf-m" viewBox="0 0 340 560" role="img" aria-label="신규 설비와 기존 설비 데이터를 지능형 제어반의 Master PLC가 받아 한 번에, 게이트웨이나 산업용 PC 없이 MQTT·HTTPS로 DataHub(클라우드 또는 온프레미스)에 보내 표준화·저장하고, 웹·모바일 대시보드·알람과 API로 MES·ERP에 보냄"><rect x="6" y="6" width="328" height="290" rx="14" fill="#F5F7FA" stroke="#9DBCE3" stroke-dasharray="6 5"/><text x="22" y="30" font-size="12.5" font-weight="800" fill="#1857A5" text-anchor="start">현장 설비 연동(OT) 구간</text><rect x="20" y="42" width="145" height="88" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="76.5" y="52" width="32" height="32" rx="9" fill="#EAF1FA"/><g transform="translate(81.5 57) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 12h5M6.5 6.5v11M9.5 6.5v11M12.5 6.5v11M5 17.5v2h9v-2"/></g><text x="92.5" y="102" font-size="13.5" font-weight="800" fill="#0A2A55" text-anchor="middle">신규 설비</text><text x="92.5" y="118" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="middle">모터·펌프·팬·압축기</text><rect x="175" y="42" width="145" height="88" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="231.5" y="52" width="32" height="32" rx="9" fill="#EAF1FA"/><g transform="translate(236.5 57) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 4v5M11 4v5M15 4v5"/><path d="M6.5 13h3M6.5 16h3"/><circle cx="16" cy="14.5" r="1.6"/></g><text x="247.5" y="102" font-size="13.5" font-weight="800" fill="#0A2A55" text-anchor="middle">기존 설비</text><text x="247.5" y="118" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="middle">VFD·EOCR·센서</text><path d="M92 130V142" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M248 130V142" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M92 142H248" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M170 142V150" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M165 145l5 7 5-7" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="30" y="156" width="280" height="88" rx="14" fill="#1857A5"/><rect x="46" y="180" width="40" height="40" rx="10" fill="#fff" fill-opacity=".16"/><g transform="translate(54 188) scale(1)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><rect x="7.5" y="5" width="9" height="5.5" rx=".8"/><path d="M8 13.5h3M8 16h3M12 21.5v-8.5"/><circle cx="15" cy="14" r="1"/><circle cx="15" cy="17" r="1"/></g><text x="100" y="196" font-size="16" font-weight="800" fill="#fff" text-anchor="start">지능형 제어반</text><text x="100" y="216" font-size="11" font-weight="600" fill="#E3EDFA" text-anchor="start">Master PLC · 제어 + 데이터 수집</text><rect x="50" y="254" width="240" height="28" rx="14" fill="#E7F5EC"/><text x="170" y="272.5" font-size="11.5" font-weight="800" fill="#1E8A43" text-anchor="middle">✓ 게이트웨이 · 산업용 PC 없이</text><path d="M170 296V348" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M165 343l5 7 5-7" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="184" y="306" width="20" height="20" rx="5" fill="#EAF1FA"/><g transform="translate(186 308) scale(0.666667)" fill="none" stroke="#1857A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></g><text x="210" y="321" font-size="12.5" font-weight="800" fill="#1857A5" text-anchor="start">MQTT · HTTPS</text><text x="186" y="340" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="start">TLS 암호화</text><rect x="50" y="354" width="240" height="84" rx="14" fill="#fff" stroke="#1857A5" stroke-width="1.8"/><rect x="66" y="376" width="40" height="40" rx="10" fill="#EAF1FA"/><g transform="translate(74 384) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M9.5 14.5h5M12 12v5"/></g><text x="120" y="386" font-size="18" font-weight="800" fill="#0A2A55" text-anchor="start">DataHub</text><text x="120" y="405" font-size="11.5" font-weight="700" fill="#1857A5" text-anchor="start">표준화 · 저장</text><text x="120" y="421" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="start">클라우드 또는 온프레미스</text><path d="M92 438V450" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M248 438V450" fill="none" stroke="#1857A5" stroke-width="1.8" class="pt-flow"/><path d="M87 447l5 7 5-7" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M243 447l5 7 5-7" fill="none" stroke="#1857A5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="10" y="458" width="155" height="92" rx="12" fill="#EAF1FA" stroke="#9DBCE3" stroke-width="1.2"/><rect x="71.5" y="468" width="32" height="32" rx="9" fill="#fff"/><g transform="translate(76.5 473) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/><path d="M5.5 13l3-3 2.5 2 3.5-4 3 2.5"/></g><text x="87.5" y="518" font-size="13.5" font-weight="800" fill="#0A2A55" text-anchor="middle">대시보드·알람</text><text x="87.5" y="534" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="middle">웹·모바일</text><rect x="175" y="458" width="155" height="92" rx="12" fill="#fff" stroke="#D5DEEA" stroke-width="1.2"/><rect x="236.5" y="468" width="32" height="32" rx="9" fill="#EAF1FA"/><g transform="translate(241.5 473) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="6" rx="1.5"/><rect x="3" y="14.5" width="18" height="6" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6M12 9.5v5"/></g><text x="252.5" y="518" font-size="13.5" font-weight="800" fill="#0A2A55" text-anchor="middle">MES · ERP</text><text x="252.5" y="534" font-size="10.5" font-weight="600" fill="#5A6577" text-anchor="middle">API 연동</text></svg></div></div>
+</section>
+
+<section class="sec arch">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Case · KT</div>
+      <h2 class="h2">수집장비 없이 PLC 하나로<br><span class="b">원격 데이터 수집</span></h2>
+      <p class="lead">KT 프로젝트에서 수집장비 없이 PLC 하나로 기계 운전 데이터를 모아 HTTPS·MQTT로 원격 진단·서비스 서버에 보냈습니다.</p>
+    </div>
+    <ul class="dc-stats rv">
+      <li><b>5<small>종</small></b><span>수집 방식</span><em>Modbus · EtherNet/IP · EtherCAT · 하드와이어 · Socket</em></li>
+      <li><b>1<small>대</small></b><span>제어기</span><em>Schneider M262</em></li>
+      <li><b>2<small>종</small></b><span>자체 개발</span><em>PLC용 HTTPS·JSON 라이브러리 · 패킷 분석 프로그램</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Reliability</div>
+      <h2 class="h2">끊겨도 남고,<br><span class="b">안전하게 보냅니다</span></h2>
+    </div>
+    <ul class="feat rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px">
+      <li><span class="ic">01</span><div><b>통신이 끊겨도 기록 유지</b><span>끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.</span></div></li>
+      <li><span class="ic">02</span><div><b>암호화 전송</b><span>MQTT·HTTPS 통신 구간을 TLS로 암호화합니다.</span></div></li>
+      <li><span class="ic">03</span><div><b>제어 권한은 현장에</b><span>서버는 설비를 직접 제어하지 않고, 인터록과 최종 제어는 현장 PLC가 보유합니다.</span></div></li>
+      <li><span class="ic">04</span><div><b>클라우드 · 온프레미스</b><span>클라우드형과 고객사 서버(사내망) 설치형 모두 같은 데이터 구조와 API로 제공합니다.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Process</div>
+      <h2 class="h2">설비 데이터 수집<br><span class="b">도입 절차 · 10~12주</span></h2>
+    </div>
+    <ol class="dc-steps rv">
+      <li><b>현장 분석 · 1주</b><span>설비 목록, 기존 PLC·인버터 기종과 통신 방식, 읽을 수 있는 신호 확인</span></li>
+      <li><b>제어반 제작 · 5주</b><span>설계·제작·PLC 프로그램, 출하 전 공장검사</span></li>
+      <li><b>서버 구성 · 2주</b><span>DataHub(클라우드 또는 온프레미스)·대시보드·API</span></li>
+      <li><b>시운전 · 안정화 · 2~4주</b><span>현장 설치, 알람 기준 설정, 운영 교육</span></li>
+    </ol>
+    <p class="fine rv" style="margin-top:14px">설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 일정은 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">FAQ</div>
+      <h2 class="h2">설비 데이터 수집<br><span class="b">자주 묻는 질문</span></h2>
+    </div>
+    <div class="faq rv"><details><summary>설비 데이터 수집이란 무엇인가요?</summary><p>모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.</p></details>
+      <details><summary>어떤 데이터를 모을 수 있나요?</summary><p>모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.</p></details>
+      <details><summary>별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?</summary><p>아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.</p></details>
+      <details><summary>오래된 설비도 데이터를 수집할 수 있나요?</summary><p>네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다.</p></details>
+      <details><summary>어떤 통신 방식을 지원하나요?</summary><p>현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.</p></details>
+      <details><summary>통신이 끊기면 데이터가 사라지나요?</summary><p>아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.</p></details>
+      <details><summary>수집한 데이터를 MES·ERP로 보낼 수 있나요?</summary><p>네. 모은 데이터를 표준 구조로 정리해 DataHub(클라우드 또는 고객사 서버)에 저장하고, API(REST·WebSocket)로 MES·ERP·AI 분석·디지털트윈에 보냅니다. MES·AI 기업과 함께할 때는 현장 설비 연동(OT) 구간을 맡습니다.</p></details>
+      <details><summary>외부 클라우드를 쓸 수 없는 공장도 되나요?</summary><p>네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다.</p></details>
+      <details><summary>구축 기간은 얼마나 걸리나요?</summary><p>지능형 제어반 표준 일정으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 10~12주입니다. 설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 달라질 수 있습니다.</p></details></div>
+    <div class="dc-links rv"><a href="manufacturing.html">제조기업 설비 모니터링 →</a><a href="smart-factory.html">스마트공장 구축 →</a><a href="partner.html">MES·AI 기업 협업(OT 구간) →</a><a href="ai-predictive-maintenance.html">AI 예지보전 →</a><a href="digital-twin.html">디지털트윈 시연 →</a></div>
+  </div>
+</section>
+
+<section class="sec form-sec" id="inquiry">
+  <div class="wrap form-wrap">
+    <div class="form-side rv">
+      <div class="kicker">Inquiry</div>
+      <h2 class="h2">설비 데이터 수집<br><span class="b">문의</span></h2>
+      <p class="lead">연결할 설비와 지금 쓰는 PLC·인버터, 데이터를 보낼 곳(서버·MES)을 알려 주세요. 수집할 항목과 방법을 정리해 드립니다.</p>
+      <ul><li><b>회신</b>영업일 기준 1~2일 이내 연락드립니다.</li><li><b>검토 내용</b>구축 범위, 권장 패키지, 예상 일정</li><li><b>전화 상담</b><a href="tel:0518623668">051-862-3668</a></li></ul>
+    </div>
+    <div class="rv">
+      <form class="iq" novalidate>
+        <input type="hidden" name="form_type" value="설비 데이터 수집"><input type="hidden" name="lang" value="KO">
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row">
+          <div class="fld"><label class="t" for="company">회사명<i>*</i></label><input type="text" id="company" name="company" required autocomplete="organization"></div>
+          <div class="fld"><label class="t" for="name">담당자명<i>*</i></label><input type="text" id="name" name="name" required autocomplete="name"></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
+          <div class="fld"><label class="t" for="phone">연락처<i>*</i></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+        </div>
+        <div class="fld"><label class="t" for="email">이메일<i>*</i></label><input type="email" id="email" name="email" required autocomplete="email"></div>
+        <div class="row">
+          <div class="fld"><label class="t" for="region">공장 소재지 (시·도)</label><input type="text" id="region" name="region" placeholder="예: 부산 강서구"></div>
+          <div class="fld"><label class="t" for="control_type">대상 설비 · 현재 관리 방식</label><input type="text" id="control_type" name="control_type" placeholder="예: CNC 10대, 컴프레서 2대 · 수기 기록"></div>
+        </div>
+        <div class="fld"><label class="t">관심 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="설비 데이터 수집"> 설비 데이터 수집</label><label><input type="checkbox" name="interest" value="설비 모니터링 · 알람"> 설비 모니터링 · 알람</label><label><input type="checkbox" name="interest" value="MES · ERP 연동"> MES · ERP 연동</label><label><input type="checkbox" name="interest" value="노후 제어반 교체"> 노후 제어반 교체</label><label><input type="checkbox" name="interest" value="스마트공장 지원사업 활용"> 스마트공장 지원사업 활용</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
+        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="공장 규모, 대상 설비, 쓰고 있는 시스템(MES 등), 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+        <div class="agree">
+          <b>개인정보 수집·이용 안내</b><br>
+          수집 항목: 회사명, 담당자명, 직책, 연락처, 이메일, 문의 내용 · 이용 목적: 문의 확인 및 회신, 상담 진행 · 보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
+          동의를 거부할 수 있으나, 거부 시 문의 접수가 제한됩니다. 자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>을 확인해 주십시오.
+          <label><input type="checkbox" name="agree" value="동의" required> 개인정보 수집·이용에 동의합니다. (필수)</label>
+        </div>
+        <button type="submit" class="btn btn-blue" data-label="문의하기">문의하기</button>
+      </form>
+      <div class="iq-msg ok" style="display:none"><b>문의가 접수되었습니다.</b>검토 후 영업일 기준 1~2일 이내에 연락드리겠습니다.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <img src="img/logo_white.png" alt="(주)동인엔시스">
+        <p class="tag-line">설비를 제어하고, 데이터를 연결하다.</p>
+        <ul>
+          <li>본사 : 부산광역시 부산진구 진연로9번길 47 (양정동)</li>
+          <li>연구소 : 부산광역시 부산진구 진연로9번길 39, 엔에스타워 8층</li>
+          <li>양산 1공장 : 경상남도 양산시 상북면 공원로 107</li>
+          <li>양산 2공장 : 경상남도 양산시 상북면 공원로 103-5</li>
+          <li>기장공장 : 부산광역시 기장군 정관읍 달음산길 20</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>TEL : <a href="tel:0518623668">051-862-3668</a></li>
+          <li>FAX : 051-862-3325</li>
+          <li>E-mail : dongin@donginmne.com</li>
+        </ul>
+        <div class="sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg><span>유튜브</span></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>인스타그램</span></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg><span>스레드</span></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg><span>링크드인</span></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg><span>블로그</span></a></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div><a href="company.html">회사소개</a><a href="resources.html">자료실</a><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="plc-schneider-motion.html" class="dd2">모션 제어 (슈나이더·벡호프)</a><a href="integrated-control-system.html">통합제어시스템</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a><a href="news.html">보도자료</a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener">블로그</a><a href="privacy.html"><b>개인정보처리방침</b></a></div>
+      <div>Copyright ⓒ DONG-IN ENSIS. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js?v=20261205v"></script>
+</body>
+</html>
