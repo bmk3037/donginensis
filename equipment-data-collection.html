@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스">
 <meta name="twitter:description" content="설비 데이터 수집, 데이터 수집 게이트웨이 없이 설비를 제어하는 PLC가 서버로 직접 보냅니다. 제어와 데이터를 한 번에 다뤄 온도·전류·진동·운전 상태를 모으고 MES 연동까지 맡습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261213flow">
+<link rel="stylesheet" href="css/style.css?v=20261216form">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7LTK4943Q"></script>
 <script>
@@ -115,12 +115,12 @@
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
-      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다.</p>
+      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
         <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
         <li><span class="ic">03</span><div><b>회전 · 진동</b><span>회전속도, 진동</span></div></li>
-        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력</span></div></li>
+        <li><span class="ic">04</span><div><b>운전 상태</b><span>운전·정지·고장 같은 상태신호와 알람 이력 — 이 기록으로 설비 가동률을 계산합니다</span></div></li>
       </ul>
     </div>
     <figure class="prod-img rv">
@@ -233,21 +233,22 @@
         <input type="hidden" name="form_type" value="설비 데이터 수집"><input type="hidden" name="lang" value="KO">
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="iq-note">* 표시만 적으면 됩니다. 나머지는 상담할 때 여쭤봅니다.</p>
         <div class="row">
           <div class="fld"><label class="t" for="company">회사명<i>*</i></label><input type="text" id="company" name="company" required autocomplete="organization"></div>
           <div class="fld"><label class="t" for="name">담당자명<i>*</i></label><input type="text" id="name" name="name" required autocomplete="name"></div>
         </div>
         <div class="row">
-          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
           <div class="fld"><label class="t" for="phone">연락처<i>*</i></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+          <div class="fld"><label class="t" for="email">이메일 <small>(선택)</small></label><input type="email" id="email" name="email" autocomplete="email"></div>
         </div>
-        <div class="fld"><label class="t" for="email">이메일<i>*</i></label><input type="email" id="email" name="email" required autocomplete="email"></div>
-        <div class="row">
+        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="공장 규모, 대상 설비, 쓰고 있는 시스템(MES 등), 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+        <details class="iq-more"><summary>설비·현장 정보 더 적기 (선택)</summary>
+          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
           <div class="fld"><label class="t" for="region">공장 소재지 (시·도)</label><input type="text" id="region" name="region" placeholder="예: 부산 강서구"></div>
           <div class="fld"><label class="t" for="control_type">대상 설비 · 현재 관리 방식</label><input type="text" id="control_type" name="control_type" placeholder="예: CNC 10대, 컴프레서 2대 · 수기 기록"></div>
-        </div>
-        <div class="fld"><label class="t">관심 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="설비 데이터 수집"> 설비 데이터 수집</label><label><input type="checkbox" name="interest" value="설비 모니터링 · 알람"> 설비 모니터링 · 알람</label><label><input type="checkbox" name="interest" value="MES · ERP 연동"> MES · ERP 연동</label><label><input type="checkbox" name="interest" value="노후 제어반 교체"> 노후 제어반 교체</label><label><input type="checkbox" name="interest" value="스마트공장 지원사업 활용"> 스마트공장 지원사업 활용</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
-        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="공장 규모, 대상 설비, 쓰고 있는 시스템(MES 등), 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+          <div class="fld"><label class="t">관심 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="설비 데이터 수집"> 설비 데이터 수집</label><label><input type="checkbox" name="interest" value="설비 모니터링 · 알람"> 설비 모니터링 · 알람</label><label><input type="checkbox" name="interest" value="MES · ERP 연동"> MES · ERP 연동</label><label><input type="checkbox" name="interest" value="노후 제어반 교체"> 노후 제어반 교체</label><label><input type="checkbox" name="interest" value="스마트공장 지원사업 활용"> 스마트공장 지원사업 활용</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
+        </details>
         <div class="agree">
           <b>개인정보 수집·이용 안내</b><br>
           수집 항목: 회사명, 담당자명, 직책, 연락처, 이메일, 문의 내용 · 이용 목적: 문의 확인 및 회신, 상담 진행 · 보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
@@ -291,6 +292,6 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=20261205v"></script>
+<script src="js/site.js?v=20261216dl"></script>
 </body>
 </html>

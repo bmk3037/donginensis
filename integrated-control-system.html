@@ -28,7 +28,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261213flow">
+<link rel="stylesheet" href="css/style.css?v=20261216form">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7LTK4943Q"></script>
 <script>
@@ -193,21 +193,22 @@
         <input type="hidden" name="form_type" value="통합제어시스템"><input type="hidden" name="lang" value="KO">
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
         <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="iq-note">* 표시만 적으면 됩니다. 나머지는 상담할 때 여쭤봅니다.</p>
         <div class="row">
           <div class="fld"><label class="t" for="company">회사명<i>*</i></label><input type="text" id="company" name="company" required autocomplete="organization"></div>
           <div class="fld"><label class="t" for="name">담당자명<i>*</i></label><input type="text" id="name" name="name" required autocomplete="name"></div>
         </div>
         <div class="row">
-          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
           <div class="fld"><label class="t" for="phone">연락처<i>*</i></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+          <div class="fld"><label class="t" for="email">이메일 <small>(선택)</small></label><input type="email" id="email" name="email" autocomplete="email"></div>
         </div>
-        <div class="fld"><label class="t" for="email">이메일<i>*</i></label><input type="email" id="email" name="email" required autocomplete="email"></div>
-        <div class="row">
+        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="설비 구성, 사양서 유무, 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+        <details class="iq-more"><summary>설비·현장 정보 더 적기 (선택)</summary>
+          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
           <div class="fld"><label class="t" for="region">설비 소재지 (시·도)</label><input type="text" id="region" name="region" placeholder="예: 부산"></div>
           <div class="fld"><label class="t" for="control_type">대상 선박 · 설비</label><input type="text" id="control_type" name="control_type" placeholder="예: 하이브리드 추진 선박, 생산라인"></div>
-        </div>
-        <div class="fld"><label class="t">문의 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="선박 하이브리드 추진 통합제어"> 선박 하이브리드 추진 통합제어</label><label><input type="checkbox" name="interest" value="선박 통합감시시스템"> 선박 통합감시시스템</label><label><input type="checkbox" name="interest" value="LNG FGSS 제어"> LNG FGSS 제어</label><label><input type="checkbox" name="interest" value="수소추진선박 제어"> 수소추진선박 제어</label><label><input type="checkbox" name="interest" value="플랜트 통합 제어시스템"> 플랜트 통합 제어시스템</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
-        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="설비 구성, 사양서 유무, 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+          <div class="fld"><label class="t">문의 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="선박 하이브리드 추진 통합제어"> 선박 하이브리드 추진 통합제어</label><label><input type="checkbox" name="interest" value="선박 통합감시시스템"> 선박 통합감시시스템</label><label><input type="checkbox" name="interest" value="LNG FGSS 제어"> LNG FGSS 제어</label><label><input type="checkbox" name="interest" value="수소추진선박 제어"> 수소추진선박 제어</label><label><input type="checkbox" name="interest" value="플랜트 통합 제어시스템"> 플랜트 통합 제어시스템</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
+        </details>
         <div class="agree">
           <b>개인정보 수집·이용 안내</b><br>
           수집 항목: 회사명, 담당자명, 직책, 연락처, 이메일, 문의 내용 · 이용 목적: 문의 확인 및 회신, 상담 진행 · 보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
@@ -251,6 +252,6 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=20261205a"></script>
+<script src="js/site.js?v=20261216dl"></script>
 </body>
 </html>
