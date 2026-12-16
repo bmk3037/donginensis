@@ -30,7 +30,8 @@ def check(page):
     h1s = re.findall(r'<h1[^>]*>(.*?)</h1>', s, re.S)
     h1 = html.unescape(re.sub(r'<[^>]+>', '', h1s[0])).strip() if h1s else ''
     body = text(s[s.find('<body'):])
-    noalt = [m for m in re.findall(r'<img\b[^>]*>', s) if not re.search(r'\balt="[^"]+"', m)]
+    # 화면 읽기에서 숨긴 반복 그림(흐르는 고객사 로고 띠의 두 번째 줄 등, aria-hidden 안의 alt="")은 빼고 센다
+    noalt = [m for p, m in re.findall(r'(aria-hidden="true">)?(<img\b[^>]*>)', s) if not re.search(r'\balt="[^"]+"', m) and not (p and 'alt=""' in m)]
     url = 'https://donginensis.com/' + ('en/' if EN else '') + ('' if page == 'index.html' else page)
     probs = []
     if not (15 <= len(title) <= (70 if EN else 40)): probs.append(f'제목 길이 {len(title)}')
