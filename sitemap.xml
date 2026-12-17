@@ -244,6 +244,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/news-plc-data-collection.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news-plc-data-collection.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/news-schneider-motion-solution.html</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news-schneider-motion-solution.html"/>
