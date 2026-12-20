@@ -1330,3 +1330,6 @@ html[lang="en"] .hsns{display:none}
 .sub-hero .mo-pill:hover{background:rgba(255,255,255,.22)}
 .mo-link-sec{padding-top:56px!important;padding-bottom:0!important}
 @media (max-width:600px){.sub-hero .mo-pill{font-size:13.5px}}
+
+/* 2026.12.20 보도자료·정책 본문 문단 사이 간격(붙어 보이던 문제) */
+.policy>p+p,.policy>figure+p{margin-top:16px}
