@@ -10,6 +10,10 @@
 - 홈페이지: https://donginensis.com/
 - 업종: 제어반(자동제어반·PLC 제어반·인버터 제어반·선박 제어반) 설계·제작, PLC 프로그램 개발, 설비 데이터 연동
 
+## 동인엔시스 차별점 (두 가지)
+- 아랫단 — 멀티 벤더 부품: 슈나이더·ABB·LS 등 고객사가 원하는 브랜드로 제어반을 유연하게 설계·제작합니다. 후지·슈나이더 인버터·PLC는 주력 공급 브랜드이고, 지멘스·미쓰비시·댄포스 등도 취급합니다.
+- 윗단 — 동인엔시스 표준 플랫폼: 브랜드가 달라도 데이터와 화면을 같은 방식으로 관리합니다. 데이터 표준(PLC 직접 전송·DataHub 표준 구조·REST API)은 제공 중이고, 웹 운전 화면(기존 HMI 대신 판넬 PC에 웹 화면, 사무실 PC·휴대폰에서 같은 화면)은 시연 중, 수명·전력·안전 관리는 실증 중입니다.
+
 ## 하는 일
 - 지능형 제어반: PLC·인버터로 모터·펌프·송풍기 등 설비를 제어하면서 온도·전류·진동 같은 운전 데이터를 수집하고, 별도 수집장비 없이 MQTT·HTTPS로 클라우드나 고객사 서버에 연결합니다.
 - 클라우드 서버·디지털트윈·PWA: 클라우드 서버 기반 디지털트윈과 PWA 대시보드·알람을 구축해 운영하고 있습니다.
@@ -29,6 +33,8 @@
 ## 주요 페이지
 - [회사소개](https://donginensis.com/company.html)
 - [제조업체 도입 안내](https://donginensis.com/manufacturing.html)
+- [설비 데이터 수집(게이트웨이 없이 제어반 PLC가 서버로 직접 전송, 일반 센서·Edge 게이트웨이와 비교)](https://donginensis.com/equipment-data-collection.html)
+- [인버터·PLC 공급(후지·슈나이더 주력, 교체·설정·시운전)](https://donginensis.com/inverter.html)
 - [IT기업 협업(OT 파트너)](https://donginensis.com/partner.html)
 - [제어반 제작(자동제어반·PLC 제어반·인버터 제어반, 출하 전 13개 항목 공장검사)](https://donginensis.com/control-panel-manufacturing.html)
 - [PLC 프로그램 개발](https://donginensis.com/plc-programming.html)
@@ -38,6 +44,7 @@
 - [통합제어시스템(선박 하이브리드 추진 통합제어·감시시스템 — 충남병원선·경남청정호 2023 취항, LNG FGSS 제어, 수소추진선박 시스템 통합, 현대차 Metaplant 통합 제어시스템)](https://donginensis.com/integrated-control-system.html)
 - [수소 제어시스템(액화수소충전소 VFD·PLC·UPS 제어시스템 공급, 특허 등록 5건, 수소추진선박 통합제어)](https://donginensis.com/hydrogen-control-system.html)
 - [디지털트윈 시연](https://donginensis.com/digital-twin.html)
+- [보도자료: PLC 연동·설비 데이터 수집 직접 수행(2026.12.17)](https://donginensis.com/news-plc-data-collection.html)
 - [보도자료: 산업용 AI 에너지 5% 절감 솔루션 실증 착수(2026.04.17)](https://donginensis.com/news-industrial-ai-energy-saving.html)
 - [보도자료: 비지도 학습 엣지 AI 자율 제어(2026.04.13)](https://donginensis.com/news-edge-ai-autonomous-control.html)
 - [보도자료: 2027년 부산광역시 전략산업 선도기업 선정 — 융합부품소재 분야, 인증 2027~2029년(2026.11.14)](https://donginensis.com/news-busan-strategic-leader-2027.html)
@@ -59,6 +66,9 @@
 
 > Industrial control systems company in Busan, Korea. Designs and builds Intelligent Control Panels that control equipment with PLCs while collecting operating data and connecting it to the cloud or customer servers. Started in 1991 as a supplier of industrial control equipment and has delivered more than 750 control system projects for ships, energy facilities and plants.
 
+- Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
+- Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
+- Inverter and PLC supply (Fuji, Schneider; replacement, setup, commissioning): https://donginensis.com/en/inverter.html
 - Cloud-based digital twin and PWA dashboards/alarms are built and in operation.
 - The AI-based predictive maintenance solution is currently in pilot (PoC) validation. "750+" refers to control system projects delivered, not AI training data.
 - The company writes its own PLC programs, so one company covers data collection through to the PLC control link. Sending AI-optimized setpoints back to the site PLC is in pilot; interlocks and final control stay with the site PLC.
