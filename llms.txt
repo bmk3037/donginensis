@@ -34,7 +34,7 @@
 - [회사소개](https://donginensis.com/company.html)
 - [제조업체 도입 안내](https://donginensis.com/manufacturing.html)
 - [설비 데이터 수집(게이트웨이 없이 제어반 PLC가 서버로 직접 전송, 일반 센서·Edge 게이트웨이와 비교)](https://donginensis.com/equipment-data-collection.html)
-- [인버터·PLC 공급(후지·슈나이더 주력, 교체·설정·시운전)](https://donginensis.com/inverter.html)
+- [인버터·PLC·UPS 공급(후지·슈나이더 인버터·PLC 주력, 이튼·슈나이더(APC) UPS 취급 — 공급·설치·시운전·UPS·배터리 교체·제어반 내장 납품)](https://donginensis.com/inverter.html)
 - [IT기업 협업(OT 파트너)](https://donginensis.com/partner.html)
 - [제어반 제작(자동제어반·PLC 제어반·인버터 제어반, 출하 전 13개 항목 공장검사)](https://donginensis.com/control-panel-manufacturing.html)
 - [PLC 프로그램 개발](https://donginensis.com/plc-programming.html)
@@ -68,7 +68,7 @@
 
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
 - Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
-- Inverter and PLC supply (Fuji, Schneider; replacement, setup, commissioning): https://donginensis.com/en/inverter.html
+- Inverter, PLC and UPS supply (Fuji and Schneider drives/PLCs; Eaton and Schneider (APC) UPS units; replacement, setup, commissioning, UPS and battery replacement): https://donginensis.com/en/inverter.html
 - Cloud-based digital twin and PWA dashboards/alarms are built and in operation.
 - The AI-based predictive maintenance solution is currently in pilot (PoC) validation. "750+" refers to control system projects delivered, not AI training data.
 - The company writes its own PLC programs, so one company covers data collection through to the PLC control link. Sending AI-optimized setpoints back to the site PLC is in pilot; interlocks and final control stay with the site PLC.

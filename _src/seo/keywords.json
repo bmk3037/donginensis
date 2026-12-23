@@ -331,7 +331,11 @@
    "슈나이더 인버터",
    "단종 인버터",
    "후지 PLC",
-   "인버터 제어반"
+   "인버터 제어반",
+   "UPS",
+   "이튼 UPS",
+   "슈나이더 UPS",
+   "UPS 교체"
   ],
   "en_main": [
    "inverter"
@@ -340,7 +344,9 @@
    "Fuji",
    "Schneider",
    "drive replacement",
-   "PLC"
+   "PLC",
+   "UPS",
+   "Eaton"
   ]
  },
  "plc-schneider-motion.html": {
