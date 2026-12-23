@@ -3,6 +3,7 @@
 사이트 점검(저장소) + 실제 사이트 상태 + 네이버 노출(검색어마다 3번 표본)을 재고, 지난 기록과 달라진 것만 추려 보여 준다.
 네이버 결과는 볼 때마다 바뀌므로 순위가 아니라 「3번 중 몇 번 나왔나」로 본다. 기록(json)은 저장소에 넣지 않는다.
 """
+from concurrent.futures import ThreadPoolExecutor
 import datetime, glob, html, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -53,7 +54,8 @@ def main(out):
     r['국문·영문 짝'] = [x.strip() for x in last(['_src/check_ko_en.py']) if x.strip().startswith('-')]
     _, sm = get(SITE + '/sitemap.xml')
     urls = re.findall(r'<loc>([^<]+)</loc>', sm)
-    bad = [f'{st} {u}' for u in urls for st in [get(u)[0]] if st != 200]
+    with ThreadPoolExecutor(6) as ex:
+        bad = [f'{st} {u}' for u, st in zip(urls, ex.map(lambda u: get(u)[0], urls)) if st != 200]
     r['사이트맵 주소'] = len(urls); r['안 열리는 주소'] = bad
     r['검색 로봇 차단'] = [b for b in BOTS if get(SITE + '/', b + '/1.0')[0] != 200]
     st, ll = get(SITE + '/llms.txt'); r['llms.txt'] = f'{st}, {len(ll)}자'
@@ -65,7 +67,8 @@ def main(out):
     r['깨진 구조화 데이터'] = broken
     _, rss = get('https://rss.blog.naver.com/donginensis.xml')
     r['블로그 최신 글'] = [html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)) for t in re.findall(r'<item>.*?<title>(.*?)</title>', rss, re.S)[:3]]
-    r['네이버'] = {q: naver(q) for q in QUERIES}
+    with ThreadPoolExecutor(3) as ex:   # 네이버에는 한꺼번에 3개까지만
+        r['네이버'] = dict(zip(QUERIES, ex.map(naver, QUERIES)))
 
     old = sorted(p for p in glob.glob(out + '/daily_*.json') if today not in p)
     prev = json.load(open(old[-1], encoding='utf-8')) if old else None
