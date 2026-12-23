@@ -1,3 +1,4 @@
+[data-scene="equipment-data-collection"] .sub-hero{--photo:url("../img/sites/water-pump.jpg")}
 [data-scene="company"] .sub-hero{--photo:url("../img/sites/hq-ns-tower.jpg")}
 [data-scene="manufacturing"] .sub-hero{--photo:url("../img/apps/mfg-steel-blower.jpg")}
 [data-scene="control-panel-manufacturing"] .sub-hero{--photo:url("../img/panel/panel-workshop-wiring.jpg")}
@@ -28,6 +29,41 @@
 [data-scene="news-chungnam-hospital-ship"] .sub-hero{--photo:url("../img/news/scene-hybrid-vessel-room.jpg")}
 [data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/field-panel.jpg")}
 [data-scene="news-iso-integrated-management"] .sub-hero{--photo:url("../img/news/news-iso-integrated-management-factory.jpg")}
+/* HERO-M:START 휴대폰용 첫 화면 사진 (_src/seo/head_extras.py가 만듦) */
+@media(max-width:767px){
+ [data-scene="equipment-data-collection"] .sub-hero{--photo:url("../img/hero-m/water-pump.webp")}
+ [data-scene="company"] .sub-hero{--photo:url("../img/hero-m/hq-ns-tower.webp")}
+ [data-scene="manufacturing"] .sub-hero{--photo:url("../img/hero-m/mfg-steel-blower.webp")}
+ [data-scene="control-panel-manufacturing"] .sub-hero{--photo:url("../img/hero-m/panel-workshop-wiring.webp")}
+ [data-scene="ai-predictive-maintenance"] .sub-hero{--photo:url("../img/hero-m/motor-sensor.webp")}
+ [data-scene="integrated-control-system"] .sub-hero{--photo:url("../img/hero-m/marine-deck.webp")}
+ [data-scene="hydrogen-control-system"] .sub-hero{--photo:url("../img/hero-m/h2-station-forecourt.webp")}
+ [data-scene="plc-programming"] .sub-hero{--photo:url("../img/hero-m/plc-programming-engineer.webp")}
+ [data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/hero-m/mo-panel-servo.webp")}
+ [data-scene="partner"] .sub-hero{--photo:url("../img/hero-m/it-ot-collab.webp")}
+ [data-scene="inverter"] .sub-hero{--photo:url("../img/hero-m/plc-rack-inverter.webp")}
+ [data-scene="applications"] .sub-hero{--photo:url("../img/hero-m/mfg-auto-parts.webp")}
+ [data-scene="privacy"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp")}
+ [data-scene="news"] .sub-hero{--photo:url("../img/hero-m/scene-robot-cell-panel.webp")}
+ [data-scene="resources"] .sub-hero{--photo:url("../img/hero-m/office-dashboard.webp")}
+ [data-scene="news-schneider-motion-solution"] .sub-hero{--photo:url("../img/hero-m/motion-panel-engineer.webp")}
+ [data-scene="news-busan-strategic-leader-2027"] .sub-hero{--photo:url("../img/hero-m/scene-robot-cell-panel.webp")}
+ [data-scene="news-smart-factory-supplier"] .sub-hero{--photo:url("../img/hero-m/scene-cnc-consult.webp")}
+ [data-scene="news-it-partner-ot"] .sub-hero{--photo:url("../img/hero-m/scene-it-ot-team.webp")}
+ [data-scene="news-flyasia-2026"] .sub-hero{--photo:url("../img/hero-m/scene-expo-booth.webp")}
+ [data-scene="news-innovation-premier-1000"] .sub-hero{--photo:url("../img/hero-m/control-panel.webp")}
+ [data-scene="news-industrial-ai-energy-saving"] .sub-hero{--photo:url("../img/hero-m/scene-current-measure.webp")}
+ [data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp")}
+ [data-scene="news-hybrid-fishing-vessel"] .sub-hero{--photo:url("../img/hero-m/scene-hybrid-fishing-room.webp")}
+ [data-scene="news-hydrogen-patents-5"] .sub-hero{--photo:url("../img/hero-m/scene-rnd-lab.webp")}
+ [data-scene="news-pre-hydrogen-company"] .sub-hero{--photo:url("../img/hero-m/scene-h2-pump-skid.webp")}
+ [data-scene="news-lh2-station-control"] .sub-hero{--photo:url("../img/hero-m/scene-h2-control-room.webp")}
+ [data-scene="news-strong-small-business-2024"] .sub-hero{--photo:url("../img/hero-m/mfg-panel-line.webp")}
+ [data-scene="news-chungnam-hospital-ship"] .sub-hero{--photo:url("../img/hero-m/scene-hybrid-vessel-room.webp")}
+ [data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/hero-m/field-panel.webp")}
+ [data-scene="news-iso-integrated-management"] .sub-hero{--photo:url("../img/hero-m/news-iso-integrated-management-factory.webp")}
+}
+/* HERO-M:END */
 /* 03 | Transparent navigation, full-frame video and photographed services. */
 :root{--ens:#1857A5;--signal:#E83E30;--ink2:#0c2545;--stroke:#cfdaea}
 body[data-di=page] .hd:not(.on),body[data-di=article] .hd:not(.on){

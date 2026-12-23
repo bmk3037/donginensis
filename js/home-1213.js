@@ -329,7 +329,7 @@ function popStack(){
   var p=document.createElement('aside');
   p.className='prof-pop'; p.setAttribute('aria-label',en?'Company profile':'회사소개서');
   p.innerHTML='<button type="button" class="pp-x" aria-label="'+(en?'Close':'닫기')+'">×</button>'+
-    '<a class="pp-th" href="#profile"><img src="'+th.getAttribute('src')+'" alt=""></a>'+
+    '<a class="pp-th" href="#profile" aria-label="'+(en?'Go to company profile':'회사소개서 보기')+'"><img src="'+th.getAttribute('src')+'" alt=""></a>'+
     '<div class="pp-tx"><small>COMPANY PROFILE 2026</small><b>'+(en?'Company profile':'회사소개서')+'</b><span>'+(pn?(en?pn+' pages':pn+'장 · 모션·PDF'):'PDF')+'</span>'+
     '<div class="pp-btns">'+[].map.call(links,function(a){ return '<a href="'+a.getAttribute('href')+'" target="_blank" rel="noopener">'+(a.getAttribute('data-pp')||a.textContent.replace(/[▶↗]/g,'').trim())+'</a>'; }).join('')+'</div></div>';
   popStack().appendChild(p);
@@ -451,4 +451,17 @@ function popStack(){
     var h=a.getAttribute('href')||'';
     if(/^files\/(?!private|internal)/.test(h.replace(/^\.\.\//,''))||/\.(pdf|zip)(\?|#|$)/i.test(h)) setTimeout(show,1500);
   });
+})();
+
+// 휴대폰 속도(2026.12.24): CSS가 미뤄 둔 아래쪽 칸을 첫 화면이 뜬 뒤 한 칸씩 그림. 누르거나 주소에 #이 있으면 바로 전부 그려 이동 위치가 틀어지지 않게 함
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:767px)').matches) return;
+  var q=[].slice.call(document.querySelectorAll('body>section.sec~section.sec:not(.form-sec)'));
+  function one(){ var s=q.shift(); if(s) s.style.contentVisibility='visible'; }
+  function all(){ while(q.length) one(); }
+  if(location.hash){ all(); return; }
+  ['pointerdown','touchstart','keydown','click'].forEach(function(t){ document.addEventListener(t,all,{capture:true,passive:true,once:true}); });
+  var idle=window.requestIdleCallback||function(f){ return setTimeout(f,60); };
+  function step(){ if(!q.length) return; one(); idle(step,{timeout:400}); }
+  window.addEventListener('load',function(){ idle(step,{timeout:800}); });
 })();
