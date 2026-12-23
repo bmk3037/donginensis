@@ -423,4 +423,4 @@ if __name__ == '__main__':
     build(KO, BODY_KO, FAQ_KO)
     build(EN, BODY_EN, FAQ_EN)
     import subprocess, sys
-    subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)   # 사진 미리 받기·수정일
+    subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)   # 휴대폰용 사진·수정일
