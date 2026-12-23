@@ -52,6 +52,7 @@ FAQ_KO = [
     ('Edge 게이트웨이를 쓰는 것과 무엇이 다른가요?', 'Edge 게이트웨이는 제어반 밖에 장비를 하나 더 두고 PLC·인버터의 값을 읽어 서버로 넘깁니다. 지능형 제어반은 제어와 데이터를 한 번에 다룹니다. 설비를 제어하는 PLC가 직접 서버로 데이터를 보내므로 게이트웨이의 설치·장애·보안 업데이트를 따로 관리할 필요가 없고, 제어 지령과 결과가 함께 남습니다.'),
     ('어떤 데이터를 모을 수 있나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.'),
     ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
+    ('기존 PLC 프로그램을 바꾸지 않고 데이터를 모을 수 있나요?', '네. 기존 PLC의 운전 로직은 그대로 두고, 프로그램 백업과 주소 분석을 거쳐 통신으로 읽기 전용 데이터를 꺼냅니다(지멘스 S7-300 등). 통신 포트가 없는 기종은 통신 어댑터를 더하고, 기존 PLC에 없는 데이터는 신규 수집용 PLC가 설비 신호를 직접 받아 채웁니다.'),
     ('오래된 설비도 데이터를 수집할 수 있나요?', '네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다.'),
     ('어떤 통신 방식을 지원하나요?', '현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.'),
     ('통신이 끊기면 데이터가 사라지나요?', '아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.'),
@@ -65,6 +66,7 @@ FAQ_EN = [
     ('How is this different from using an edge gateway?', 'An edge gateway adds a separate device outside the panel that reads values from PLCs and drives and passes them to the server. The Intelligent Control Panel handles control and data in one: the controlling PLC sends data straight to the server, so there is no gateway to install, troubleshoot or patch, and commands and results are kept together.'),
     ('What data can be collected?', 'Motor winding temperature (U, V, W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run/stop status are recorded 24 hours a day. Most values readable from PLCs, drives (VFDs), motor protection relays, sensors and meters can be collected; where a measurement is missing, we check on site whether a sensor needs to be added.'),
     ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
+    ('Can data be collected without changing the existing PLC program?', 'Yes. The existing PLC logic stays as it is. After backing up the program and analyzing the addresses, we extract read-only data over communication (Siemens S7-300 and others). Models without a communication port get an added adapter, and data the existing PLC does not have is filled in by a new data-collection PLC that takes equipment signals directly.'),
     ('Can we collect data from older equipment?', 'Yes. We first check the protocols and readable signals of the existing PLCs and drives. Equipment that can communicate is read by the panel’s master PLC and sent in one stream; equipment without communication is collected through hard-wired signals or added sensors.'),
     ('Which protocols are supported?', 'On the equipment side we read data over Modbus (TCP/RTU), EtherNet/IP, EtherCAT, hard-wired signals and Socket (five methods in our KT deployment). To the server we send over MQTT and HTTPS, with TLS encryption on the link.'),
     ('Is data lost if the connection drops?', 'No. The site PLC keeps controlling the equipment, and readings taken while offline are stored in the panel and resent automatically when the connection returns.'),
@@ -343,7 +345,7 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:var(--ink)}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}'
        '#dcflow{margin-top:24px}@media (max-width:900px){#dcflow .sf-pc{display:none}#dcflow .sf-m{display:block}}'
        '@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}'
-       '[data-scene="equipment-data-collection"] .sub-hero{--photo:url("@@PRE@@img/sites/water-pump.jpg")}</style>')
+       '</style>')   # 첫 화면 사진은 css/visual-03.css
 
 
 def build(L, body, faq):
@@ -420,3 +422,5 @@ def build(L, body, faq):
 if __name__ == '__main__':
     build(KO, BODY_KO, FAQ_KO)
     build(EN, BODY_EN, FAQ_EN)
+    import subprocess, sys
+    subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)   # 사진 미리 받기·수정일

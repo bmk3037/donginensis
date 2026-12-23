@@ -963,7 +963,7 @@ html[lang="en"] .hsns{display:none}
 @media (max-width:767px){.hero-cap,.hero-cap.with-btn{right:auto;left:16px;bottom:24px}}
 @media (max-width:767px){
   /* 글은 위, 제품 사진은 아래: 사진 속 제어반이 글에 가리지 않게 아래쪽에 사진 자리를 둔다 */
-  .hero{background:linear-gradient(180deg,#02071a 0,#02071a calc(100% - 205vw),rgba(2,7,26,0) calc(100% - 176vw)),url(../video/hero_f_m_poster.jpg?v=7) center bottom/100% auto no-repeat,#02071a;padding:88px 0 100vw}
+  .hero{background:linear-gradient(180deg,#02071a 0,#02071a calc(100% - 205vw),rgba(2,7,26,0) calc(100% - 176vw)),url(../video/hero_f_m_poster.webp?v=8) center bottom/100% auto no-repeat,#02071a;padding:88px 0 100vw}
   .hero video{inset:auto 0 0 0;height:auto;aspect-ratio:720/1480;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
   .hero::after{background:linear-gradient(180deg,rgba(3,10,28,.78) 0%,rgba(3,10,28,.6) 38%,rgba(3,10,28,0) 58%)}
   .hero .tag{display:none}
@@ -1380,3 +1380,6 @@ html[lang="en"] .hsns{display:none}
 .pf-card li b{display:block;font-size:17.5px;color:#fff;margin-bottom:3px}
 .pf-card li small{display:inline-block;vertical-align:2px;margin-left:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff}
 @media (max-width:760px){.pf-two{grid-template-columns:1fr;gap:14px;margin-top:26px}.pf-card{padding:26px 22px}.pf-card h3{font-size:22px}}
+
+/* 2026.12.24 휴대폰 속도: 화면에서 먼 칸은 가까이 갔을 때 그림(첫 두 칸·문의 양식은 제외) */
+@media (max-width:767px){body>section.sec~section.sec:not(.form-sec){content-visibility:auto;contain-intrinsic-size:auto 900px}}
