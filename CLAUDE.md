@@ -50,7 +50,7 @@
 - **「설비 데이터 수집」 관련 검색은 1위를 목표로 한다(대표 지시 2026.12.16).** 이 검색어는 전용 페이지 `equipment-data-collection.html`(영문 `en/` 같은 이름)이 맡는다 — 다른 페이지의 1순위로 두지 않고, 관련 페이지 본문에서 이 페이지로 링크한다. 페이지는 `python3 _src/seo/build_data_collection.py`로 만든다(머리말·바닥글·문의 양식은 smart-factory.html에서 가져옴). 「국내 1위·유일·최초」 같은 말은 페이지에 쓰지 않는다.
 - 페이지 제목·설명·본문을 바꿀 때는 `python3 _src/seo/check_seo.py`(국문)·`… en`(영문)으로 목표 검색어(`_src/seo/keywords.json`)가 빠지지 않았는지 확인한다. 절차는 `.claude/skills/seo/SKILL.md`.
 
-- 새 페이지를 만들거나 첫 화면 사진·sitemap 날짜를 바꾸면 `python3 _src/seo/head_extras.py`를 돌린다(휴대폰용 사진·미리 받기·수정일). 예전 홈페이지 주소(`sub/`·`shop/`·`index.php/` 폴더)는 새 페이지로 넘기는 연결이므로 지우지 않는다 — 더 찾으면 `_src/seo/old_urls.py`의 MAP에 더한다.
+- 새 페이지를 만들거나 첫 화면 사진·sitemap 날짜를 바꾸면 `python3 _src/seo/head_extras.py`를 돌린다(휴대폰용 사진·수정일). 예전 홈페이지 주소(`sub/`·`shop/`·`index.php/` 폴더)는 새 페이지로 넘기는 연결이므로 지우지 않는다 — 더 찾으면 `_src/seo/old_urls.py`의 MAP에 더한다.
 - 매일 검수(대표 요청 2026.12.24)와 SEO·GEO·AEO 점수는 `_src/seo/daily_check.py`로 잰다. 점수 기준은 그 파일 머리말에 있고, 추이를 비교하려면 기준을 바꾸지 않는다. 기록은 저장소에 넣지 않는다.
 
 ## 저장소 용량
