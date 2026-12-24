@@ -41,6 +41,10 @@ if(v && v.dataset.srcPc){
   (function(video){
     const mobile=window.innerWidth<768;
     const normal=mobile?video.dataset.srcM:video.dataset.srcPc;
+    // AV1을 재생하는 기기는 더 가벼운 파일을 쓰고, 못 하면 H.264로 되돌린다
+    const av1=mobile?video.dataset.av1M:video.dataset.av1Pc;
+    const light=av1 && video.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably';
+    if(light) video.addEventListener('error',()=>{video.src=normal;sync()},{once:true});
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     video.poster=mobile?video.dataset.posterM:video.dataset.posterPc;
     let visible=false,started=false;
@@ -51,7 +55,7 @@ if(v && v.dataset.srcPc){
       }
       if(!started){
         started=true;
-        video.src=normal;
+        video.src=light?av1:normal;
       }
       video.play().catch(()=>{});
     }
