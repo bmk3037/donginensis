@@ -84,7 +84,8 @@ body[data-scene=index] .hero .cta .btn-white:hover{background:#114887}
 body[data-scene=index] .hero .tag{font-weight:580;letter-spacing:.02em}
 body[data-scene=index] .hero .note .wrap{opacity:1}
 @media(min-width:768px){
- body[data-scene=index] .hero:after{background:linear-gradient(0deg,#031732f5 0%,#051b36b0 10%,transparent 26%),linear-gradient(90deg,#031630f5,#092b52c7 39%,#0928494d 64%,#081a3012 85%)}
+ body[data-scene=index] .hero:after{background:linear-gradient(180deg,#020a1a8c,transparent 14%),linear-gradient(0deg,#020c1ee0 0%,#020c1e99 10%,transparent 25%),linear-gradient(90deg,#020c20b3,#020e2485 32%,#020e241a 49%,transparent 57%)}
+ body[data-scene=index] .hero h1,body[data-scene=index] .hero p{text-shadow:0 1px 3px #020c2099,0 0 22px #020c20cc}
  body[data-scene=index] .hero p{letter-spacing:-.014em;color:#f2f6fd}
  body[data-scene=index] .hero .cta .btn{min-width:183px;justify-content:center}
  body[data-scene=index] .hero .note{bottom:29px}
@@ -116,7 +117,7 @@ body[data-scene=index] .hero .note .wrap{opacity:1}
  body[data-scene=index] .hero .note .wrap>span b{font-weight:750;color:white}
  body[data-scene=index] .hero .note .wrap>span:before{background:#c0dfff88}
  body[data-scene=index] .hero .cta .btn{min-height:48px}
- body[data-scene=index] .hero:after{background:linear-gradient(180deg,#041527ed 0%,#072344dc 38%,#0a2a4fa6 49%,#061f3821 66%,#071b3512 80%,#03152e6b)}
+ body[data-scene=index] .hero:after{background:linear-gradient(180deg,#020c20e0 0%,#020e24b8 38%,#020e2466 47%,transparent 57%,transparent 82%,#020c1e99)}
 }
 /* Full bleed photo and navy gradient. Only the appropriate photo is requested. */
 body[data-scene] .sub-hero:not(.has-video){background:#071d37;isolation:isolate}
