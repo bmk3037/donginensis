@@ -42,13 +42,13 @@ def last(cmd):
 
 
 def naver(q):
-    """3번 중 (우리 블로그 글이 나온 횟수, 홈페이지가 나온 횟수, 결과를 읽은 횟수)"""
+    """3번 중 (회사 블로그 글이 나온 횟수, 홈페이지가 나온 횟수, 결과를 읽은 횟수)"""
     blog = site = ok = 0
     for _ in range(3):
         st, s = get('https://m.search.naver.com/search.naver?query=' + urllib.parse.quote(q), UA_M)
         if st == 200 and len(s) > 50000:
             ok += 1
-            blog += bool(re.search(r'blog\.naver\.com/donginensis/\d+', s))
+            blog += bool(re.search(r'blog\.naver\.com/(?:donginensis|donginensis3047|bmk3037)/\d+', s))   # 회사 블로그 셋 모두
             site += bool(re.search(r'href="https?://(www\.)?donginensis\.com', s))
         time.sleep(1)
     return [blog, site, ok]
