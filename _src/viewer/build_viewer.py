@@ -55,7 +55,7 @@ def page(pdf, title, sub, pages, land, en):
     figs = ''.join('<figure><img src="img/%s/%s" width="%d" height="%d" alt="%s %d%s" %s><figcaption>%d / %d</figcaption></figure>'
                    % (sl, f, w, h, html.escape(title), i + 1, ' ' + L[2] if en else L[2], 'loading="eager"' if i < 2 else 'loading="lazy"', i + 1, len(pages))
                    for i, (f, w, h) in enumerate(pages))
-    return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + ('<meta name="robots" content="noindex">' if sl.startswith('DI-IMS') else '') +
             '<title>%s | (주)동인엔시스 %s</title><meta name="description" content="%s">'
             '<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="%sfavicon-32.png" sizes="32x32">'
             '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">'

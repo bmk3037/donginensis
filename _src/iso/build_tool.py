@@ -103,7 +103,7 @@ def build():
            'window.addEventListener("load", function () { navigator.serviceWorker.register("iso-sw.js", { updateViaCache: "none" })'
            '.then(function (r) { r.update(); }).catch(function () {}); }); }</script>\n')
     full = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">\n'
             + pwa + '</head>\n<body>\n' + page + '\n</body>\n</html>\n')
     with open(os.path.join(DIST, 'ISO-기록생성기.html'), 'w', encoding='utf-8') as f:
         f.write(full)

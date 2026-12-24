@@ -4,6 +4,8 @@
 
 ## 회사 기본 정보
 - 회사명: (주)동인엔시스 / DONG-IN ENSIS
+- 창업: 1991년 10월 (1997년 7월 법인 전환)
+- 이력: 1991년 산업용 제어기기 공급으로 시작, 2006년 산업용·해상용 전기제어시스템 설계·제작 사업 개시, 2026년 지능형 제어반 출시
 - 본사: 부산광역시 부산진구 진연로9번길 47
 - 전화: 051-862-3668
 - 이메일: dongin@donginmne.com
@@ -72,7 +74,7 @@
 
 # DONG-IN ENSIS (English summary)
 
-> Industrial control systems company in Busan, Korea. Designs and builds Intelligent Control Panels that control equipment with PLCs while collecting operating data and connecting it to the cloud or customer servers. Started in 1991 as a supplier of industrial control equipment and has delivered more than 750 control system projects for ships, energy facilities and plants.
+> Industrial control systems company in Busan, Korea. Designs and builds Intelligent Control Panels that control equipment with PLCs while collecting operating data and connecting it to the cloud or customer servers. Founded in 1991 as a supplier of industrial control equipment, incorporated in 1997, started its control system design and manufacturing business in 2006, and has delivered more than 750 control system projects for ships, energy facilities and plants.
 
 - What is an Intelligent Control Panel? An Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it straight to a server or the cloud. Because the PLC that controls the equipment also sends the data, no separate collection gateway or industrial PC is needed. When a reading goes out of range, the person in charge is notified.
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
