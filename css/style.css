@@ -895,8 +895,10 @@ html[lang="en"] .hsns{display:none}
 }
 .pop-stack{transition:opacity .25s}
 .pop-stack.hide{opacity:0;visibility:hidden}
+@media (min-width:672px){.home-refs .tblw::before{display:none}}  /* 표(640px)가 다 보이는 폭 */
 @media (max-width:600px){
   .home-refs .ref-tbl{min-width:0}
+  .home-refs .tblw::before{display:none}  /* 줄로 쌓이는 폭에서는 밀 것이 없다 */
   .home-refs .ref-tbl thead{display:none}
   .home-refs .ref-tbl tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .home-refs .ref-tbl tbody tr:last-child{border-bottom:0}
@@ -1200,7 +1202,8 @@ html[lang="en"] .hsns{display:none}
 .aud-card li.ic{padding-left:32px}
 .aud-card li.ic::before{display:none}
 .aud-card li.ic svg{position:absolute;left:0;top:11px;width:21px;height:21px;color:var(--blue)}
-@media (max-width:720px){.aud-flow .af{width:74px}.aud-flow .af i{width:46px;height:46px}.aud-flow .af svg{width:23px;height:23px}.aud-flow .af span{font-size:12.5px}.aud-flow .aa{height:46px}.aud-flow .aa::before{top:23px}.aud-flow .aa::after{top:19px}.aud-flow .aa small{font-size:11px;bottom:29px}}
+@media (max-width:720px){.aud-flow .af{width:74px}.aud-flow .af i{width:46px;height:46px}.aud-flow .af svg{width:23px;height:23px}.aud-flow .af span{font-size:12.5px}.aud-flow .aa{height:46px}.aud-flow .aa::before{top:23px}.aud-flow .aa::after{top:19px}.aud-flow .aa small{font-size:11px;bottom:29px;left:-10px;right:-2px;white-space:normal;word-break:keep-all;overflow-wrap:normal}}
+@media (max-width:350px){.aud-flow .af{width:62px}.aud-flow .af span{font-size:11.5px}}
 .rrow .nw{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:9px;padding:1px 7px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 /* 실제 적용 사례 카드 (#nogw, 2026-12-06) — 비교 그림 바로 아래 */
 .arch .proof{margin-top:20px;display:grid;grid-template-columns:1fr 1.45fr;gap:32px;align-items:center;padding:26px 30px;border:1px solid rgba(255,255,255,.28);border-radius:10px}
