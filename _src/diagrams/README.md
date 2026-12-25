@@ -12,7 +12,7 @@
 | `business` | `company.html` `#business` | 지능형 제어반을 중심으로 (영문 페이지엔 이 절이 아직 없음) |
 | (`fig_dc_cards.py`) | `equipment-data-collection.html` · 영문 | 삽화 카드 3장(수집 방식·끊김 대비·암호화 전송) — `_src/seo/build_data_collection.py`가 페이지를 만들 때 같이 그림 |
 | (`fig_dc_compare.py`) | `equipment-data-collection.html` · 영문 | 데이터가 가는 길 비교(일반 센서 · Edge 게이트웨이 · 지능형 제어반), 비교표 위 `#dcflow` — 같은 생성기가 함께 그림 |
-| (`fig_cloudlink.py`) | `cloudlink.html` · 영문 | 데이터가 가는 길(중간 장비 방식 · 클라우드링크) `#clflow` — `_src/seo/build_cloudlink.py`가 함께 그림 |
+| (`fig_cloudlink.py`) | `cloudlink.html` · 영문 | 데이터가 가는 길 `#clflow` · 사내 시스템이 늘어날 때(접속 방식 · 브로커) `#clfan` — `_src/seo/build_cloudlink.py`가 함께 그림 |
 | `h2scope` | `hydrogen-control-system.html` · 영문 `#h2scope` | 수소 설비별 제어 범위 |
 
 ## 색

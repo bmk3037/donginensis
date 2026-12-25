@@ -373,7 +373,11 @@
    "XML",
    "OPC UA",
    "게이트웨이",
-   "클라우드"
+   "클라우드",
+   "브로커",
+   "온프레미스",
+   "폐쇄망",
+   "방화벽"
   ],
   "en_main": [
    "CloudLink"
@@ -385,7 +389,10 @@
    "JSON",
    "XML",
    "OPC UA",
-   "gateway"
+   "gateway",
+   "broker",
+   "on-premises",
+   "firewall"
   ]
  }
 }

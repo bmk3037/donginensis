@@ -11,7 +11,7 @@ import html, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'diagrams'))
 from build_data_collection import shell, ROOT, CSS as DC_CSS
-from fig_cloudlink import figure
+from fig_cloudlink import figure, figure_fan
 
 PAGE = 'cloudlink.html'
 URL = f'https://donginensis.com/{PAGE}'
@@ -41,6 +41,10 @@ EN = dict(
 FAQ_KO = [
     ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. KT 원격 데이터 수집에 적용했고, 고객사에서 사용 중입니다.'),
     ('OPC UA를 쓰지 않아도 되나요?', '네. 클라우드링크는 PLC가 서버로 직접 보내므로 외부 서버로 보내려고 OPC UA 수집 PC를 따로 둘 필요가 없습니다. 이미 사내 SCADA가 OPC UA로 여러 장비를 읽고 있다면 그 구성은 그대로 두고, 서버나 클라우드로 보낼 데이터에만 클라우드링크를 쓰는 방법도 검토할 수 있습니다.'),
+    ('공장 내부 서버만 쓰는데, 최신 PLC에서 OPC UA로 바로 붙이면 되지 않나요?', '됩니다. 같은 공장 내부망이라면 최신 PLC의 OPC UA로 사내 서버에 직접 연결할 수 있습니다. 데이터를 받을 시스템이 한두 개라면 이 방법이 간단합니다. 웹 화면·데이터베이스·MES·분석 시스템처럼 받을 곳이 여럿이거나 나중에 외부로 넓힐 계획이 있다면, PLC가 한 번만 보내고 MQTT 브로커가 나눠 주는 클라우드링크 구조가 유리합니다.'),
+    ('나중에 본사 관제나 클라우드로 넓히면 PLC 프로그램을 바꿔야 하나요?', '사내 MQTT 브로커를 두었다면 대부분 바꾸지 않아도 됩니다. PLC는 지금처럼 사내 브로커로 보내고, 브로커에서 본사나 클라우드로 이어 줍니다. 보낼 항목이나 주기를 늘릴 때는 PLC 프로그램을 고칩니다.'),
+    ('외부에서 공장으로 들어오는 방화벽을 열어야 하나요?', '보통은 열지 않아도 됩니다. PLC가 안에서 밖으로 접속해 데이터를 보내는 방식이기 때문입니다. 밖으로 나가는 통신은 허용해야 하므로 받을 서버 주소와 포트를 고객사 보안 담당자와 미리 정합니다.'),
+    ('클라우드링크가 맞지 않는 경우도 있나요?', '네. 초당 수천 번 재는 고속 진동 데이터나 영상처럼 큰 데이터는 전용 수집 장비(DAQ)가 맞습니다. 설비끼리 값을 주고받으며 제어하거나 기존 MES가 OPC UA를 표준으로 쓰는 경우에는 OPC UA가 알맞습니다.'),
     ('게이트웨이나 산업용 PC가 정말 없어도 되나요?', '네. 통신 프로그램이 PLC 안에서 돌아가 수집 게이트웨이나 산업용 PC가 필요 없습니다. 인터넷 연결에 쓰는 공유기·LTE 라우터 같은 통신 장비는 현장 네트워크에 따라 필요할 수 있습니다.'),
     ('MQTT와 HTTPS 중 무엇을 써야 하나요?', '받는 쪽에 맞춥니다. 여러 설비의 값을 계속 보내고 여러 시스템이 함께 받으려면 MQTT가, 이미 있는 웹 서버나 API로 보내려면 HTTPS가 알맞습니다.'),
     ('지금 쓰는 PLC에도 적용할 수 있나요?', 'PLC가 MQTT·HTTPS 통신을 지원하는지에 따라 다릅니다. KT 적용 사례에서는 슈나이더 M262를 썼습니다. 기종과 펌웨어를 알려 주시면 확인해 드립니다. 바로 적용하기 어려운 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다.'),
@@ -51,6 +55,10 @@ FAQ_KO = [
 FAQ_EN = [
     ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. It was deployed for remote data collection at KT and is in use at customer sites.'),
     ('Can we do without OPC UA?', 'Yes. With CloudLink the PLC sends to the server directly, so you do not need a separate OPC UA collection PC just to reach an external server. If your in-house SCADA already reads several devices over OPC UA, you can keep that setup and consider CloudLink only for data going to a server or the cloud.'),
+    ('We only use an in-house server. Can we just connect a modern PLC over OPC UA?', 'Yes. Inside the same plant network, a modern PLC can connect directly to your server over OPC UA. If only one or two systems need the data, that is the simpler way. If web screens, a database, an MES and analytics all need it, or you plan to expand outside the plant later, CloudLink has the advantage: the PLC sends once and an MQTT broker passes the data on.'),
+    ('If we later expand to headquarters or the cloud, must the PLC program change?', 'With an in-house MQTT broker, usually not. The PLC keeps sending to the in-house broker, and the broker links on to headquarters or the cloud. Adding items or changing intervals does require a PLC program change.'),
+    ('Do we need to open the firewall to incoming connections?', 'Usually not, because the PLC connects from inside to outside to send its data. Outgoing traffic must be allowed, so we agree the server address and port with your security team in advance.'),
+    ('Are there cases where CloudLink is not the right fit?', 'Yes. High-speed vibration sampled thousands of times per second, or large data such as video, needs dedicated acquisition equipment (DAQ). OPC UA is the better fit when machines exchange values to control each other, or when your MES already uses OPC UA as its standard.'),
     ('Is a gateway or industrial PC really unnecessary?', 'Yes. The communication program runs inside the PLC, so no collection gateway or industrial PC is needed. Depending on the site network, you may still need network equipment such as a router or LTE router for the internet connection.'),
     ('Should we use MQTT or HTTPS?', 'It depends on the receiving side. MQTT suits continuous data from many machines received by several systems. HTTPS suits sending to a web server or API you already have.'),
     ('Does it work with the PLC we use now?', 'It depends on whether the PLC supports MQTT or HTTPS communication. Our KT deployment used a Schneider M262. Tell us the model and firmware and we will check. Where an existing PLC cannot run it, its control logic stays as it is, and the PLC in our panel reads its values (read-only) and sends them instead.'),
@@ -95,8 +103,15 @@ TX = {
         cols=['구분', 'OPC UA로 수집', '게이트웨이·엣지 PC', '클라우드링크'],
         rows=[('데이터 흐름', '수집 프로그램이 접속해 읽음', '게이트웨이가 읽어서 전달', 'PLC가 직접 전송'),
               ('중간 장비', '외부 서버로 보낼 때 수집 PC를 두는 경우가 많음', '게이트웨이 또는 산업용 PC', '없음'),
+              ('받을 시스템이 늘 때', '시스템마다 PLC에 접속', '게이트웨이가 나눠 줌', 'PLC는 한 번만 보내고 브로커가 나눠 줌(MQTT)'),
               ('데이터 형식', 'OPC UA 규격', '제품마다 다름', 'JSON · XML'),
               ('이럴 때 맞음', '사내 SCADA가 여러 장비를 같은 규격으로 읽을 때', '기존 PLC 여러 대를 그대로 두고 모을 때', '제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때')],
+        on_h='공장 내부 서버만 쓴다면<br><span class="b">OPC UA로 충분할까요</span>',
+        on_p='최신 PLC라면 OPC UA로 사내 서버에 직접 연결할 수 있습니다. 받을 시스템이 한두 개라면 그 방법이 간단합니다. 시스템이 늘어날 공장이라면, 외부 인터넷이 없는 폐쇄망(온프레미스)에서도 다음 네 가지 차이가 있습니다.',
+        on=[('PLC는 한 번만 보냅니다', 'PLC가 사내 서버의 MQTT 브로커에 데이터를 보내면, 웹 화면·데이터베이스·MES가 브로커에서 받아 갑니다. 시스템이 늘어도 PLC 접속은 늘지 않습니다.'),
+            ('웹과 분석 시스템이 바로 씁니다', 'JSON은 웹·데이터베이스·AI 개발자가 늘 쓰는 형식입니다. 받는 쪽에서 따로 변환하는 일을 줄입니다.'),
+            ('밖으로 넓혀도 PLC는 그대로입니다', '나중에 본사 관제나 클라우드로 넓힐 때는 사내 브로커에서 이어 줍니다. PLC가 안에서 밖으로 보내므로, 외부에서 들어오는 방화벽도 보통 열지 않습니다.'),
+            ('멈출 수 있는 장비가 줄어듭니다', '열과 먼지, 정전이 있는 현장에 중계용 PC를 두지 않습니다. 운영체제 업데이트와 저장장치 교체처럼 따로 챙길 일도 줄어듭니다.')],
         way_h='MQTT와 HTTPS,<br><span class="b">받는 쪽에 맞춥니다</span>',
         ways=[('MQTT', '계속 보내는 데이터에', '여러 설비의 값을 짧은 주기로 계속 보낼 때 알맞습니다. 한 번 보낸 값을 모니터링·MES·분석 시스템이 함께 받을 수 있습니다.'),
               ('HTTPS', '이미 있는 웹 서버·API에', '고객사 웹 서버나 API로 보낼 때 알맞습니다. 웹에서 널리 쓰는 방식이라 기존 IT 시스템에 연결하기 쉽습니다.')],
@@ -124,8 +139,15 @@ TX = {
         cols=['', 'Collecting over OPC UA', 'Gateway or edge PC', 'CloudLink'],
         rows=[('Data flow', 'A collection program connects and reads', 'The gateway reads and forwards', 'The PLC sends directly'),
               ('Device in between', 'Often a collection PC when sending to an external server', 'Gateway or industrial PC', 'None'),
+              ('When systems are added', 'Each system connects to the PLC', 'The gateway passes data on', 'The PLC sends once and a broker passes it on (MQTT)'),
               ('Data format', 'OPC UA specification', 'Varies by product', 'JSON or XML'),
               ('Best for', 'In-house SCADA reading many devices in one standard', 'Collecting from several existing PLCs left as they are', 'New or replacement panels sending straight to a server')],
+        on_h='In-house server only:<br><span class="b">is OPC UA enough?</span>',
+        on_p='A modern PLC can connect straight to your in-house server over OPC UA, and with one or two receiving systems that is the simpler way. If more systems will need the data, there are four differences, even on a closed on-premises network with no internet.',
+        on=[('The PLC sends only once', 'The PLC sends data to an MQTT broker on your server, and web screens, the database and the MES receive it from the broker. Adding systems does not add PLC connections.'),
+            ('Web and analytics systems use it as is', 'JSON is the everyday format for web, database and AI developers, so there is less conversion work on the receiving side.'),
+            ('The PLC stays the same when you expand', 'To reach headquarters or the cloud later, the in-house broker links onward. The PLC sends from inside to outside, so incoming firewall ports usually stay closed.'),
+            ('Fewer devices that can stop', 'There is no relay PC in a place with heat, dust and power cuts, and no separate operating system updates or storage replacements to look after.')],
         way_h='MQTT or HTTPS:<br><span class="b">matched to the receiver</span>',
         ways=[('MQTT', 'For continuous data', 'Suits values from many machines sent continuously at short intervals. Monitoring, MES and analytics systems can all receive the same message.'),
               ('HTTPS', 'For an existing web server or API', 'Suits sending to your own web server or API. It is widely used on the web, so it is easy to connect to existing IT systems.')],
@@ -142,6 +164,7 @@ CSS = (DC_CSS.replace('</style>', '')
          '.cl-ex h3{margin:0 0 12px;font-size:17px;color:var(--ink)}.cl-ex b{display:inline-block;margin:0 0 6px;font-size:13px;color:#1857A5;background:var(--blue-l);border-radius:6px;padding:4px 9px}'
          '.cl-ex pre{margin:0 0 16px;padding:14px 16px;overflow-x:auto;background:#F5F7FA;border:1px solid var(--line);border-radius:8px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#0A2A55}'
          '.cl-ex p{margin:0;font-size:13px;line-height:1.6;color:var(--sub)}'
+         '@media (max-width:900px){#clfan .sf-pc{display:none}#clfan .sf-m{display:block}}#clfan{margin-top:24px}.cl-on h3{font-size:19px;line-height:1.4}.cl-two.cl-on p{margin-top:10px}'
          '.cl-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.cl-two article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px}'
          '.cl-two h3{margin:0;font-size:24px;color:#1857A5}.cl-two b{display:block;margin:4px 0 10px;font-size:17px;color:var(--ink)}.cl-two p{margin:0;font-size:15.5px;line-height:1.7;color:var(--sub)}'
          '@media (max-width:640px){.cl-two{grid-template-columns:1fr}.cl-two article{padding:20px}.cl-ex{padding:16px}.cl-ex pre{font-size:12px;padding:12px}}'
@@ -197,7 +220,8 @@ def body(lang, faq_html, icons):
         + sec('sec arch', 'Reference', X['case_h'], f'<div class="proof rv"><div class="proof-l"><span class="tag">{X["case_tag"]}</span><b>{X["case_t"]}</b><p>{X["case_p"]}</p></div>'
               '<ul class="proof-r">' + ''.join(f'<li><b>{n}</b><span>{h}</span><em>{t}</em></li>' for n, h, t in X['case']) + '</ul></div>')
         + sec('sec', 'Comparison', X['cmp_h'], cmp_html(X, label), X['cmp_p'])
-        + sec('sec prob', 'Transport', X['way_h'], f'<div class="cl-two rv">{ways}</div>')
+        + sec('sec prob', 'On-premises', X['on_h'], figure_fan(lang) + '\n    <div class="cl-two cl-on rv">' + ''.join(f'<article><h3>{h}</h3><p>{t}</p></article>' for h, t in X['on']) + '</div>', X['on_p'])
+        + sec('sec', 'Transport', X['way_h'], f'<div class="cl-two rv">{ways}</div>')
         + sec('sec proc', 'Check', X['prep_h'], f'<div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{prep}</div>')
         + sec('sec', 'FAQ', X['faq_h'], f'<div class="faq rv">{faq_html}</div>\n    <div class="dc-links rv">{links}</div>'))
 
