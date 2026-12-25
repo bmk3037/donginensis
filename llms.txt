@@ -42,7 +42,7 @@
 ## 주요 페이지
 - [회사소개](https://donginensis.com/company.html)
 - [제조업체 도입 안내](https://donginensis.com/manufacturing.html)
-- [동인엔시스 클라우드링크(PLC 안에서 돌아가는 통신 프로그램, JSON·XML을 MQTT·HTTPS로 직접 전송, 고객사 사용 중)](https://donginensis.com/cloudlink.html)
+- [동인엔시스 클라우드링크(PLC 안에서 돌아가는 통신 프로그램, JSON·XML을 MQTT·HTTPS로 직접 전송, KT 원격 데이터 수집에 적용)](https://donginensis.com/cloudlink.html)
 - [설비 데이터 수집(게이트웨이 없이 제어반 PLC가 서버로 직접 전송, 일반 센서·Edge 게이트웨이와 비교)](https://donginensis.com/equipment-data-collection.html)
 - [인버터·PLC·UPS 공급(후지·슈나이더 인버터·PLC 주력, 이튼·슈나이더(APC) UPS 취급 — 공급·설치·시운전·UPS·배터리 교체·제어반 내장 납품)](https://donginensis.com/inverter.html)
 - [IT기업 협업(OT 파트너)](https://donginensis.com/partner.html)
@@ -78,7 +78,7 @@
 
 - What is an Intelligent Control Panel? An Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it straight to a server or the cloud. Because the PLC that controls the equipment also sends the data, no separate collection gateway or industrial PC is needed. When a reading goes out of range, the person in charge is notified.
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
-- DONG-IN ENSIS CloudLink: our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. In use at customer sites: https://donginensis.com/en/cloudlink.html
+- DONG-IN ENSIS CloudLink: our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. Deployed for remote data collection at KT (Schneider M262): https://donginensis.com/en/cloudlink.html
 - Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
 - Inverter, PLC and UPS supply (Fuji and Schneider drives/PLCs; Eaton and Schneider (APC) UPS units; replacement, setup, commissioning, UPS and battery replacement): https://donginensis.com/en/inverter.html
 - Cloud-based digital twin and PWA dashboards/alarms are built and in operation.
