@@ -1,4 +1,5 @@
 [data-scene="equipment-data-collection"] .sub-hero{--photo:url("../img/sites/water-pump.jpg")}
+[data-scene="cloudlink"] .sub-hero{--photo:url("../img/news/news-plc-data-collection.jpg")}
 [data-scene="company"] .sub-hero{--photo:url("../img/sites/hq-ns-tower.jpg")}
 [data-scene="manufacturing"] .sub-hero{--photo:url("../img/apps/mfg-steel-blower.jpg")}
 [data-scene="control-panel-manufacturing"] .sub-hero{--photo:url("../img/panel/panel-workshop-wiring.jpg")}
@@ -32,6 +33,7 @@
 /* HERO-M:START 휴대폰용 첫 화면 사진 (_src/seo/head_extras.py가 만듦) */
 @media(max-width:767px){
  [data-scene="equipment-data-collection"] .sub-hero{--photo:url("../img/hero-m/water-pump.webp")}
+ [data-scene="cloudlink"] .sub-hero{--photo:url("../img/hero-m/news-plc-data-collection.webp")}
  [data-scene="company"] .sub-hero{--photo:url("../img/hero-m/hq-ns-tower.webp")}
  [data-scene="manufacturing"] .sub-hero{--photo:url("../img/hero-m/mfg-steel-blower.webp")}
  [data-scene="control-panel-manufacturing"] .sub-hero{--photo:url("../img/hero-m/panel-workshop-wiring.webp")}

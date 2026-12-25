@@ -360,5 +360,32 @@
    "EtherCAT",
    "서보"
   ]
+ },
+ "cloudlink.html": {
+  "main": [
+   "클라우드링크"
+  ],
+  "sub": [
+   "PLC",
+   "MQTT",
+   "HTTPS",
+   "JSON",
+   "XML",
+   "OPC UA",
+   "게이트웨이",
+   "클라우드"
+  ],
+  "en_main": [
+   "CloudLink"
+  ],
+  "en_sub": [
+   "PLC",
+   "MQTT",
+   "HTTPS",
+   "JSON",
+   "XML",
+   "OPC UA",
+   "gateway"
+  ]
  }
 }

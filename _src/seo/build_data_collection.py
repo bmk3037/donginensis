@@ -50,7 +50,7 @@ FAQ_KO = [
     ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
     ('일반 센서만 붙여서 데이터를 모으면 되지 않나요?', '설비 몇 대를 빨리 시험해 볼 때는 센서만 붙이는 방법도 좋습니다. 다만 센서는 값만 알 뿐 설비에 어떤 지령이 내려졌는지는 모릅니다. 진동이 올라도 부하가 바뀐 것인지 이상인지 구분하기 어렵습니다. 지능형 제어반은 설비를 제어하는 PLC가 지령·상태·알람과 측정값을 같은 시각에 함께 기록해, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.'),
     ('Edge 게이트웨이를 쓰는 것과 무엇이 다른가요?', 'Edge 게이트웨이는 제어반 밖에 장비를 하나 더 두고 PLC·인버터의 값을 읽어 서버로 넘깁니다. 지능형 제어반은 제어와 데이터를 한 번에 다룹니다. 설비를 제어하는 PLC가 직접 서버로 데이터를 보내므로 게이트웨이의 설치·장애·보안 업데이트를 따로 관리할 필요가 없고, 제어 지령과 결과가 함께 남습니다.'),
-    ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다.'),
+    ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다. <a href="cloudlink.html">클라우드링크 자세히 보기 →</a>'),
     ('어떤 데이터를 모을 수 있나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.'),
     ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
     ('기존 PLC 프로그램을 바꾸지 않고 데이터를 모을 수 있나요?', '네. 기존 PLC의 운전 로직은 그대로 두고, 프로그램 백업과 주소 분석을 거쳐 통신으로 읽기 전용 데이터를 꺼냅니다(지멘스 S7-300 등). 통신 포트가 없는 기종은 통신 어댑터를 더하고, 기존 PLC에 없는 데이터는 신규 수집용 PLC가 설비 신호를 직접 받아 채웁니다.'),
@@ -65,7 +65,7 @@ FAQ_EN = [
     ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
     ('Can we just attach sensors to collect data?', 'Add-on sensors are a good way to try a few machines quickly. But a sensor only knows its value, not what the equipment was commanded to do, so it is hard to tell a load change from a fault when vibration rises. In the Intelligent Control Panel, the PLC that controls the equipment records commands, status, alarms and readings at the same moment, so you can see why a value came out the way it did.'),
     ('How is this different from using an edge gateway?', 'An edge gateway adds a separate device outside the panel that reads values from PLCs and drives and passes them to the server. The Intelligent Control Panel handles control and data in one: the controlling PLC sends data straight to the server, so there is no gateway to install, troubleshoot or patch, and commands and results are kept together.'),
-    ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed.'),
+    ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. <a href="cloudlink.html">More about CloudLink →</a>'),
     ('What data can be collected?', 'Motor winding temperature (U, V, W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run/stop status are recorded 24 hours a day. Most values readable from PLCs, drives (VFDs), motor protection relays, sensors and meters can be collected; where a measurement is missing, we check on site whether a sensor needs to be added.'),
     ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
     ('Can data be collected without changing the existing PLC program?', 'Yes. The existing PLC logic stays as it is. After backing up the program and analyzing the addresses, we extract read-only data over communication (Siemens S7-300 and others). Models without a communication port get an added adapter, and data the existing PLC does not have is filled in by a new data-collection PLC that takes equipment signals directly.'),
@@ -179,7 +179,7 @@ BODY_KO = '''<section class="sub-hero">
       <h2 class="h2">설비 데이터 수집<br><span class="b">자주 묻는 질문</span></h2>
     </div>
     <div class="faq rv">%%FAQ%%</div>
-    <div class="dc-links rv"><a href="manufacturing.html" class="btn btn-line">제조기업 설비 모니터링 →</a><a href="smart-factory.html" class="btn btn-line">스마트공장 구축 →</a><a href="partner.html" class="btn btn-line">MES·AI 기업 협업 →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI 예지보전 →</a><a href="digital-twin.html" class="btn btn-line">디지털트윈 시연 →</a></div>
+    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">클라우드링크 →</a><a href="manufacturing.html" class="btn btn-line">제조기업 설비 모니터링 →</a><a href="smart-factory.html" class="btn btn-line">스마트공장 구축 →</a><a href="partner.html" class="btn btn-line">MES·AI 기업 협업 →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI 예지보전 →</a><a href="digital-twin.html" class="btn btn-line">디지털트윈 시연 →</a></div>
   </div>
 </section>
 '''
@@ -286,7 +286,7 @@ BODY_EN = '''<section class="sub-hero">
       <h2 class="h2">Equipment data collection<br><span class="b">FAQ</span></h2>
     </div>
     <div class="faq rv">%%FAQ%%</div>
-    <div class="dc-links rv"><a href="manufacturing.html" class="btn btn-line">Equipment monitoring →</a><a href="smart-factory.html" class="btn btn-line">Smart factory →</a><a href="partner.html" class="btn btn-line">For MES and AI partners →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI predictive maintenance →</a><a href="digital-twin.html" class="btn btn-line">Digital twin demo →</a></div>
+    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">CloudLink →</a><a href="manufacturing.html" class="btn btn-line">Equipment monitoring →</a><a href="smart-factory.html" class="btn btn-line">Smart factory →</a><a href="partner.html" class="btn btn-line">For MES and AI partners →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI predictive maintenance →</a><a href="digital-twin.html" class="btn btn-line">Digital twin demo →</a></div>
   </div>
 </section>
 '''
@@ -352,30 +352,28 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '</style>')   # 첫 화면 사진은 css/visual-03.css
 
 
-def build(L, body, faq):
+def shell(L, faq, page=PAGE, css=None, og='img/news/scene-edge-controller.jpg'):
+    """본문만 빼고 나머지(머리말·메뉴·문의 양식·바닥글·구조화 데이터)를 만든다. 다른 전용 페이지(build_cloudlink.py)도 같이 쓴다."""
+    css = CSS if css is None else css
+    url_ko, url_en = f'https://donginensis.com/{page}', f'https://donginensis.com/en/{page}'
     src = open(f'{ROOT}/{L["src"]}', encoding='utf-8').read()
-    pre = L['pre']
     head_top = src[:src.index('<title>')]
     gtag = cut(src, '<!-- Google tag (gtag.js) -->', "gtag('config', 'G-V7LTK4943Q');\n</script>")
     styles = [m for m in re.findall(r'<link rel="stylesheet"[^>]*>', src)]
     header = cut(src, '<header class="hd" id="hd">', '</header>')
     footer = src[src.index('<footer class="ft">'):]
     form = cut(src, '<section class="sec form-sec" id="inquiry">', '</section>')
-    fig = cut(src, '<div class="wrap"><div class="sfig rv"><p class="sfig-t">' + ('설비에서 MES까지' if L['lang'] == 'ko' else 'From machines to MES'), '</div>')
-    # 그림 블록은 </svg></div> 로 끝남 — 위 cut 은 첫 </div> 까지라 svg 두 장이 다 들어오도록 다시 자름
-    i = src.index(fig[:80]); j = src.index('</svg></div>', src.index('class="sf-m"', i)) + len('</svg></div>')
-    fig = src[i:j] + '</div>'
     # 머리말: 언어 전환 링크, 현재 페이지 표시
-    other = f'en/{PAGE}' if L['lang'] == 'ko' else f'../{PAGE}'
+    other = f'en/{page}' if L['lang'] == 'ko' else f'../{page}'
     header = header.replace('href="en/smart-factory.html"', f'href="{other}"').replace('href="../smart-factory.html"', f'href="{other}"')
     # 문의 양식
     form = re.sub(r'(<input type="hidden" name="form_type" value=")[^"]*(")', lambda m: m.group(1) + L['form_type'] + m.group(2), form)
     form = re.sub(r'(<div class="kicker">Inquiry</div>\s*<h2 class="h2">).*?(</h2>)', lambda m: m.group(1) + L['form_title'] + m.group(2), form, flags=re.S)
     form = re.sub(r'(</h2>\s*<p class="lead">).*?(</p>)', lambda m: m.group(1) + L['form_lead'] + m.group(2), form, count=1, flags=re.S)
-    url = URL if L['lang'] == 'ko' else URL_EN
+    url = url_ko if L['lang'] == 'ko' else url_en
     t, d = html.escape(L['title'], quote=True), html.escape(L['desc'], quote=True)
     ld_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in faq]}
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(re.sub(r'\s*<a [^>]*>[^<]*</a>', '', a))}} for q, a in faq]}
     ld_svc = {'@context': 'https://schema.org', '@type': 'Service', 'url': url, 'name': L['svc_name'], 'description': L['desc'],
               'serviceType': L['svc_name'], 'areaServed': L['area'],
               'provider': {'@type': 'Organization', 'name': L['site'], 'url': 'https://donginensis.com/'}}
@@ -383,18 +381,27 @@ def build(L, body, faq):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(L['crumb'])]}
     head = (head_top +
             f'<title>{t}</title>\n<meta name="description" content="{d}">\n<meta name="keywords" content="{html.escape(L["keywords"], quote=True)}">\n'
-            f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="ko" href="{URL}">\n<link rel="alternate" hreflang="en" href="{URL_EN}">\n'
-            f'<link rel="alternate" hreflang="x-default" href="{URL}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="{L["site"]}">\n'
+            f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="ko" href="{url_ko}">\n<link rel="alternate" hreflang="en" href="{url_en}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{url_ko}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="{L["site"]}">\n'
             f'<meta property="og:locale" content="{L["og_locale"]}">\n<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://donginensis.com/img/news/scene-edge-controller.jpg">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="https://donginensis.com/{og}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
             + '\n'.join(s for s in styles if 'pretendard' in s or 'style.css' in s) + '\n' + gtag + '\n'
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>\n' for x in (ld_faq, ld_svc, ld_bc))
             + f'<link rel="alternate" type="application/rss+xml" title="{L["site"]}" href="https://donginensis.com/rss.xml">\n'
-            + CSS.replace('@@PRE@@', '../') + '\n'   # --photo 는 css/visual-03.css 안에서 풀리므로 늘 ../img
+            + css + '\n'
             + '\n'.join(s for s in styles if 'finish-1213' in s or 'visual-03' in s) + '</head>\n'
-            f'<body data-scene="equipment-data-collection" data-di="page">\n')
+            f'<body data-scene="{page[:-5]}" data-di="page">\n')
     faq_html = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>\n      ' for q, a in faq).rstrip()
+    return src, head + header + '\n\n', faq_html, '\n' + form + '\n\n' + footer
+
+
+def build(L, body, faq):
+    src, top, faq_html, bottom = shell(L, faq)
+    fig = cut(src, '<div class="wrap"><div class="sfig rv"><p class="sfig-t">' + ('설비에서 MES까지' if L['lang'] == 'ko' else 'From machines to MES'), '</div>')
+    # 그림 블록은 </svg></div> 로 끝남 — 위 cut 은 첫 </div> 까지라 svg 두 장이 다 들어오도록 다시 자름
+    i = src.index(fig[:80]); j = src.index('</svg></div>', src.index('class="sf-m"', i)) + len('</svg></div>')
+    fig = src[i:j] + '</div>'
     ko = L['lang'] == 'ko'
     pains = []
     for (pg, k), txt in zip(PAIN_SRC, PAIN_KO if ko else PAIN_EN):
@@ -418,7 +425,7 @@ def build(L, body, faq):
     w1, h1 = Image.open(f'{ROOT}/img/apps/mfg-vibration.jpg').size
     body = (body.replace('%%PAIN%%', pain_html).replace('%%CMP%%', CMP_KO if ko else CMP_EN).replace('%%PROC%%', proc_html)
             .replace('%%CARDS%%', cards('ko' if ko else 'en')).replace('%%DCFLOW%%', dc_flow('ko' if ko else 'en')).replace('%%W1%%', str(w1)).replace('%%H1%%', str(h1)))
-    page = head + header + '\n\n' + body.replace('%%FIG%%', '  ' + fig).replace('%%FAQ%%', faq_html) + '\n' + form + '\n\n' + footer
+    page = top + body.replace('%%FIG%%', '  ' + fig).replace('%%FAQ%%', faq_html) + bottom
     open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
     print('->', L['out'], len(page))
 
