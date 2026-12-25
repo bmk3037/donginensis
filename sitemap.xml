@@ -57,6 +57,13 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/cloudlink.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/cloudlink.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/cloudlink.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/integrated-control-system.html</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/integrated-control-system.html"/>
@@ -172,6 +179,13 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/equipment-data-collection.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/equipment-data-collection.html"/>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://donginensis.com/en/cloudlink.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/cloudlink.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/cloudlink.html"/>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/integrated-control-system.html</loc>

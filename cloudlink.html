@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--HX--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://donginensis.com/cloudlink.html#webpage","url":"https://donginensis.com/cloudlink.html","name":"동인엔시스 클라우드링크 | PLC MQTT·HTTPS 데이터 전송","dateModified":"2026-12-25","inLanguage":"ko","publisher":{"@id":"https://donginensis.com/#organization"}}</script><!--/HX-->
+<script>/* 인쇄물(전시회 배너) QR이 임시 주소로 연결되어 있어, 접속 시 정식 주소로 이동 */if(/\.workers\.dev$/.test(location.hostname)){location.replace('https://donginensis.com'+location.pathname+(location.search||'?utm_source=banner&utm_medium=qr&utm_campaign=flyasia2026')+location.hash);}</script>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>동인엔시스 클라우드링크 | PLC MQTT·HTTPS 데이터 전송</title>
+<meta name="description" content="동인엔시스 클라우드링크는 PLC 안에서 돌아가는 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 서버나 클라우드에 바로 보냅니다. 수집 게이트웨이가 필요 없습니다.">
+<meta name="keywords" content="클라우드링크, 동인엔시스 클라우드링크, PLC MQTT, PLC HTTPS, PLC JSON, PLC XML, PLC 클라우드 연동, OPC UA, 게이트웨이, MES 연동, 동인엔시스">
+<link rel="canonical" href="https://donginensis.com/cloudlink.html">
+<link rel="alternate" hreflang="ko" href="https://donginensis.com/cloudlink.html">
+<link rel="alternate" hreflang="en" href="https://donginensis.com/en/cloudlink.html">
+<link rel="alternate" hreflang="x-default" href="https://donginensis.com/cloudlink.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="동인엔시스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="동인엔시스 클라우드링크 | PLC MQTT·HTTPS 데이터 전송">
+<meta property="og:description" content="동인엔시스 클라우드링크는 PLC 안에서 돌아가는 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 서버나 클라우드에 바로 보냅니다. 수집 게이트웨이가 필요 없습니다.">
+<meta property="og:url" content="https://donginensis.com/cloudlink.html">
+<meta property="og:image" content="https://donginensis.com/img/news/news-plc-data-collection_og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="동인엔시스 클라우드링크 | PLC MQTT·HTTPS 데이터 전송">
+<meta name="twitter:description" content="동인엔시스 클라우드링크는 PLC 안에서 돌아가는 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 서버나 클라우드에 바로 보냅니다. 수집 게이트웨이가 필요 없습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=20261224a">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V7LTK4943Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-V7LTK4943Q');
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"동인엔시스 클라우드링크란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 고객사에서 사용 중입니다."}},{"@type":"Question","name":"OPC UA를 쓰지 않아도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 클라우드링크는 PLC가 서버로 직접 보내므로 외부 서버로 보내려고 OPC UA 수집 PC를 따로 둘 필요가 없습니다. 이미 사내 SCADA가 OPC UA로 여러 장비를 읽고 있다면 그 구성은 그대로 두고, 서버나 클라우드로 보낼 데이터에만 클라우드링크를 쓰는 방법도 검토할 수 있습니다."}},{"@type":"Question","name":"게이트웨이나 산업용 PC가 정말 없어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 통신 프로그램이 PLC 안에서 돌아가 수집 게이트웨이나 산업용 PC가 필요 없습니다. 인터넷 연결에 쓰는 공유기·LTE 라우터 같은 통신 장비는 현장 네트워크에 따라 필요할 수 있습니다."}},{"@type":"Question","name":"MQTT와 HTTPS 중 무엇을 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"받는 쪽에 맞춥니다. 여러 설비의 값을 계속 보내고 여러 시스템이 함께 받으려면 MQTT가, 이미 있는 웹 서버나 API로 보내려면 HTTPS가 알맞습니다."}},{"@type":"Question","name":"지금 쓰는 PLC에도 적용할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"PLC가 MQTT·HTTPS 통신을 지원하는지에 따라 다릅니다. 기종과 펌웨어를 알려 주시면 확인해 드립니다. 바로 적용하기 어려운 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다."}},{"@type":"Question","name":"통신이 설비 제어에 영향을 주지 않나요?","acceptedAnswer":{"@type":"Answer","text":"설계 단계에서 제어와 통신을 나눕니다. 제어 로직은 우선순위가 높은 작업으로, 데이터 전송은 그보다 낮은 작업으로 분리합니다. 통신량과 제어 주기는 시운전 단계에서 확인합니다."}},{"@type":"Question","name":"통신이 끊기면 데이터가 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다."}},{"@type":"Question","name":"우리 MES가 받는 형식에 맞출 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. MES·서버가 받는 항목 이름과 단위, 전송 주기를 확인해 JSON·XML 구조를 맞춥니다. 받는 쪽의 연동 규격서가 있으면 검토가 빨라집니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","url":"https://donginensis.com/cloudlink.html","name":"동인엔시스 클라우드링크","description":"동인엔시스 클라우드링크는 PLC 안에서 돌아가는 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 서버나 클라우드에 바로 보냅니다. 수집 게이트웨이가 필요 없습니다.","serviceType":"동인엔시스 클라우드링크","areaServed":"대한민국","provider":{"@type":"Organization","name":"동인엔시스","url":"https://donginensis.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://donginensis.com/"},{"@type":"ListItem","position":2,"name":"클라우드링크","item":"https://donginensis.com/cloudlink.html"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="동인엔시스" href="https://donginensis.com/rss.xml">
+<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrolling:touch}.dc-cmp table{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.55}.dc-cmp th,.dc-cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}.dc-cmp thead th{background:#1857A5;color:#fff;font-weight:700}.dc-cmp tbody th{color:#0A2A55;white-space:nowrap}.dc-cmp td.me{color:#1857A5;font-weight:700}.dc-cmp-m{display:none;list-style:none;margin:24px 0 0;padding:0}.dc-cmp-m li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px}.dc-cmp-m li.me{border:2px solid #1857A5}.dc-cmp-m b{display:block;color:#0A2A55;font-size:16px;margin-bottom:6px}.dc-cmp-m li.me b{color:#1857A5}.dc-cmp-m span{display:block;font-size:14.5px;line-height:1.65;color:var(--sub)}.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.dc-key{margin:22px 0 0;padding:18px 22px;border-left:4px solid #1857A5;background:#fff;border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;color:var(--ink)}.dc-key b{display:block;color:#1857A5;font-size:15px;margin-bottom:4px}.dc-key em{font-style:normal;font-weight:700;color:#0A2A55}#clflow{margin-top:24px}@media (max-width:900px){#clflow .sf-pc{display:none}#clflow .sf-m{display:block}}@media (max-width:640px){.dc-cmp{display:none}.dc-cmp-m{display:block}}.cl-ex{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}.cl-ex h3{margin:0 0 12px;font-size:17px;color:var(--ink)}.cl-ex b{display:inline-block;margin:0 0 6px;font-size:13px;color:#1857A5;background:var(--blue-l);border-radius:6px;padding:4px 9px}.cl-ex pre{margin:0 0 16px;padding:14px 16px;overflow-x:auto;background:#F5F7FA;border:1px solid var(--line);border-radius:8px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#0A2A55}.cl-ex p{margin:0;font-size:13px;line-height:1.6;color:var(--sub)}.cl-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.cl-two article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px}.cl-two h3{margin:0;font-size:24px;color:#1857A5}.cl-two b{display:block;margin:4px 0 10px;font-size:17px;color:var(--ink)}.cl-two p{margin:0;font-size:15.5px;line-height:1.7;color:var(--sub)}@media (max-width:640px){.cl-two{grid-template-columns:1fr}.cl-two article{padding:20px}.cl-ex{padding:16px}.cl-ex pre{font-size:12px;padding:12px}}</style>
+<link rel="stylesheet" href="css/finish-1213.css">
+<link rel="stylesheet" media="screen" href="css/visual-03.css?v=20261224a"></head>
+<body data-scene="cloudlink" data-di="page">
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="(주)동인엔시스 홈">
+      <img class="w" src="img/logo_white.png" alt="(주)동인엔시스">
+      <img class="c" src="img/logo_color.png" alt="(주)동인엔시스">
+    </a>
+    <nav class="gnb" aria-label="주메뉴">
+      <a href="company.html">회사소개</a>
+      <div class="gnb-dd"><a href="index.html#product" aria-haspopup="true">지능형 제어반</a><div class="dd"><a href="inverter.html">인버터·PLC·UPS 공급</a><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="plc-schneider-motion.html" class="dd2">모션 제어 (슈나이더·벡호프)</a><a href="integrated-control-system.html">통합제어시스템</a><a href="equipment-data-collection.html">설비 데이터 수집</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a></div></div>
+      <a href="manufacturing.html">제조기업 도입</a>
+      <a href="partner.html">IT기업 협업</a>
+      <a href="applications.html">적용 분야</a>
+      <a href="index.html#media">미디어</a>
+      <a href="resources.html">자료실</a>
+    </nav>
+    <div class="hd-r">
+      <div class="hsns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+      <a href="en/cloudlink.html" class="lang" hreflang="en">ENG</a>
+      <a href="#inquiry" class="btn btn-blue">문의하기</a>
+      <button class="mbtn" id="mbtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+    <a href="company.html">회사소개</a>
+    <a href="index.html#product">지능형 제어반</a>
+    <a href="inverter.html" class="msub">인버터·PLC·UPS 공급</a>
+    <a href="control-panel-manufacturing.html" class="msub">제어반 제작</a>
+    <a href="plc-programming.html" class="msub">PLC 프로그램 개발</a>
+    <a href="plc-schneider-motion.html" class="msub msub2">모션 제어 (슈나이더·벡호프)</a>
+    <a href="integrated-control-system.html" class="msub">통합제어시스템</a>
+    <a href="equipment-data-collection.html" class="msub">설비 데이터 수집</a>
+    <a href="ai-predictive-maintenance.html" class="msub">AI 예지보전</a>
+    <a href="smart-factory.html" class="msub">스마트공장 구축</a>
+    <a href="manufacturing.html">제조기업 도입</a>
+    <a href="partner.html">IT기업 협업</a>
+    <a href="applications.html">적용 분야</a>
+    <a href="index.html#media">미디어</a>
+    <a href="resources.html">자료실</a>
+    <a href="#inquiry">문의하기</a>
+    <div class="mnav-sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg></a></div>
+  </nav>
+</header>
+
+<section class="sub-hero">
+  <div class="wrap">
+    <div class="kicker">CloudLink</div>
+    <h1>PLC에서 서버로 바로,<br><span class="rl">동인엔시스 클라우드링크</span></h1>
+    <p class="hero-key"><span>운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 보냅니다.</span> <span>고객사에서 사용 중입니다.</span></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
+      <a href="#inquiry" class="btn btn-white">클라우드링크 문의 →</a>
+      <a href="tel:0518623668" class="btn btn-ghost">전화 상담 051-862-3668</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap prod-grid">
+    <div class="rv">
+      <div class="kicker">What</div>
+      <h2 class="h2">클라우드링크란<br><span class="b">무엇인가요</span></h2>
+      <p class="lead">동인엔시스 클라우드링크는 설비를 제어하는 PLC 안에서 돌아가는 통신 프로그램입니다. PLC가 가진 운전 데이터를 정해진 형식으로 정리해 사내 서버나 클라우드에 직접 보냅니다. 서버로 보내려고 수집 게이트웨이나 산업용 PC를 따로 둘 필요가 없습니다.</p>
+      <ul class="feat"><li><span class="ic">01</span><div><b>실행 위치</b><span>설비를 제어하는 PLC 안</span></div></li><li><span class="ic">02</span><div><b>데이터 형식</b><span>JSON · XML</span></div></li><li><span class="ic">03</span><div><b>전송 방식</b><span>MQTT · HTTPS, 통신 구간은 TLS로 암호화</span></div></li><li><span class="ic">04</span><div><b>받는 곳</b><span>사내 서버 · 클라우드 · MES</span></div></li></ul>
+    </div>
+    <div class="cl-ex rv"><h3>보내는 데이터 예시</h3><b>JSON</b><pre tabindex="0">{
+  "equipment_id": "PUMP-01",
+  "timestamp": "2026-10-07T09:30:00+09:00",
+  "status": "warning",
+  "motor_current": 31.6,
+  "bearing_temp": 48.2,
+  "vibration": 4.8
+}</pre><b>XML</b><pre tabindex="0">&lt;equipment id="PUMP-01"&gt;
+  &lt;timestamp&gt;2026-10-07T09:30:00+09:00&lt;/timestamp&gt;
+  &lt;status&gt;warning&lt;/status&gt;
+  &lt;motor_current unit="A"&gt;31.6&lt;/motor_current&gt;
+  &lt;bearing_temp unit="°C"&gt;48.2&lt;/bearing_temp&gt;
+  &lt;vibration unit="mm/s"&gt;4.8&lt;/vibration&gt;
+&lt;/equipment&gt;</pre><p>구조를 보여 주기 위한 예시입니다. 항목 이름과 단위는 받는 시스템에 맞춥니다.</p></div>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">How</div>
+      <h2 class="h2">중간 장비 없이<br><span class="b">PLC가 직접 보냅니다</span></h2>
+      <p class="lead">외부 서버로 데이터를 보낼 때는 보통 PLC와 서버 사이에 수집 PC나 게이트웨이를 둡니다. 클라우드링크는 그 역할을 PLC 안에서 처리해, 설치하고 관리할 장비를 줄입니다.</p>
+    </div>
+    <div class="sfig rv" id="clflow"><p class="sfig-t">PLC에서 서버까지, 데이터가 가는 길</p><svg class="sf-pc" viewBox="0 0 1000 308" role="img" aria-label="중간 장비를 두는 방식은 설비, 제어반 PLC, 수집 PC 또는 게이트웨이, 서버 순서로 데이터가 가고, 클라우드링크는 제어반 PLC 안의 통신 프로그램이 JSON·XML 데이터를 MQTT·HTTPS로 서버에 직접 보냄"><rect x="10" y="8" width="980" height="126" rx="14" fill="#F5F7FA" stroke="#D3DDEA" stroke-width="1.2"/><rect x="10" y="150" width="980" height="150" rx="14" fill="#EAF1FA" stroke="#1857A5" stroke-width="1.6"/><text x="32" y="66" font-size="16" font-weight="800" fill="#0A2A55" text-anchor="start">중간 장비를 두는 방식</text><text x="32" y="89" font-size="12.5" font-weight="600" fill="#5A6577" text-anchor="start">수집 PC·게이트웨이가 읽어서 전달</text><rect x="292" y="46" width="118" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(322.4 62) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3.5v4h-3.5M6 7V5h6v2M5 17v2.5M13 17v2.5M6 10.5h6M6 13.5h6"/></g><text x="354.4" y="79" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">설비</text><rect x="446" y="46" width="134" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(461.8 62) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 6.5h6v3.5H9z"/><path d="M9.5 14h.01M12 14h.01M14.5 14h.01M9 18h6"/></g><text x="493.8" y="79" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">제어반 PLC</text><rect x="616" y="46" width="190" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(637.2 62) scale(1)" fill="none" stroke="#5A6577" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 15h.01M11 15h.01M8 10V6M16 10V4"/><circle cx="16" cy="4" r="1"/></g><text x="669.2" y="79" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">수집 PC·게이트웨이</text><rect x="838" y="46" width="142" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(853.1 62) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></g><text x="885.1" y="79" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">서버·클라우드</text><text x="711" y="36" font-size="11.5" font-weight="700" fill="#5A6577" text-anchor="middle">추가 장비</text><path d="M412 74H444" fill="none" stroke="#1857A5" stroke-width="2" class="pt-flow"/><path d="M436 68l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M582 74H614" fill="none" stroke="#1857A5" stroke-width="2" class="pt-flow"/><path d="M606 68l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M808 74H836" fill="none" stroke="#1857A5" stroke-width="2" class="pt-flow"/><path d="M828 68l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><text x="32" y="220" font-size="16" font-weight="800" fill="#1857A5" text-anchor="start">동인엔시스 클라우드링크</text><text x="32" y="243" font-size="12.5" font-weight="700" fill="#1857A5" text-anchor="start">PLC가 직접 전송</text><rect x="292" y="197" width="118" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(322.4 213) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3.5v4h-3.5M6 7V5h6v2M5 17v2.5M13 17v2.5M6 10.5h6M6 13.5h6"/></g><text x="354.4" y="230" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">설비</text><path d="M412 218H444" fill="none" stroke="#1857A5" stroke-width="2" class="pt-flow"/><path d="M436 212l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M444 232H412" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M420 226l-8 6+8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><rect x="446" y="166" width="190" height="118" rx="12" fill="#fff" stroke="#1857A5" stroke-width="1.6"/><g transform="translate(460 175) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 6.5h6v3.5H9z"/><path d="M9.5 14h.01M12 14h.01M14.5 14h.01M9 18h6"/></g><text x="488" y="191" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">제어반 PLC</text><rect x="458" y="206" width="166" height="66" rx="10" fill="#1857A5"/><text x="541" y="236" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">클라우드링크</text><text x="541" y="256" font-size="12" font-weight="600" fill="#E1ECFA" text-anchor="middle">PLC 안에서 실행</text><path d="M638 239H836" fill="none" stroke="#1857A5" stroke-width="2" class="pt-flow"/><path d="M828 233l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><text x="737" y="226" font-size="14" font-weight="800" fill="#1857A5" text-anchor="middle">JSON·XML</text><text x="737" y="261" font-size="12" font-weight="700" fill="#0A2A55" text-anchor="middle">MQTT·HTTPS (TLS 암호화)</text><rect x="838" y="211" width="142" height="56" rx="12" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(853.1 227) scale(1)" fill="none" stroke="#1857A5" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></g><text x="885.1" y="244" font-size="14.5" font-weight="700" fill="#0A2A55" text-anchor="start">서버·클라우드</text></svg><svg class="sf-m" viewBox="0 0 340 362" role="img" aria-label="중간 장비를 두는 방식은 설비, 제어반 PLC, 수집 PC 또는 게이트웨이, 서버 순서로 데이터가 가고, 클라우드링크는 제어반 PLC 안의 통신 프로그램이 JSON·XML 데이터를 MQTT·HTTPS로 서버에 직접 보냄"><rect x="6" y="6" width="328" height="154" rx="14" fill="#F5F7FA" stroke="#D3DDEA" stroke-width="1.2"/><text x="20" y="31" font-size="14" font-weight="800" fill="#0A2A55" text-anchor="start">중간 장비를 두는 방식</text><text x="20" y="49" font-size="11" font-weight="600" fill="#5A6577" text-anchor="start">수집 PC·게이트웨이가 읽어서 전달</text><rect x="18" y="76" width="61" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(37.5 87) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3.5v4h-3.5M6 7V5h6v2M5 17v2.5M13 17v2.5M6 10.5h6M6 13.5h6"/></g><text x="48.5" y="135" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">설비</text><rect x="99" y="76" width="61" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(118.5 87) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 6.5h6v3.5H9z"/><path d="M9.5 14h.01M12 14h.01M14.5 14h.01M9 18h6"/></g><text x="129.5" y="135" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">제어반 PLC</text><rect x="180" y="76" width="61" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(199.5 87) scale(0.916667)" fill="none" stroke="#5A6577" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 15h.01M11 15h.01M8 10V6M16 10V4"/><circle cx="16" cy="4" r="1"/></g><text x="210.5" y="135" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">수집 PC·</text><text x="210.5" y="148" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">게이트웨이</text><rect x="261" y="76" width="61" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(280.5 87) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></g><text x="291.5" y="135" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">서버·</text><text x="291.5" y="148" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">클라우드</text><path d="M81 98H97" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M89 92l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M162 98H178" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M170 92l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M243 98H259" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M251 92l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><text x="210.5" y="71" font-size="10.5" font-weight="700" fill="#5A6577" text-anchor="middle">추가 장비</text><rect x="6" y="172" width="328" height="184" rx="14" fill="#EAF1FA" stroke="#1857A5" stroke-width="1.6"/><text x="20" y="197" font-size="14" font-weight="800" fill="#1857A5" text-anchor="start">동인엔시스 클라우드링크</text><text x="20" y="215" font-size="11" font-weight="700" fill="#1857A5" text-anchor="start">PLC가 직접 전송</text><rect x="16" y="261" width="50" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(30 272) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10h3.5v4h-3.5M6 7V5h6v2M5 17v2.5M13 17v2.5M6 10.5h6M6 13.5h6"/></g><text x="41" y="320" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">설비</text><path d="M68 277H82" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M74 271l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><path d="M82 289H68" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M76 283l-8 6+8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><rect x="84" y="230" width="104" height="110" rx="12" fill="#fff" stroke="#1857A5" stroke-width="1.6"/><g transform="translate(91 238) scale(0.75)" fill="none" stroke="#1857A5" stroke-width="2.40" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 6.5h6v3.5H9z"/><path d="M9.5 14h.01M12 14h.01M14.5 14h.01M9 18h6"/></g><text x="113" y="251" font-size="11.5" font-weight="700" fill="#0A2A55" text-anchor="start">제어반 PLC</text><rect x="91" y="264" width="90" height="66" rx="10" fill="#1857A5"/><text x="136" y="294" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">클라우드링크</text><text x="136" y="312" font-size="10.5" font-weight="600" fill="#E1ECFA" text-anchor="middle">PLC 안에서 실행</text><path d="M190 283H271" fill="none" stroke="#1857A5" stroke-width="2"/><path d="M263 277l8 6-8 6" fill="none" stroke="#1857A5" stroke-width="2" stroke-linejoin="round"/><text x="229" y="270" font-size="10.5" font-weight="800" fill="#1857A5" text-anchor="middle">JSON·XML</text><text x="229" y="302" font-size="10.5" font-weight="700" fill="#0A2A55" text-anchor="middle">MQTT·HTTPS</text><rect x="273" y="261" width="51" height="44" rx="10" fill="#fff" stroke="#C9D3E0" stroke-width="1.4"/><g transform="translate(287.5 272) scale(0.916667)" fill="none" stroke="#1857A5" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></g><text x="298.5" y="320" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">서버·</text><text x="298.5" y="333" font-size="11" font-weight="700" fill="#0A2A55" text-anchor="middle">클라우드</text></svg></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Comparison</div>
+      <h2 class="h2">OPC UA·게이트웨이와<br><span class="b">무엇이 다른가요</span></h2>
+      <p class="lead">세 방법은 맞는 자리가 다릅니다. 현장 구성과 데이터를 받을 곳을 보고 고르면 됩니다.</p>
+    </div>
+    <div class="dc-cmp rv" role="region" aria-label="OPC UA·게이트웨이·클라우드링크 비교" tabindex="0"><table><thead><tr><th>구분</th><th>OPC UA로 수집</th><th>게이트웨이·엣지 PC</th><th>클라우드링크</th></tr></thead><tbody><tr><th>데이터 흐름</th><td>수집 프로그램이 접속해 읽음</td><td>게이트웨이가 읽어서 전달</td><td class="me">PLC가 직접 전송</td></tr><tr><th>중간 장비</th><td>외부 서버로 보낼 때 수집 PC를 두는 경우가 많음</td><td>게이트웨이 또는 산업용 PC</td><td class="me">없음</td></tr><tr><th>데이터 형식</th><td>OPC UA 규격</td><td>제품마다 다름</td><td class="me">JSON · XML</td></tr><tr><th>이럴 때 맞음</th><td>사내 SCADA가 여러 장비를 같은 규격으로 읽을 때</td><td>기존 PLC 여러 대를 그대로 두고 모을 때</td><td class="me">제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때</td></tr></tbody></table></div>
+    <ul class="dc-cmp-m rv"><li><b>OPC UA로 수집</b><span>데이터 흐름: 수집 프로그램이 접속해 읽음</span><span>중간 장비: 외부 서버로 보낼 때 수집 PC를 두는 경우가 많음</span><span>데이터 형식: OPC UA 규격</span><span>이럴 때 맞음: 사내 SCADA가 여러 장비를 같은 규격으로 읽을 때</span></li><li><b>게이트웨이·엣지 PC</b><span>데이터 흐름: 게이트웨이가 읽어서 전달</span><span>중간 장비: 게이트웨이 또는 산업용 PC</span><span>데이터 형식: 제품마다 다름</span><span>이럴 때 맞음: 기존 PLC 여러 대를 그대로 두고 모을 때</span></li><li class="me"><b>클라우드링크</b><span>데이터 흐름: PLC가 직접 전송</span><span>중간 장비: 없음</span><span>데이터 형식: JSON · XML</span><span>이럴 때 맞음: 제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때</span></li></ul>
+  </div>
+</section>
+
+<section class="sec prob">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Transport</div>
+      <h2 class="h2">MQTT와 HTTPS,<br><span class="b">받는 쪽에 맞춥니다</span></h2>
+    </div>
+    <div class="cl-two rv"><article><h3>MQTT</h3><b>계속 보내는 데이터에</b><p>여러 설비의 값을 짧은 주기로 계속 보낼 때 알맞습니다. 한 번 보낸 값을 모니터링·MES·분석 시스템이 함께 받을 수 있습니다.</p></article><article><h3>HTTPS</h3><b>이미 있는 웹 서버·API에</b><p>고객사 웹 서버나 API로 보낼 때 알맞습니다. 웹에서 널리 쓰는 방식이라 기존 IT 시스템에 연결하기 쉽습니다.</p></article></div>
+  </div>
+</section>
+
+<section class="sec proc">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Check</div>
+      <h2 class="h2">적용 전에<br><span class="b">네 가지를 확인합니다</span></h2>
+    </div>
+    <div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 6.5h6v3.5H9z"/><path d="M9.5 14h.01M12 14h.01M14.5 14h.01M9 18h6"/></svg></div><h4>PLC</h4><p>기종과 펌웨어, MQTT·HTTPS 지원 여부</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 3 2 4-4M9 21h6M12 17v4"/></svg></div><h4>보낼 데이터</h4><p>전류·온도·진동·운전 상태 등 항목과 주기</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></svg></div><h4>받을 곳</h4><p>사내 서버·클라우드·MES와 연동 규격</p></div><div class="proc-item"><div class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>네트워크·보안</h4><p>공장망 구성, 인증 방식, 보안 정책</p></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">FAQ</div>
+      <h2 class="h2">클라우드링크<br><span class="b">자주 묻는 질문</span></h2>
+    </div>
+    <div class="faq rv"><details><summary>동인엔시스 클라우드링크란 무엇인가요?</summary><p>설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 고객사에서 사용 중입니다.</p></details>
+      <details><summary>OPC UA를 쓰지 않아도 되나요?</summary><p>네. 클라우드링크는 PLC가 서버로 직접 보내므로 외부 서버로 보내려고 OPC UA 수집 PC를 따로 둘 필요가 없습니다. 이미 사내 SCADA가 OPC UA로 여러 장비를 읽고 있다면 그 구성은 그대로 두고, 서버나 클라우드로 보낼 데이터에만 클라우드링크를 쓰는 방법도 검토할 수 있습니다.</p></details>
+      <details><summary>게이트웨이나 산업용 PC가 정말 없어도 되나요?</summary><p>네. 통신 프로그램이 PLC 안에서 돌아가 수집 게이트웨이나 산업용 PC가 필요 없습니다. 인터넷 연결에 쓰는 공유기·LTE 라우터 같은 통신 장비는 현장 네트워크에 따라 필요할 수 있습니다.</p></details>
+      <details><summary>MQTT와 HTTPS 중 무엇을 써야 하나요?</summary><p>받는 쪽에 맞춥니다. 여러 설비의 값을 계속 보내고 여러 시스템이 함께 받으려면 MQTT가, 이미 있는 웹 서버나 API로 보내려면 HTTPS가 알맞습니다.</p></details>
+      <details><summary>지금 쓰는 PLC에도 적용할 수 있나요?</summary><p>PLC가 MQTT·HTTPS 통신을 지원하는지에 따라 다릅니다. 기종과 펌웨어를 알려 주시면 확인해 드립니다. 바로 적용하기 어려운 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다.</p></details>
+      <details><summary>통신이 설비 제어에 영향을 주지 않나요?</summary><p>설계 단계에서 제어와 통신을 나눕니다. 제어 로직은 우선순위가 높은 작업으로, 데이터 전송은 그보다 낮은 작업으로 분리합니다. 통신량과 제어 주기는 시운전 단계에서 확인합니다.</p></details>
+      <details><summary>통신이 끊기면 데이터가 사라지나요?</summary><p>아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.</p></details>
+      <details><summary>우리 MES가 받는 형식에 맞출 수 있나요?</summary><p>네. MES·서버가 받는 항목 이름과 단위, 전송 주기를 확인해 JSON·XML 구조를 맞춥니다. 받는 쪽의 연동 규격서가 있으면 검토가 빨라집니다.</p></details></div>
+    <div class="dc-links rv"><a href="equipment-data-collection.html" class="btn btn-line">설비 데이터 수집 →</a><a href="partner.html" class="btn btn-line">MES·AI 기업 협업 →</a><a href="plc-programming.html" class="btn btn-line">PLC 프로그램 개발 →</a><a href="control-panel-manufacturing.html" class="btn btn-line">제어반 제작 →</a></div>
+  </div>
+</section>
+
+<section class="sec form-sec" id="inquiry">
+  <div class="wrap form-wrap">
+    <div class="form-side rv">
+      <div class="kicker">Inquiry</div>
+      <h2 class="h2">클라우드링크<br><span class="b">문의</span></h2>
+      <p class="lead">지금 쓰는 PLC 기종과 보낼 데이터, 데이터를 받을 곳(서버·클라우드·MES)을 알려 주세요. 적용할 수 있는지 확인해 드립니다.</p>
+      <ul><li><b>회신</b>영업일 기준 1~2일 이내 연락드립니다.</li><li><b>검토 내용</b>구축 범위, 권장 패키지, 예상 일정</li><li><b>전화 상담</b><a href="tel:0518623668">051-862-3668</a></li></ul>
+    </div>
+    <div class="rv">
+      <form class="iq" novalidate>
+        <input type="hidden" name="form_type" value="클라우드링크"><input type="hidden" name="lang" value="KO">
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="iq-note">* 표시만 적으면 됩니다. 나머지는 상담할 때 여쭤봅니다.</p>
+        <div class="row">
+          <div class="fld"><label class="t" for="company">회사명<i>*</i></label><input type="text" id="company" name="company" required autocomplete="organization"></div>
+          <div class="fld"><label class="t" for="name">담당자명<i>*</i></label><input type="text" id="name" name="name" required autocomplete="name"></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label class="t" for="phone">연락처<i>*</i></label><input type="tel" id="phone" name="phone" required autocomplete="tel"></div>
+          <div class="fld"><label class="t" for="email">이메일 <small>(선택)</small></label><input type="email" id="email" name="email" autocomplete="email"></div>
+        </div>
+        <div class="fld"><label class="t" for="message">문의 내용</label><textarea id="message" name="message" placeholder="공장 규모, 대상 설비, 쓰고 있는 시스템(MES 등), 희망 일정 등을 자유롭게 적어 주십시오."></textarea></div>
+        <details class="iq-more"><summary>설비·현장 정보 더 적기 (선택)</summary>
+          <div class="fld"><label class="t" for="position">부서 / 직책</label><input type="text" id="position" name="position"></div>
+          <div class="fld"><label class="t" for="region">공장 소재지 (시·도)</label><input type="text" id="region" name="region" placeholder="예: 부산 강서구"></div>
+          <div class="fld"><label class="t" for="control_type">대상 설비 · 현재 관리 방식</label><input type="text" id="control_type" name="control_type" placeholder="예: CNC 10대, 컴프레서 2대 · 수기 기록"></div>
+          <div class="fld"><label class="t">관심 분야 (복수 선택)</label><div class="opts"><label><input type="checkbox" name="interest" value="설비 데이터 수집"> 설비 데이터 수집</label><label><input type="checkbox" name="interest" value="설비 모니터링 · 알람"> 설비 모니터링 · 알람</label><label><input type="checkbox" name="interest" value="MES · ERP 연동"> MES · ERP 연동</label><label><input type="checkbox" name="interest" value="노후 제어반 교체"> 노후 제어반 교체</label><label><input type="checkbox" name="interest" value="스마트공장 지원사업 활용"> 스마트공장 지원사업 활용</label><label><input type="checkbox" name="interest" value="견적 요청"> 견적 요청</label></div></div>
+        </details>
+        <div class="agree">
+          <b>개인정보 수집·이용 안내</b><br>
+          수집 항목: 회사명, 담당자명, 직책, 연락처, 이메일, 문의 내용 · 이용 목적: 문의 확인 및 회신, 상담 진행 · 보유 기간: 문의 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)<br>
+          동의를 거부할 수 있으나, 거부 시 문의 접수가 제한됩니다. 자세한 내용은 <a href="privacy.html" target="_blank">개인정보처리방침</a>을 확인해 주십시오.
+          <label><input type="checkbox" name="agree" value="동의" required> 개인정보 수집·이용에 동의합니다. (필수)</label>
+        </div>
+        <button type="submit" class="btn btn-blue" data-label="문의하기">문의하기</button>
+      </form>
+      <div class="iq-msg ok" style="display:none"><b>문의가 접수되었습니다.</b>검토 후 영업일 기준 1~2일 이내에 연락드리겠습니다.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <img src="img/logo_white.png" alt="(주)동인엔시스">
+        <p class="tag-line">설비를 제어하고, 데이터를 연결하다.</p>
+        <ul>
+          <li>본사 : 부산광역시 부산진구 진연로9번길 47 (양정동)</li>
+          <li>연구소 : 부산광역시 부산진구 진연로9번길 39, 엔에스타워 8층</li>
+          <li>양산 1공장 : 경상남도 양산시 상북면 공원로 107</li>
+          <li>양산 2공장 : 경상남도 양산시 상북면 공원로 103-5</li>
+          <li>기장공장 : 부산광역시 기장군 정관읍 달음산길 20</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>TEL : <a href="tel:0518623668">051-862-3668</a></li>
+          <li>FAX : 051-862-3325</li>
+          <li>E-mail : dongin@donginmne.com</li>
+        </ul>
+        <div class="sns"><a href="https://www.youtube.com/@%EC%88%A8%EC%9D%80%EC%84%A4%EB%B9%84%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" rel="noopener" aria-label="유튜브 숨은설비이야기 (새 창)" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.95C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.45A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.95c1.7.45 8.6.45 8.6.45s6.9 0 8.6-.45a2.75 2.75 0 0 0 1.94-1.95C23 15.6 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg><span>유튜브</span></a><a href="https://www.instagram.com/donginensis/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>인스타그램</span></a><a href="https://www.threads.com/@donginensis" target="_blank" rel="noopener" aria-label="스레드 (새 창)" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.3 7.2C17 4.6 14.8 3.3 12 3.3c-4.6 0-7.6 3.1-7.6 8.7s3 8.7 7.6 8.7c3.9 0 6.6-2.1 6.6-5 0-3.4-3.4-4.6-6.6-4.3-2.2.2-3.6 1.3-3.5 2.8.1 1.4 1.4 2.3 3.2 2.2 2.6-.2 3.7-2.3 3.6-5.6"/></svg><span>스레드</span></a><a href="https://www.linkedin.com/in/minki-baek-donginensis/" target="_blank" rel="noopener" aria-label="링크드인 (새 창)" title="링크드인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.35-2 2.75V21h-4V9.5z"/></svg><span>링크드인</span></a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="블로그"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.2 4.5v9h4.1c2 0 3.3-1 3.3-2.6 0-1.1-.7-1.9-1.7-2.1.8-.3 1.3-1 1.3-1.9 0-1.5-1.2-2.4-3.1-2.4H8.2zm2 1.6h1.8c.8 0 1.3.4 1.3 1s-.5 1.1-1.3 1.1h-1.8V9.1zm0 3.6h2c.9 0 1.4.4 1.4 1.1s-.5 1.1-1.4 1.1h-2v-2.2z"/></svg><span>블로그</span></a></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div><a href="company.html">회사소개</a><a href="resources.html">자료실</a><a href="control-panel-manufacturing.html">제어반 제작</a><a href="plc-programming.html">PLC 프로그램 개발</a><a href="plc-schneider-motion.html" class="dd2">모션 제어 (슈나이더·벡호프)</a><a href="integrated-control-system.html">통합제어시스템</a><a href="ai-predictive-maintenance.html">AI 예지보전</a><a href="smart-factory.html">스마트공장 구축</a><a href="news.html">보도자료</a><a href="https://blog.naver.com/donginensis" target="_blank" rel="noopener">블로그</a><a href="privacy.html"><b>개인정보처리방침</b></a></div>
+      <div>Copyright ⓒ DONG-IN ENSIS. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js?v=20261224a"></script>
+</body>
+</html>
