@@ -62,7 +62,7 @@ def pages():
     for d in ('', 'en'):
         for f in sorted(os.listdir(os.path.join(ROOT, d) if d else ROOT)):
             if f.endswith('.html') and f not in SKIP_PAGES:
-                out.append(os.path.join(d, f) if d else f)
+                out.append(f'{d}/{f}' if d else f)   # 윈도우에서도 en/… (os.path.join이면 en\… 이 되어 영문 페이지를 국문으로 잘못 읽음)
     return out
 
 
