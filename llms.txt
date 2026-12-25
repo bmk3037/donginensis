@@ -30,6 +30,7 @@
 ## AI 예지보전 현황 (정확한 표현)
 - 기준값 기반 알람은 도입 직후부터 사용할 수 있습니다.
 - AI 엔진을 활용한 예지보전 솔루션은 현재 실증(PoC) 중입니다. 상용화가 끝난 기능으로 소개하지 않습니다.
+- 동인엔시스 클라우드링크: 설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다.
 - PLC 프로그램을 직접 개발하므로 데이터 수집부터 PLC 제어 연동까지 한 회사가 맡습니다. AI가 찾은 운전값을 현장 PLC로 되돌려 설비 운전에 반영하는 제어는 실증 중이며, 인터록과 최종 제어는 현장 PLC가 맡습니다.
 - '750건 이상'은 회사가 수행한 제어시스템 프로젝트 수이며, AI 학습 데이터의 건수가 아닙니다.
 
@@ -74,6 +75,7 @@
 
 - What is an Intelligent Control Panel? An Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it straight to a server or the cloud. Because the PLC that controls the equipment also sends the data, no separate collection gateway or industrial PC is needed. When a reading goes out of range, the person in charge is notified.
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
+- DONG-IN ENSIS CloudLink: our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed.
 - Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
 - Inverter, PLC and UPS supply (Fuji and Schneider drives/PLCs; Eaton and Schneider (APC) UPS units; replacement, setup, commissioning, UPS and battery replacement): https://donginensis.com/en/inverter.html
 - Cloud-based digital twin and PWA dashboards/alarms are built and in operation.

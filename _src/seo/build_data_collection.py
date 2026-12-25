@@ -50,6 +50,7 @@ FAQ_KO = [
     ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
     ('일반 센서만 붙여서 데이터를 모으면 되지 않나요?', '설비 몇 대를 빨리 시험해 볼 때는 센서만 붙이는 방법도 좋습니다. 다만 센서는 값만 알 뿐 설비에 어떤 지령이 내려졌는지는 모릅니다. 진동이 올라도 부하가 바뀐 것인지 이상인지 구분하기 어렵습니다. 지능형 제어반은 설비를 제어하는 PLC가 지령·상태·알람과 측정값을 같은 시각에 함께 기록해, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.'),
     ('Edge 게이트웨이를 쓰는 것과 무엇이 다른가요?', 'Edge 게이트웨이는 제어반 밖에 장비를 하나 더 두고 PLC·인버터의 값을 읽어 서버로 넘깁니다. 지능형 제어반은 제어와 데이터를 한 번에 다룹니다. 설비를 제어하는 PLC가 직접 서버로 데이터를 보내므로 게이트웨이의 설치·장애·보안 업데이트를 따로 관리할 필요가 없고, 제어 지령과 결과가 함께 남습니다.'),
+    ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다.'),
     ('어떤 데이터를 모을 수 있나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전·정지 같은 상태신호를 24시간 기록합니다. PLC·인버터(VFD)·EOCR·센서·계측기에서 읽을 수 있는 값이면 대부분 모을 수 있고, 측정값이 없는 항목은 센서 추가가 필요한지 현장에서 검토합니다.'),
     ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
     ('기존 PLC 프로그램을 바꾸지 않고 데이터를 모을 수 있나요?', '네. 기존 PLC의 운전 로직은 그대로 두고, 프로그램 백업과 주소 분석을 거쳐 통신으로 읽기 전용 데이터를 꺼냅니다(지멘스 S7-300 등). 통신 포트가 없는 기종은 통신 어댑터를 더하고, 기존 PLC에 없는 데이터는 신규 수집용 PLC가 설비 신호를 직접 받아 채웁니다.'),
@@ -64,6 +65,7 @@ FAQ_EN = [
     ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
     ('Can we just attach sensors to collect data?', 'Add-on sensors are a good way to try a few machines quickly. But a sensor only knows its value, not what the equipment was commanded to do, so it is hard to tell a load change from a fault when vibration rises. In the Intelligent Control Panel, the PLC that controls the equipment records commands, status, alarms and readings at the same moment, so you can see why a value came out the way it did.'),
     ('How is this different from using an edge gateway?', 'An edge gateway adds a separate device outside the panel that reads values from PLCs and drives and passes them to the server. The Intelligent Control Panel handles control and data in one: the controlling PLC sends data straight to the server, so there is no gateway to install, troubleshoot or patch, and commands and results are kept together.'),
+    ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed.'),
     ('What data can be collected?', 'Motor winding temperature (U, V, W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run/stop status are recorded 24 hours a day. Most values readable from PLCs, drives (VFDs), motor protection relays, sensors and meters can be collected; where a measurement is missing, we check on site whether a sensor needs to be added.'),
     ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
     ('Can data be collected without changing the existing PLC program?', 'Yes. The existing PLC logic stays as it is. After backing up the program and analyzing the addresses, we extract read-only data over communication (Siemens S7-300 and others). Models without a communication port get an added adapter, and data the existing PLC does not have is filled in by a new data-collection PLC that takes equipment signals directly.'),
@@ -79,6 +81,7 @@ BODY_KO = '''<section class="sub-hero">
   <div class="wrap">
     <div class="kicker">Equipment Data Collection</div>
     <h1>설비 데이터 수집,<br><span class="rl">제어반 PLC에서 바로</span> 시작합니다.</h1>
+    <p class="hero-key"><span>게이트웨이 없이 MQTT·HTTPS로 서버에 바로 보냅니다.</span> <span>모은 데이터는 MES 연동까지 이어집니다.</span></p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
       <a href="#inquiry" class="btn btn-white">설비 데이터 수집 문의 →</a>
       <a href="tel:0518623668" class="btn btn-ghost">전화 상담 051-862-3668</a>
@@ -185,6 +188,7 @@ BODY_EN = '''<section class="sub-hero">
   <div class="wrap">
     <div class="kicker">Equipment Data Collection</div>
     <h1>Equipment data collection,<br><span class="rl">straight from the panel PLC.</span></h1>
+    <p class="hero-key"><span>Sent straight to your server over MQTT or HTTPS, no gateway.</span> <span>The data then goes on to your MES.</span></p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
       <a href="#inquiry" class="btn btn-white">Ask about data collection →</a>
       <a href="tel:+82518623668" class="btn btn-ghost">Call +82-51-862-3668</a>
