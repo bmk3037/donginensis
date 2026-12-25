@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from tablet_comp import coeffs
 import ui_scr
-D='C:/Users/admin/Desktop/컴퓨터(클로드)/회사소개서_홈페이지_사진/PLC_HMI_프로그램_실제작화/'
+D='C:/Users/admin/Desktop/컴퓨터(클로드)/마케팅/회사자료/회사소개서_홈페이지_사진/PLC_HMI_프로그램_실제작화/'
 base=Image.open(D+'pg1.png').convert('RGB'); W,H=base.size
 S=3
 def put(base,ui,quad,inset=3):
