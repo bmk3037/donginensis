@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://donginensis.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/"/>
     <priority>1.0</priority>
@@ -30,14 +30,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/control-panel-manufacturing.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/control-panel-manufacturing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/control-panel-manufacturing.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/ai-predictive-maintenance.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/ai-predictive-maintenance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/ai-predictive-maintenance.html"/>
     <priority>0.8</priority>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/equipment-data-collection.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/equipment-data-collection.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/equipment-data-collection.html"/>
     <priority>0.9</priority>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/plc-programming.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-programming.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-programming.html"/>
     <priority>0.8</priority>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/partner.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/partner.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/partner.html"/>
     <priority>0.8</priority>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/"/>
     <priority>0.8</priority>
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/control-panel-manufacturing.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/control-panel-manufacturing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/control-panel-manufacturing.html"/>
     <priority>0.7</priority>
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/equipment-data-collection.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/equipment-data-collection.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/equipment-data-collection.html"/>
     <priority>0.7</priority>
@@ -189,14 +189,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/plc-programming.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-programming.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-programming.html"/>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/partner.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/partner.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/partner.html"/>
     <priority>0.8</priority>
