@@ -152,7 +152,7 @@ BODY_KO = '''<section class="sub-hero">
       <h2 class="h2">수집장비 없이 PLC 하나로<br><span class="b">원격 데이터 수집</span></h2>
     </div>
     <div class="proof rv">
-      <div class="proof-l"><span class="tag">실제 적용 · KT</span><b>원격 데이터 수집,<br>PLC에서 클라우드까지 직접 연결</b><p>수집장비 없이 PLC 하나로 기계 운전 데이터를 모아 HTTPS·MQTT로 원격 진단·서비스 서버에 보냈습니다.</p></div>
+      <div class="proof-l"><span class="tag">실제 적용 · KT</span><b>원격 데이터 수집,<br>PLC에서 클라우드까지 직접 연결</b><p>수집장비 없이 PLC 하나로 기계 운전 데이터를 모아, 동인엔시스 클라우드링크로 원격 진단·서비스 서버에 바로 보냈습니다(HTTPS·MQTT).</p></div>
       <ul class="proof-r">
         <li><b>5<small>종</small></b><span>수집 방식</span><em>Modbus · EtherNet/IP · EtherCAT · 하드와이어 · Socket</em></li>
         <li><b>1<small>대</small></b><span>제어기</span><em>Schneider M262</em></li>
@@ -259,7 +259,7 @@ BODY_EN = '''<section class="sub-hero">
       <h2 class="h2">Remote data collection<br><span class="b">with one PLC, no gateway</span></h2>
     </div>
     <div class="proof rv">
-      <div class="proof-l"><span class="tag">In use · KT</span><b>Remote data collection,<br>straight from PLC to cloud</b><p>In a KT project, one PLC collected machine operating data without a separate collection device and sent it over HTTPS and MQTT to a remote diagnostics and service server.</p></div>
+      <div class="proof-l"><span class="tag">In use · KT</span><b>Remote data collection,<br>straight from PLC to cloud</b><p>In a KT project, one PLC collected machine operating data without a separate collection device and DONG-IN ENSIS CloudLink sent it over HTTPS and MQTT to a remote diagnostics and service server.</p></div>
       <ul class="proof-r">
         <li><b>5</b><span>Collection methods</span><em>Modbus · EtherNet/IP · EtherCAT · hard-wired · Socket</em></li>
         <li><b>1</b><span>Controller</span><em>Schneider M262</em></li>
