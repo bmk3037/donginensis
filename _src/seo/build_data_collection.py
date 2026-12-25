@@ -58,7 +58,7 @@ FAQ_KO = [
     ('어떤 통신 방식을 지원하나요?', '현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.'),
     ('통신이 끊기면 데이터가 사라지나요?', '아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.'),
     ('수집한 데이터를 MES·ERP로 보낼 수 있나요?', '네. 모은 데이터를 표준 구조로 정리해 DataHub(클라우드 또는 고객사 서버)에 저장하고, API(REST·WebSocket)로 MES·ERP·AI 분석·디지털트윈에 보냅니다. MES·AI 기업과 함께할 때는 현장 설비 연동(OT) 구간을 맡습니다.'),
-    ('외부 클라우드를 쓸 수 없는 공장도 되나요?', '네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다.'),
+    ('외부 클라우드를 쓸 수 없는 공장도 되나요?', '네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다. <a href="cloudlink.html">내부 서버만 쓸 때 OPC UA와 비교 →</a>'),
     ('구축 기간은 얼마나 걸리나요?', '지능형 제어반 표준 일정으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 10~12주입니다. 설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 달라질 수 있습니다.'),
 ]
 FAQ_EN = [
@@ -73,7 +73,7 @@ FAQ_EN = [
     ('Which protocols are supported?', 'On the equipment side we read data over Modbus (TCP/RTU), EtherNet/IP, EtherCAT, hard-wired signals and Socket (five methods in our KT deployment). To the server we send over MQTT and HTTPS, with TLS encryption on the link.'),
     ('Is data lost if the connection drops?', 'No. The site PLC keeps controlling the equipment, and readings taken while offline are stored in the panel and resent automatically when the connection returns.'),
     ('Can collected data go to our MES or ERP?', 'Yes. Collected data is organized into a standard structure and stored in the DataHub (cloud or your own server), then delivered through an API (REST and WebSocket) to MES, ERP, AI analytics and digital twins. When working with MES and AI companies, we handle the field (OT) side.'),
-    ('What if our plant cannot use an external cloud?', 'The on-premises option installs on your own server or internal network and runs without an internet connection. The cloud option can also connect over LTE, separate from your plant network.'),
+    ('What if our plant cannot use an external cloud?', 'The on-premises option installs on your own server or internal network and runs without an internet connection. The cloud option can also connect over LTE, separate from your plant network. <a href="cloudlink.html">OPC UA compared for in-house servers →</a>'),
     ('How long does it take?', 'In our standard Intelligent Control Panel schedule: site review 1 week, panel building 5 weeks, server setup 2 weeks, commissioning and stabilization 2–4 weeks, for 10–12 weeks in total. You can start with one or two machines and expand on the same structure. Timing depends on site conditions.'),
 ]
 

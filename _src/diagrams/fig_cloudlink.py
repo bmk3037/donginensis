@@ -75,3 +75,62 @@ def mob(L):
 def figure(lang):
     L = D[lang]
     return f'<div class="sfig rv" id="clflow"><p class="sfig-t">{L["title"]}</p>{pc(L)}{mob(L)}</div>'
+
+
+# ── 내부 서버만 쓰는 공장: 시스템마다 접속 ↔ 한 번 보내고 브로커가 나눠 줌 (#clfan) ──
+F = {
+    'ko': dict(title='사내 시스템이 늘어날 때',
+               aria='시스템마다 PLC에 접속하는 방식은 웹 모니터링, 데이터베이스, MES·ERP, 분석 시스템이 각각 PLC에 접속함. 클라우드링크는 PLC가 사내 서버의 MQTT 브로커에 한 번만 보내고 브로커가 여러 시스템에 나눠 줌',
+               a='시스템마다 PLC에 접속', a_s='시스템이 늘면 PLC 접속도 늘어남', b='클라우드링크 + MQTT 브로커', b_s='PLC는 한 번만 보냄',
+               plc='PLC', cl='클라우드링크', br='브로커', br_s='사내 서버', sys=['웹 모니터링', '데이터베이스', 'MES·ERP', '분석 시스템']),
+    'en': dict(title='When more in-house systems need the data',
+               aria='When each system connects to the PLC, web monitoring, database, MES or ERP and analytics each open their own connection. With CloudLink the PLC sends once to an MQTT broker on the in-house server, and the broker passes the data to every system',
+               a='Each system connects to the PLC', a_s='More systems mean more PLC connections', b='CloudLink with an MQTT broker', b_s='The PLC sends only once',
+               plc='PLC', cl='CloudLink', br='Broker', br_s='in-house', sys=['Web screens', 'Database', 'MES, ERP', 'Analytics']),
+}
+SYS_IC = ['dash', 'db', 'factory', 'link']
+
+
+def _line(x1, y1, x2, y2, color):
+    m = (x1 + x2) / 2
+    return (f'<path d="M{x1:g} {y1:g}C{m:g} {y1:g} {m:g} {y2:g} {x2 - 2:g} {y2:g}" fill="none" stroke="{color}" stroke-width="2"/>'
+            f'<path d="M{x2 - 9:g} {y2 - 5:g}l7 5-7 5" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>')
+
+
+def _fan(L, me, ox, oy, w, fs):
+    """한 칸(왼쪽 PLC → 오른쪽 네 시스템). w = 칸 폭"""
+    pcv = w > 400
+    t, s = (L['b'], L['b_s']) if me else (L['a'], L['a_s'])
+    c = BLUE if me else GRAY
+    p = 24 if pcv else 14
+    o = [R(ox, oy, w, 296 if pcv else 232, 14, LB if me else BG, BLUE if me else ZONE, 1.6 if me else 1.2),
+         T(ox + p, oy + (34 if pcv else 25), 16 if pcv else 14, t, BLUE if me else NAVY, 800, 'start'),
+         T(ox + p, oy + (55 if pcv else 43), 12.5 if pcv else 11, s, BLUE if me else GRAY, 700 if me else 600, 'start')]
+    sw, sh, gap = (150, 42, 10) if pcv else (108, 34, 7)
+    sx, sy = ox + w - p - sw, oy + (74 if pcv else 58)
+    cy = sy + (4 * sh + 3 * gap) / 2
+    pw, ph = (104, 76) if pcv else (76, 62)
+    if me:
+        o += [R(ox + p, cy - ph / 2, pw, ph, 12, BLUE, None), T(ox + p + pw / 2, cy - 5, 16 if pcv else 13, L['plc'], '#fff', 800),
+              T(ox + p + pw / 2, cy + (16 if pcv else 13), 12.5 if pcv else 10.5, L['cl'], SUBW, 700)]
+        bw = 84 if pcv else 60
+        bx = ox + p + pw + (40 if pcv else 20)
+        o += [arrow(ox + p + pw + 2, bx - 2, cy, flow=False), R(bx, cy - ph / 2, bw, ph, 12, '#fff', BLUE, 1.6),
+              T(bx + bw / 2, cy - 3, 14.5 if pcv else 12, L['br'], NAVY, 800), T(bx + bw / 2, cy + (17 if pcv else 14), 12 if pcv else 10.5, L['br_s'], GRAY, 600)]
+        x0 = bx + bw
+    else:
+        o += [R(ox + p, cy - ph / 2, pw, ph, 12, '#fff', LINE, 1.4), T(ox + p + pw / 2, cy + 5, 16 if pcv else 13, L['plc'], NAVY, 800)]
+        x0 = ox + p + pw
+    for i, name in enumerate(L['sys']):
+        y = sy + i * (sh + gap)
+        o.append(_line(x0, cy, sx, y + sh / 2, c))
+        o += [R(sx, y, sw, sh, 9, '#fff', LINE, 1.3), icon(SYS_IC[i], sx + (12 if pcv else 7), y + (sh - (20 if pcv else 16)) / 2, 20 if pcv else 16, BLUE),
+              T(sx + (40 if pcv else 28), y + sh / 2 + 4.5, 13 if pcv else 10.5, name, NAVY, 700, 'start')]
+    return ''.join(o)
+
+
+def figure_fan(lang):
+    L = F[lang]
+    p = f'<svg class="sf-pc" viewBox="0 0 1000 312" role="img" aria-label="{L["aria"]}">' + _fan(L, False, 8, 8, 484, 13) + _fan(L, True, 508, 8, 484, 13) + '</svg>'
+    m = f'<svg class="sf-m" viewBox="0 0 340 484" role="img" aria-label="{L["aria"]}">' + _fan(L, False, 6, 6, 328, 11) + _fan(L, True, 6, 248, 328, 11) + '</svg>'
+    return f'<div class="sfig rv" id="clfan"><p class="sfig-t">{L["title"]}</p>{p}{m}</div>'
