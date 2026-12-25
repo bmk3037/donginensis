@@ -5,7 +5,7 @@
 - 이름은 늘 「동인엔시스 클라우드링크」로 처음 적는다(Mitel의 CloudLink와 구분).
 - 「설비 데이터 수집」 검색어는 equipment-data-collection.html이 맡는다. 이 페이지는 「클라우드링크 · PLC MQTT · PLC HTTPS」만 노린다.
 - KT 원격 데이터 수집(슈나이더 M262)에 쓴 프로그램이 클라우드링크다(대표 확인 2026.12.25). 확인되지 않은 것은 쓰지 않는다: 그 밖의 지원 PLC 기종·고객사 이름. OPC UA를 「완전히 대체」한다고 쓰지 않는다.
-- 머리말·메뉴·문의 양식·바닥글은 build_data_collection.py의 shell()이 만든다. 메뉴에는 넣지 않는다.
+- 머리말·메뉴·문의 양식·바닥글은 build_data_collection.py의 shell()이 만든다. 메뉴에는 「설비 데이터 수집」 밑 하위 항목으로 들어 있다(2026.12.25).
 """
 import html, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
