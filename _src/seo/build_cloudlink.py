@@ -167,6 +167,7 @@ CSS = (DC_CSS.replace('</style>', '')
          '@media (max-width:900px){#clfan .sf-pc{display:none}#clfan .sf-m{display:block}}#clfan{margin-top:24px}.cl-on h3{font-size:19px;line-height:1.4}.cl-two.cl-on p{margin-top:10px}'
          '.cl-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.cl-two article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px}'
          '.cl-two h3{margin:0;font-size:24px;color:#1857A5}.cl-two b{display:block;margin:4px 0 10px;font-size:17px;color:var(--ink)}.cl-two p{margin:0;font-size:15.5px;line-height:1.7;color:var(--sub)}'
+         '.feat .ic svg{width:22px;height:22px}.cl-two .cic{width:42px;height:42px;border-radius:10px;margin-bottom:14px}.cl-two .cic svg{width:22px;height:22px}'
          '@media (max-width:640px){.cl-two{grid-template-columns:1fr}.cl-two article{padding:20px}.cl-ex{padding:16px}.cl-ex pre{font-size:12px;padding:12px}}'
          '</style>')
 
@@ -180,10 +181,33 @@ def cmp_html(X, label):
     return out
 
 
+# 글 카드 아이콘(2026.12.25): better-icons의 lucide 선 아이콘(24칸) — 도식 kit.ICON과 같은 모양·굵기라 섞어 써도 맞는다.
+LUCIDE = {
+    'braces': '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+    'send': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04zM20.7 3.3L9.34 14.66"/>',
+    'server': '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+    'share': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98"/>',
+    'chartline': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9l-5 5l-4-4l-3 3"/>',
+    'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/>',
+    'shieldok': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/>',
+    'tower': '<path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9m2.9 2.8a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47M19.1 1.9a9.96 9.96 0 0 1 0 14.1m-9.6 2h5M8 22l4-11l4 11"/>',
+    'lock': '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+}
+FEAT_IC = ['panel', 'braces', 'send', 'server']          # 실행 위치 · 데이터 형식 · 전송 방식 · 받는 곳
+ON_IC = ['share', 'chartline', 'globe', 'shieldok']      # 한 번만 보냄 · 바로 씀 · 밖으로 넓힘 · 장비 줄어듦
+WAY_IC = ['tower', 'lock']                               # MQTT · HTTPS
+
+
+def svg_ic(k, sw='1.8'):
+    from kit import ICON
+    inner = LUCIDE.get(k) or ICON[k]
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner}</svg>'
+
+
 def body(lang, faq_html, icons):
     X = TX[lang]
-    feat = ''.join(f'<li><span class="ic">0{i + 1}</span><div><b>{h}</b><span>{t}</span></div></li>' for i, (h, t) in enumerate(X['feat']))
-    ways = ''.join(f'<article><h3>{a}</h3><b>{b}</b><p>{c}</p></article>' for a, b, c in X['ways'])
+    feat = ''.join(f'<li><span class="ic">{svg_ic(FEAT_IC[i])}</span><div><b>{h}</b><span>{t}</span></div></li>' for i, (h, t) in enumerate(X['feat']))
+    ways = ''.join(f'<article><div class="cic" aria-hidden="true">{svg_ic(WAY_IC[i])}</div><h3>{a}</h3><b>{b}</b><p>{c}</p></article>' for i, (a, b, c) in enumerate(X['ways']))
     prep = ''.join(f'<div class="proc-item"><div class="cic" aria-hidden="true">{icons[i]}</div><h4>{h}</h4><p>{t}</p></div>' for i, (h, t) in enumerate(X['prep']))
     links = ''.join(f'<a href="{u}" class="btn btn-line">{t}</a>' for u, t in X['links'])
     label = 'OPC UA·게이트웨이·클라우드링크 비교' if lang == 'ko' else 'Comparison of OPC UA, gateway and CloudLink'
@@ -220,7 +244,7 @@ def body(lang, faq_html, icons):
         + sec('sec arch', 'Reference', X['case_h'], f'<div class="proof rv"><div class="proof-l"><span class="tag">{X["case_tag"]}</span><b>{X["case_t"]}</b><p>{X["case_p"]}</p></div>'
               '<ul class="proof-r">' + ''.join(f'<li><b>{n}</b><span>{h}</span><em>{t}</em></li>' for n, h, t in X['case']) + '</ul></div>')
         + sec('sec', 'Comparison', X['cmp_h'], cmp_html(X, label), X['cmp_p'])
-        + sec('sec prob', 'On-premises', X['on_h'], figure_fan(lang) + '\n    <div class="cl-two cl-on rv">' + ''.join(f'<article><h3>{h}</h3><p>{t}</p></article>' for h, t in X['on']) + '</div>', X['on_p'])
+        + sec('sec prob', 'On-premises', X['on_h'], figure_fan(lang) + '\n    <div class="cl-two cl-on rv">' + ''.join(f'<article><div class="cic" aria-hidden="true">{svg_ic(ON_IC[i])}</div><h3>{h}</h3><p>{t}</p></article>' for i, (h, t) in enumerate(X['on'])) + '</div>', X['on_p'])
         + sec('sec', 'Transport', X['way_h'], f'<div class="cl-two rv">{ways}</div>')
         + sec('sec proc', 'Check', X['prep_h'], f'<div class="proc-grid rv" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{prep}</div>')
         + sec('sec', 'FAQ', X['faq_h'], f'<div class="faq rv">{faq_html}</div>\n    <div class="dc-links rv">{links}</div>'))
@@ -237,6 +261,11 @@ if __name__ == '__main__':
     for L, faq in ((KO, FAQ_KO), (EN, FAQ_EN)):
         _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og='img/news/news-plc-data-collection_og.jpg')
         page = top + body(L['lang'], faq_html, prep_icons()).rstrip() + '\n' + bottom
+        # 문의 양식 관심 분야 맨 앞에 클라우드링크 항목(공통 양식은 smart-factory.html에서 가져오므로 여기서만 더함)
+        opt = ('클라우드링크 (MQTT·HTTPS 서버 연동)' if L['lang'] == 'ko' else 'CloudLink (MQTT / HTTPS to server)')
+        first = re.search(r'<label><input type="checkbox" name="interest"', page)
+        assert first, '관심 분야 선택지를 찾지 못함'
+        page = page[:first.start()] + f'<label><input type="checkbox" name="interest" value="{opt}" checked> {opt}</label>' + page[first.start():]
         open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
         print('->', L['out'], len(page))
     subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)

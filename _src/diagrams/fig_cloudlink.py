@@ -4,8 +4,11 @@ _src/seo/build_cloudlink.py 가 불러 #clflow 에 넣는다. 규칙은 README.m
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import icon, T, R, NAVY, BLUE, GRAY, LB, BG, ZONE, LINE, SUBW
+from kit import icon, T, R, NAVY, BLUE, GRAY, LB, BG, ZONE, LINE, SUBW, ICON
 from fig_dc_compare import arrow, tw
+
+# 분석 시스템 = 막대 그래프(better-icons lucide:chart-column, 24칸 선 아이콘). 예전 사슬(link)은 「연결」로 읽혀 바꿈(2026.12.25)
+ICON.setdefault('chart', '<path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/>')
 
 D = {
     'ko': dict(
@@ -88,7 +91,7 @@ F = {
                a='Each system connects to the PLC', a_s='More systems mean more PLC connections', b='CloudLink with an MQTT broker', b_s='The PLC sends only once',
                plc='PLC', cl='CloudLink', br='Broker', br_s='in-house', sys=['Web screens', 'Database', 'MES, ERP', 'Analytics']),
 }
-SYS_IC = ['dash', 'db', 'factory', 'link']
+SYS_IC = ['dash', 'db', 'factory', 'chart']
 
 
 def _line(x1, y1, x2, y2, color):
