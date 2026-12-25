@@ -40,7 +40,7 @@ def main():
     lastmod = dict(re.findall(r'<loc>https://donginensis\.com/([^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>', open(ROOT + '/sitemap.xml', encoding='utf-8').read()))
     n = 0
     for f in sorted(glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/en/*.html')):
-        rel = os.path.relpath(f, ROOT); key = re.sub(r'index\.html$', '', rel)
+        rel = os.path.relpath(f, ROOT).replace(os.sep, '/'); key = re.sub(r'index\.html$', '', rel)
         if key not in lastmod: continue
         s = open(f, encoding='utf-8').read(); o = s
         s = re.sub(r'<!--HX-->.*?<!--/HX-->\n?', '', s, flags=re.S)
