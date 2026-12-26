@@ -273,3 +273,25 @@ body[data-scene=index] .hero h1{margin-bottom:22px}
 html[lang=en] .hero-steps b{font-size:clamp(11.5px,3.2vw,13px);white-space:nowrap}.hero-steps .lg{display:none}
 .hero-steps i{margin-top:1px;font-size:clamp(11.5px,3.1vw,12.5px);line-height:1.34}
 }
+
+/* 2026.12.26 태블릿 첫 화면: PC 영상은 양옆이 잘려 모니터·휴대폰 장면이 안 보이므로 4:3 영상을 따로 쓴다.
+   조건을 바꾸면 js/home-1213.js의 tablet과 index.html·en/index.html의 preload도 함께 바꾼다 */
+@media (min-width:768px) and (max-width:1060px),(min-width:768px) and (max-width:1600px) and (max-aspect-ratio:8/5){
+body[data-scene=index] .hero{background-image:url(../video/hero_f_t_poster.webp?v=13);background-position:100% 62%}
+body[data-scene=index] .hero video{object-position:100% 62%}
+body[data-scene=index] .hero::after{background:linear-gradient(0deg,rgba(3,10,28,.72) 0%,rgba(3,10,28,0) 18%),linear-gradient(90deg,rgba(3,10,28,.9) 0%,rgba(3,10,28,.72) 34%,rgba(3,10,28,.26) 48%,rgba(3,10,28,0) 66%)}
+body[data-scene=index] .hero h1{font-size:clamp(36px,5.2vw,70px)}
+}
+/* 큰 태블릿·창(글이 안쪽에서 시작)은 제목이 제어반에 닿지 않게 조금 줄인다 */
+@media (min-width:1240px) and (max-width:1600px) and (max-aspect-ratio:8/5){
+body[data-scene=index] .hero h1{font-size:60px}
+html[lang=en] body[data-scene=index] .hero h1{font-size:46px}
+}
+/* 세로로 든 태블릿: 글은 위, 제품은 아래 */
+@media (min-width:768px) and (max-width:1090px) and (max-aspect-ratio:1/1){
+body[data-scene=index] .hero{align-items:flex-start;padding-top:112px;background:linear-gradient(180deg,#02071a 22%,rgba(2,7,26,0) 38%),url(../video/hero_f_t_poster.webp?v=13) 100% calc(100% + 37px)/auto 82% no-repeat,#02071a}
+body[data-scene=index] .hero video{inset:auto 0 -37px 0;height:82%;object-position:100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%);mask-image:linear-gradient(180deg,transparent 0,#000 20%)}
+body[data-scene=index] .hero::after{background:linear-gradient(0deg,rgba(3,10,28,.72) 0%,rgba(3,10,28,0) 18%),linear-gradient(180deg,rgba(3,10,28,.7) 0%,rgba(3,10,28,.5) 30%,rgba(3,10,28,0) 44%)}
+body[data-scene=index] .hero h1{font-size:clamp(36px,6vw,70px);margin:0 0 26px}
+.hero-steps{left:24px;right:24px;width:auto}
+}

@@ -39,14 +39,16 @@ var TXT = IS_EN ? {
   var v=document.getElementById('heroVideo');
 if(v && v.dataset.srcPc){
   (function(video){
-    const mobile=window.innerWidth<768;
-    const normal=mobile?video.dataset.srcM:video.dataset.srcPc;
+    // 화면 모양에 맞는 영상을 고른다: 휴대폰 M, 태블릿 T(4:3), PC (태블릿 조건은 visual-03.css와 같다)
+    const phone=matchMedia('(max-width:767px)'), tablet=matchMedia('(min-width:768px) and (max-width:1060px),(min-width:768px) and (max-width:1600px) and (max-aspect-ratio:8/5)');
+    const pick=()=>phone.matches?'M':tablet.matches?'T':'Pc';
+    let kind=pick();
     // AV1을 재생하는 기기는 더 가벼운 파일을 쓰고, 못 하면 H.264로 되돌린다
-    const av1=mobile?video.dataset.av1M:video.dataset.av1Pc;
-    const light=av1 && video.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably';
-    if(light) video.addEventListener('error',()=>{video.src=normal;sync()},{once:true});
+    let light=!!video.dataset.av1Pc && video.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably';
+    const file=()=>video.dataset[(light?'av1':'src')+kind];
+    if(light) video.addEventListener('error',()=>{light=false;video.src=file();sync()},{once:true});
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    video.poster=mobile?video.dataset.posterM:video.dataset.posterPc;
+    video.poster=video.dataset['poster'+kind];
     let visible=false,started=false;
     function sync(){
       if(!visible || document.hidden || reduce.matches || navigator.connection?.saveData){
@@ -55,7 +57,7 @@ if(v && v.dataset.srcPc){
       }
       if(!started){
         started=true;
-        video.src=light?av1:normal;
+        video.src=file();
       }
       video.play().catch(()=>{});
     }
@@ -66,6 +68,16 @@ if(v && v.dataset.srcPc){
     }else {visible=true;sync()}
     document.addEventListener('visibilitychange',sync);
     if(reduce.addEventListener)reduce.addEventListener('change',sync);
+    // 태블릿을 돌리는 등 화면 모양이 바뀌면 보던 시각에서 맞는 영상으로 이어 간다
+    function turn(){
+      if(pick()===kind) return;
+      kind=pick(); video.poster=video.dataset['poster'+kind];
+      if(!started) return;
+      const t=video.currentTime;
+      video.addEventListener('loadedmetadata',()=>{video.currentTime=t},{once:true});
+      video.src=file(); sync();
+    }
+    if(phone.addEventListener) [phone,tablet].forEach(q=>q.addEventListener('change',turn));
   })(v);
 }
 // 첫 화면 3단계 설명: 영상 시각(data-at 초)에 맞춰 지금 단계를 켜고 진행 막대를 채운다

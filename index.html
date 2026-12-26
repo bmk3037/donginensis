@@ -52,11 +52,11 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지능형 제어반이란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"지능형 제어반은 PLC로 모터·펌프 같은 설비를 제어하면서 온도·전류·진동 같은 운전 데이터까지 직접 모아 서버나 클라우드로 보내는 제어반입니다. 설비를 제어하는 PLC가 데이터도 보내므로 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다. 측정값이 기준을 벗어나면 담당자에게 알려 줍니다."}},{"@type":"Question","name":"동인엔시스 클라우드링크란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다."}},{"@type":"Question","name":"동인엔시스는 어떤 회사인가요?","acceptedAnswer":{"@type":"Answer","text":"동인엔시스는 부산에 본사를 둔 산업용 제어시스템 전문기업입니다. 1991년 창업해 1997년 법인으로 전환했으며, 제조·선박·에너지·플랜트 분야에서 750건 이상의 제어시스템 프로젝트를 수행했습니다. 제어반 설계·제작, PLC 프로그램 개발, 공장검사, 현장 시운전, 설비 데이터 수집까지 직접 맡습니다."}},{"@type":"Question","name":"기존 PLC 프로그램을 바꾸지 않고 데이터를 모을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기존 PLC의 운전 로직은 그대로 두고, 프로그램 백업과 주소 분석을 거쳐 통신으로 읽기 전용 데이터를 꺼냅니다(지멘스 S7-300 등). 통신 포트가 없는 기종은 통신 어댑터를 더하고, 기존 PLC에 없는 데이터는 신규 수집용 PLC가 설비 신호를 직접 받아 채웁니다."}},{"@type":"Question","name":"제어반은 어디서 만들고, 부산·경남 밖의 현장도 맡나요?","acceptedAnswer":{"@type":"Answer","text":"경남 양산 1·2공장과 부산 기장공장에서 직접 만듭니다. 부산·경남은 물론 전국과 해외 현장에 설치하고 시운전합니다."}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="(주)동인엔시스" href="https://donginensis.com/rss.xml">
-<link rel="preload" as="image" href="video/hero_f_m_poster.webp?v=13" media="(max-width:767px)" fetchpriority="high"><link rel="preload" as="image" href="video/hero_f_poster.jpg?v=13" media="(min-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="video/hero_f_m_poster.webp?v=13" media="(max-width:767px)" fetchpriority="high"><link rel="preload" as="image" href="video/hero_f_t_poster.webp?v=13" media="(min-width:768px) and (max-width:1060px),(min-width:768px) and (max-width:1600px) and (max-aspect-ratio:8/5)" fetchpriority="high"><link rel="preload" as="image" href="video/hero_f_poster.jpg?v=13" media="(min-width:1601px),(min-width:1061px) and (min-aspect-ratio:1601/1000)" fetchpriority="high">
 <meta name="twitter:title" content="동인엔시스 | 지능형 제어반 제작·PLC 제어·설비 데이터 수집">
 <meta name="twitter:description" content="부산 제어반 제작 기업 동인엔시스는 제조·선박·에너지 설비의 지능형 제어반을 설계하고 제작합니다. PLC 제어부터 운전 데이터 수집과 사내 서버·클라우드 연동까지 맡습니다.">
 <link rel="stylesheet" href="css/finish-1213.css">
-<link rel="stylesheet" media="screen" href="css/visual-03.css?v=20261226c"></head>
+<link rel="stylesheet" media="screen" href="css/visual-03.css?v=20261226d"></head>
 <body data-scene="index" data-di="page">
 
 <header class="hd" id="hd">
@@ -106,7 +106,8 @@
 <!-- HERO -->
 <section class="hero">
   <video id="heroVideo" muted loop playsinline preload="none" data-poster-pc="video/hero_f_poster.jpg?v=13"
-    data-src-pc="video/hero_f.mp4?v=13" data-src-m="video/hero_f_m.mp4?v=13" data-av1-pc="video/hero_f_av1.mp4?v=13" data-av1-m="video/hero_f_m_av1.mp4?v=13" data-poster-m="video/hero_f_m_poster.webp?v=13"></video>
+    data-src-pc="video/hero_f.mp4?v=13" data-src-m="video/hero_f_m.mp4?v=13" data-av1-pc="video/hero_f_av1.mp4?v=13" data-av1-m="video/hero_f_m_av1.mp4?v=13" data-poster-m="video/hero_f_m_poster.webp?v=13"
+    data-src-t="video/hero_f_t.mp4?v=13" data-av1-t="video/hero_f_t_av1.mp4?v=13" data-poster-t="video/hero_f_t_poster.webp?v=13"></video>
   <canvas class="hero-fx" aria-hidden="true"></canvas>
   <span class="hero-cap with-btn">연출 영상</span>
   <audio id="heroNarr" src="video/hero_narr_kr.mp3?v=6" preload="none"></audio>
@@ -585,6 +586,6 @@
   </div>
 </footer>
 
-<script src="js/home-1213.js?v=20261226a"></script>
+<script src="js/home-1213.js?v=20261226b"></script>
 </body>
 </html>
