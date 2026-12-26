@@ -25,8 +25,8 @@ def strip(x):
 
 KO = dict(
     lang='ko', src='smart-factory.html', out=PAGE, pre='',
-    title='설비 데이터 수집 | PLC 데이터 수집·MES 연동 | 동인엔시스',
-    desc='설비 데이터 수집, 데이터 수집 게이트웨이 없이 설비를 제어하는 PLC가 서버로 직접 보냅니다. 온도·전류·진동·운전 상태를 모으는 스마트공장 데이터 수집과 MES 연동까지 맡습니다.',
+    title='설비 데이터 수집 업체 | PLC 데이터 수집·MES 연동 | 동인엔시스',
+    desc='설비 데이터 수집을 설계부터 시운전까지 맡는 부산 업체입니다. 데이터 수집 게이트웨이 없이 제어반 PLC가 온도·전류·진동을 서버로 바로 보내고, 스마트공장 데이터 수집과 MES 연동까지 이어 줍니다.',
     keywords='설비 데이터 수집, PLC 데이터 수집, 공장 데이터 수집, 생산설비 데이터 수집, 데이터 수집 게이트웨이, Modbus 데이터 수집, MQTT, 설비 모니터링, MES 연동, 지능형 제어반, 동인엔시스',
     og_locale='ko_KR', site='동인엔시스',
     svc_name='설비 데이터 수집', area='대한민국',
@@ -48,6 +48,8 @@ EN = dict(
 
 FAQ_KO = [
     ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
+    ('설비 데이터 수집 업체를 고를 때 무엇을 확인해야 하나요?', '네 가지를 확인하면 됩니다. ① 지금 쓰는 PLC·인버터에서 값을 읽을 수 있는지 ② 기존 운전 로직을 건드리지 않는지 ③ 통신이 끊긴 동안의 기록이 남는지 ④ 제어반 제작과 현장 설치, 시운전까지 한 곳에서 맡는지입니다. 동인엔시스는 제어반을 직접 설계·제작하는 회사라 현장 분석부터 시운전까지 한 번에 맡습니다.'),
+    ('부산·경남이 아닌 공장도 데이터 수집을 맡길 수 있나요?', '네, 협의할 수 있습니다. 부산 본사와 양산·기장 공장을 기반으로 부산·경남(김해·양산·창원 등) 현장을 맡고, 다른 지역 공장도 현장 조건을 확인한 뒤 협의합니다.'),
     ('일반 센서만 붙여서 데이터를 모으면 되지 않나요?', '설비 몇 대를 빨리 시험해 볼 때는 센서만 붙이는 방법도 좋습니다. 다만 센서는 값만 알 뿐 설비에 어떤 지령이 내려졌는지는 모릅니다. 진동이 올라도 부하가 바뀐 것인지 이상인지 구분하기 어렵습니다. 지능형 제어반은 설비를 제어하는 PLC가 지령·상태·알람과 측정값을 같은 시각에 함께 기록해, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.'),
     ('Edge 게이트웨이를 쓰는 것과 무엇이 다른가요?', 'Edge 게이트웨이는 제어반 밖에 장비를 하나 더 두고 PLC·인버터의 값을 읽어 서버로 넘깁니다. 지능형 제어반은 제어와 데이터를 한 번에 다룹니다. 설비를 제어하는 PLC가 직접 서버로 데이터를 보내므로 게이트웨이의 설치·장애·보안 업데이트를 따로 관리할 필요가 없고, 제어 지령과 결과가 함께 남습니다.'),
     ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 통신 구간은 TLS로 암호화하고, 별도 수집 게이트웨이나 산업용 PC가 필요 없습니다. <a href="cloudlink.html">클라우드링크 자세히 보기 →</a>'),
@@ -63,6 +65,8 @@ FAQ_KO = [
 ]
 FAQ_EN = [
     ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
+    ('What should we check when choosing an equipment data collection company?', 'Check four things: (1) whether values can be read from the PLCs and drives you already use, (2) whether the existing control logic stays untouched, (3) whether records survive a communication outage, and (4) whether one company handles panel building, installation and commissioning. DONG-IN ENSIS designs and builds control panels itself, so it covers everything from site survey to commissioning.'),
+    ('Do you work with factories outside Busan and Gyeongnam?', 'Yes, by arrangement. We work from our Busan head office and our Yangsan and Gijang factories, mainly in Busan and Gyeongnam. For other regions we check the site conditions first and then agree on the scope.'),
     ('Can we just attach sensors to collect data?', 'Add-on sensors are a good way to try a few machines quickly. But a sensor only knows its value, not what the equipment was commanded to do, so it is hard to tell a load change from a fault when vibration rises. In the Intelligent Control Panel, the PLC that controls the equipment records commands, status, alarms and readings at the same moment, so you can see why a value came out the way it did.'),
     ('How is this different from using an edge gateway?', 'An edge gateway adds a separate device outside the panel that reads values from PLCs and drives and passes them to the server. The Intelligent Control Panel handles control and data in one: the controlling PLC sends data straight to the server, so there is no gateway to install, troubleshoot or patch, and commands and results are kept together.'),
     ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. <a href="cloudlink.html">More about CloudLink →</a>'),
@@ -104,7 +108,7 @@ BODY_KO = '''<section class="sub-hero">
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
-      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
+      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집은 스마트팩토리 구축의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
         <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
