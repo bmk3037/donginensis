@@ -68,6 +68,23 @@ if(v && v.dataset.srcPc){
     if(reduce.addEventListener)reduce.addEventListener('change',sync);
   })(v);
 }
+// 첫 화면 3단계 설명: 영상 시각(data-at 초)에 맞춰 지금 단계를 켜고 진행 막대를 채운다
+(function(){
+  const box=document.getElementById('heroSteps');
+  if(!v || !box) return;
+  const li=[...box.children], at=li.map(x=>+x.dataset.at).concat(+box.dataset.end);
+  let raf=0;
+  function draw(){
+    const t=v.currentTime;
+    li.forEach((x,i)=>{
+      const on=t>=at[i] && t<at[i+1];
+      x.classList.toggle('on',on);
+      if(on) x.style.setProperty('--p',((t-at[i])/(at[i+1]-at[i])).toFixed(3));
+    });
+    raf=v.paused?0:requestAnimationFrame(draw);
+  }
+  v.addEventListener('playing',()=>{box.classList.add('run'); if(!raf) raf=requestAnimationFrame(draw);});
+})();
 (function(){
   const posters=document.querySelectorAll('video[data-promo-poster]');
   const display=video=>{if(video.dataset.promoPoster){video.poster=video.dataset.promoPoster;delete video.dataset.promoPoster}};
@@ -340,11 +357,9 @@ function popStack(){
   function close(){ p.classList.remove('on'); setTimeout(function(){ p.remove(); },400); }
   p.querySelector('.pp-x').addEventListener('click',close);
   p.querySelector('.pp-th').addEventListener('click',function(){ close(); });
-  // 휴대폰에서는 첫 화면(제목·버튼)을 가리지 않도록, 조금 내려 읽은 뒤에 띄움
-  if(window.matchMedia&&matchMedia('(max-width:600px)').matches){
-    var shown=false, onS=function(){ if(shown||window.scrollY<700) return; shown=true; p.classList.add('on'); window.removeEventListener('scroll',onS); setTimeout(close,3000); }; // 3초 뒤 저절로 닫힘
-    window.addEventListener('scroll',onS,{passive:true});
-  } else setTimeout(function(){ p.classList.add('on'); setTimeout(close,3000); },1800); // 뜬 뒤 3초 후 저절로 닫힘
+  // 첫 화면(제목·3단계 설명·영상)을 가리지 않도록, 첫 화면을 거의 다 내려 읽은 뒤에 띄움 (휴대폰·PC 같음, 2026.12.26)
+  var shown=false, onS=function(){ if(shown||window.scrollY<700) return; shown=true; p.classList.add('on'); window.removeEventListener('scroll',onS); setTimeout(close,3000); }; // 3초 뒤 저절로 닫힘
+  window.addEventListener('scroll',onS,{passive:true});
 })();
 
 // 메인 첫 화면: 데이터가 흐르는 빛줄기(캔버스) · 마우스 시차 · 지표 숫자 세기
