@@ -4,7 +4,7 @@
 - 대표 요청(2026.12.25): 클라우드링크 = PLC에서 MQTT·HTTPS 방식으로 JSON·XML을 보내는 통신 프로그램. 고객사 사용 중.
 - 이름은 늘 「동인엔시스 클라우드링크」로 처음 적는다(Mitel의 CloudLink와 구분).
 - 「설비 데이터 수집」 검색어는 equipment-data-collection.html이 맡는다. 이 페이지는 「클라우드링크 · PLC MQTT · PLC HTTPS」만 노린다.
-- KT 원격 데이터 수집(슈나이더 M262)에 쓴 프로그램이 클라우드링크다(대표 확인 2026.12.25). 확인되지 않은 것은 쓰지 않는다: 그 밖의 지원 PLC 기종·고객사 이름. OPC UA를 「완전히 대체」한다고 쓰지 않는다.
+- 원격 데이터 수집 적용 사례(슈나이더 M262)는 고객사 이름 없이 쓴다(대표 요청 2026.12.29). 확인되지 않은 것은 쓰지 않는다: 그 밖의 지원 PLC 기종. OPC UA를 「완전히 대체」한다고 쓰지 않는다.
 - 머리말·메뉴·문의 양식·바닥글은 build_data_collection.py의 shell()이 만든다. 메뉴에는 「설비 데이터 수집」 밑 하위 항목으로 들어 있다(2026.12.25).
 """
 import html, os, re, subprocess, sys
@@ -39,7 +39,7 @@ EN = dict(
 )
 
 FAQ_KO = [
-    ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. KT 원격 데이터 수집에 적용했고, 고객사에서 사용 중입니다.'),
+    ('동인엔시스 클라우드링크란 무엇인가요?', '설비를 제어하는 PLC 안에서 돌아가는 동인엔시스의 통신 프로그램입니다. 운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 사내 서버나 클라우드에 바로 보냅니다. 원격 데이터 수집에 적용했고, 고객사에서 사용 중입니다.'),
     ('PLC 데이터를 게이트웨이 없이 MQTT로 서버에 보내려면 어떻게 하나요?', 'PLC가 MQTT를 지원하면 PLC가 MQTT 브로커에 직접 접속해 보내면 됩니다. 순서는 네 단계입니다. ① PLC 기종과 펌웨어가 MQTT를 지원하는지 확인합니다. ② 보낼 항목·단위·주기를 정해 JSON 구조로 정리합니다. ③ 브로커 주소·포트와 인증 방식, TLS 암호화를 설정합니다. ④ 서버에 들어온 값과 PLC 제어 주기를 시운전에서 확인합니다. MQTT를 지원하지 않는 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다.'),
     ('OPC UA를 쓰지 않아도 되나요?', '네. 클라우드링크는 PLC가 서버로 직접 보내므로 외부 서버로 보내려고 OPC UA 수집 PC를 따로 둘 필요가 없습니다. 이미 사내 SCADA가 OPC UA로 여러 장비를 읽고 있다면 그 구성은 그대로 두고, 서버나 클라우드로 보낼 데이터에만 클라우드링크를 쓰는 방법도 검토할 수 있습니다.'),
     ('공장 내부 서버만 쓰는데, 최신 PLC에서 OPC UA로 바로 붙이면 되지 않나요?', '됩니다. 같은 공장 내부망이라면 최신 PLC의 OPC UA로 사내 서버에 직접 연결할 수 있습니다. 데이터를 받을 시스템이 한두 개라면 이 방법이 간단합니다. 웹 화면·데이터베이스·MES·분석 시스템처럼 받을 곳이 여럿이거나 나중에 외부로 넓힐 계획이 있다면, PLC가 한 번만 보내고 MQTT 브로커가 나눠 주는 클라우드링크 구조가 유리합니다.'),
@@ -48,13 +48,13 @@ FAQ_KO = [
     ('클라우드링크가 맞지 않는 경우도 있나요?', '네. 초당 수천 번 재는 고속 진동 데이터나 영상처럼 큰 데이터는 전용 수집 장비(DAQ)가 맞습니다. 설비끼리 값을 주고받으며 제어하거나 기존 MES가 OPC UA를 표준으로 쓰는 경우에는 OPC UA가 알맞습니다.'),
     ('게이트웨이나 산업용 PC가 정말 없어도 되나요?', '네. 통신 프로그램이 PLC 안에서 돌아가 수집 게이트웨이나 산업용 PC가 필요 없습니다. 인터넷 연결에 쓰는 공유기·LTE 라우터 같은 통신 장비는 현장 네트워크에 따라 필요할 수 있습니다.'),
     ('MQTT와 HTTPS 중 무엇을 써야 하나요?', '받는 쪽에 맞춥니다. 여러 설비의 값을 계속 보내고 여러 시스템이 함께 받으려면 MQTT가, 이미 있는 웹 서버나 API로 보내려면 HTTPS가 알맞습니다.'),
-    ('지금 쓰는 PLC에도 적용할 수 있나요?', 'PLC가 MQTT·HTTPS 통신을 지원하는지에 따라 다릅니다. KT 적용 사례에서는 슈나이더 M262를 썼습니다. 기종과 펌웨어를 알려 주시면 확인해 드립니다. 바로 적용하기 어려운 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다.'),
+    ('지금 쓰는 PLC에도 적용할 수 있나요?', 'PLC가 MQTT·HTTPS 통신을 지원하는지에 따라 다릅니다. 실제 적용 사례에서는 슈나이더 M262를 썼습니다. 기종과 펌웨어를 알려 주시면 확인해 드립니다. 바로 적용하기 어려운 기존 PLC는 운전 로직을 그대로 두고, 제어반의 PLC가 값을 읽기 전용으로 받아 대신 보냅니다.'),
     ('통신이 설비 제어에 영향을 주지 않나요?', '설계 단계에서 제어와 통신을 나눕니다. 제어 로직은 우선순위가 높은 작업으로, 데이터 전송은 그보다 낮은 작업으로 분리합니다. 통신량과 제어 주기는 시운전 단계에서 확인합니다.'),
     ('통신이 끊기면 데이터가 사라지나요?', '아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.'),
     ('우리 MES가 받는 형식에 맞출 수 있나요?', '네. MES·서버가 받는 항목 이름과 단위, 전송 주기를 확인해 JSON·XML 구조를 맞춥니다. 받는 쪽의 연동 규격서가 있으면 검토가 빨라집니다.'),
 ]
 FAQ_EN = [
-    ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. It was deployed for remote data collection at KT and is in use at customer sites.'),
+    ('What is DONG-IN ENSIS CloudLink?', 'It is our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. It has been deployed for remote data collection and is in use at customer sites.'),
     ('How do we send PLC data to a server over MQTT without a gateway?', 'If the PLC supports MQTT, it can connect to the MQTT broker and send the data itself. There are four steps. (1) Check that the PLC model and firmware support MQTT. (2) Decide the items, units and intervals, and arrange them as JSON. (3) Set the broker address, port, authentication and TLS encryption. (4) During commissioning, check the values arriving at the server and the PLC control cycle time. If an existing PLC does not support MQTT, its control logic stays as it is, and the PLC in our panel reads its values (read-only) and sends them instead.'),
     ('Can we do without OPC UA?', 'Yes. With CloudLink the PLC sends to the server directly, so you do not need a separate OPC UA collection PC just to reach an external server. If your in-house SCADA already reads several devices over OPC UA, you can keep that setup and consider CloudLink only for data going to a server or the cloud.'),
     ('We only use an in-house server. Can we just connect a modern PLC over OPC UA?', 'Yes. Inside the same plant network, a modern PLC can connect directly to your server over OPC UA. If only one or two systems need the data, that is the simpler way. If web screens, a database, an MES and analytics all need it, or you plan to expand outside the plant later, CloudLink has the advantage: the PLC sends once and an MQTT broker passes the data on.'),
@@ -63,7 +63,7 @@ FAQ_EN = [
     ('Are there cases where CloudLink is not the right fit?', 'Yes. High-speed vibration sampled thousands of times per second, or large data such as video, needs dedicated acquisition equipment (DAQ). OPC UA is the better fit when machines exchange values to control each other, or when your MES already uses OPC UA as its standard.'),
     ('Is a gateway or industrial PC really unnecessary?', 'Yes. The communication program runs inside the PLC, so no collection gateway or industrial PC is needed. Depending on the site network, you may still need network equipment such as a router or LTE router for the internet connection.'),
     ('Should we use MQTT or HTTPS?', 'It depends on the receiving side. MQTT suits continuous data from many machines received by several systems. HTTPS suits sending to a web server or API you already have.'),
-    ('Does it work with the PLC we use now?', 'It depends on whether the PLC supports MQTT or HTTPS communication. Our KT deployment used a Schneider M262. Tell us the model and firmware and we will check. Where an existing PLC cannot run it, its control logic stays as it is, and the PLC in our panel reads its values (read-only) and sends them instead.'),
+    ('Does it work with the PLC we use now?', 'It depends on whether the PLC supports MQTT or HTTPS communication. Our field deployment used a Schneider M262. Tell us the model and firmware and we will check. Where an existing PLC cannot run it, its control logic stays as it is, and the PLC in our panel reads its values (read-only) and sends them instead.'),
     ('Does communication affect equipment control?', 'Control and communication are separated at the design stage: control logic runs as a higher-priority task and data transfer as a lower one. Traffic and control cycle time are checked during commissioning.'),
     ('Is data lost if the connection drops?', 'No. The site PLC keeps controlling the equipment, and readings taken while offline are stored in the panel and resent automatically when the connection returns.'),
     ('Can you match the format our MES expects?', 'Yes. We check the field names, units and intervals your MES or server expects and match the JSON or XML structure. An interface specification from the receiving side speeds up the review.'),
@@ -88,7 +88,7 @@ XML_EX = '''<equipment id="PUMP-01">
 TX = {
     'ko': dict(
         h1='PLC에서 서버로 바로,<br><span class="rl">동인엔시스 클라우드링크</span>',
-        key=('운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 보냅니다.', 'KT 원격 데이터 수집에 적용했습니다.'),
+        key=('운전 데이터를 JSON·XML로 정리해 MQTT·HTTPS로 보냅니다.', '고객사 원격 데이터 수집에 적용했습니다.'),
         cta='클라우드링크 문의 →', tel='<a href="tel:0518623668" class="btn btn-ghost">전화 상담 051-862-3668</a>',
         what_h='클라우드링크란<br><span class="b">무엇인가요</span>',
         what_p='동인엔시스 클라우드링크는 설비를 제어하는 PLC 안에서 돌아가는 통신 프로그램입니다. PLC가 가진 운전 데이터를 정해진 형식으로 정리해 사내 서버나 클라우드에 직접 보냅니다. 서버로 보내려고 수집 게이트웨이나 산업용 PC를 따로 둘 필요가 없습니다.',
@@ -96,8 +96,8 @@ TX = {
         ex_t='보내는 데이터 예시', ex_c='구조를 보여 주기 위한 예시입니다. 항목 이름과 단위는 받는 시스템에 맞춥니다.',
         path_h='중간 장비 없이<br><span class="b">PLC가 직접 보냅니다</span>',
         path_p='외부 서버로 데이터를 보낼 때는 보통 PLC와 서버 사이에 수집 PC나 게이트웨이를 둡니다. 클라우드링크는 그 역할을 PLC 안에서 처리해, 설치하고 관리할 장비를 줄입니다.',
-        case_h='KT 원격 데이터 수집에<br><span class="b">클라우드링크를 적용했습니다</span>',
-        case_tag='실제 적용 · KT', case_t='수집장비 없이 PLC 하나로<br>원격 서버까지 직접 연결',
+        case_h='원격 데이터 수집에<br><span class="b">클라우드링크를 적용했습니다</span>',
+        case_tag='실제 적용 사례', case_t='수집장비 없이 PLC 하나로<br>원격 서버까지 직접 연결',
         case_p='PLC가 기계 운전 데이터를 모으고, 클라우드링크가 HTTPS·MQTT로 원격 진단·서비스 서버에 바로 보냈습니다.',
         case=[('1<small>대</small>', '제어기', 'Schneider M262'), ('0<small>대</small>', '추가 수집장비', '게이트웨이·산업용 PC 없음'), ('5<small>종</small>', '설비 쪽 수집 방식', 'Modbus · EtherNet/IP · EtherCAT · 하드와이어 · Socket')],
         cmp_h='OPC UA·게이트웨이와<br><span class="b">무엇이 다른가요</span>',
@@ -124,7 +124,7 @@ TX = {
     ),
     'en': dict(
         h1='Straight from PLC to server:<br><span class="rl">DONG-IN ENSIS CloudLink</span>',
-        key=('Operating data as JSON or XML, sent over MQTT or HTTPS.', 'Deployed for remote data collection at KT.'),
+        key=('Operating data as JSON or XML, sent over MQTT or HTTPS.', 'Deployed at a customer site for remote data collection.'),
         cta='Ask about CloudLink →', tel='<a href="tel:+82518623668" class="btn btn-ghost">Call +82-51-862-3668</a>',
         what_h='What is<br><span class="b">CloudLink?</span>',
         what_p='DONG-IN ENSIS CloudLink is a communication program that runs inside the PLC controlling the equipment. It puts the operating data held by the PLC into an agreed format and sends it directly to your own server or the cloud. You do not need a separate collection gateway or industrial PC to reach the server.',
@@ -132,8 +132,8 @@ TX = {
         ex_t='Example of the data sent', ex_c='Shown to illustrate the structure. Field names and units are matched to the receiving system.',
         path_h='No device in between:<br><span class="b">the PLC sends directly</span>',
         path_p='To send data to an external server, a collection PC or gateway is usually placed between the PLC and the server. CloudLink does that job inside the PLC, leaving fewer devices to install and manage.',
-        case_h='CloudLink in the field:<br><span class="b">remote data collection at KT</span>',
-        case_tag='In the field · KT', case_t='One PLC, no collection device,<br>straight to the remote server',
+        case_h='CloudLink in the field:<br><span class="b">remote data collection</span>',
+        case_tag='In the field', case_t='One PLC, no collection device,<br>straight to the remote server',
         case_p='The PLC collected machine operating data, and CloudLink sent it over HTTPS and MQTT straight to a remote diagnostics and service server.',
         case=[('1', 'Controller', 'Schneider M262'), ('0', 'Extra collection devices', 'No gateway or industrial PC'), ('5', 'Equipment-side methods', 'Modbus · EtherNet/IP · EtherCAT · hard-wired · Socket')],
         cmp_h='How it differs from<br><span class="b">OPC UA and gateways</span>',

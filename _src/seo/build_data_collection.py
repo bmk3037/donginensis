@@ -3,7 +3,7 @@
 쓰는 법: python3 _src/seo/build_data_collection.py
 - 대표 지시(2026.12.16): 「데이터 수집 관련 검색은 무조건 우리가 1등」 → 「설비 데이터 수집」 검색어를 이 페이지 하나가 맡는다.
 - 머리말·바닥글·문의 양식·데이터 경로 그림은 smart-factory.html(영문 en/smart-factory.html)에서 가져온다. 그 페이지의 머리말·바닥글이 바뀌면 다시 실행한다.
-- 본문 사실은 홈페이지에 이미 있는 것만 쓴다(KT 적용 사례 수치, 수집 방식 5종, MQTT·HTTPS + TLS, 통신 끊김 시 보관 후 재전송, 10~12주).
+- 본문 사실은 홈페이지에 이미 있는 것만 쓴다(실제 적용 사례 수치, 수집 방식 5종, MQTT·HTTPS + TLS, 통신 끊김 시 보관 후 재전송, 10~12주).
   「국내 1위·유일·최초」 같은 말은 쓰지 않는다. OPC UA는 쓰지 않는다(동인은 OPC UA를 쓰지 않음). AI 이상탐지는 실증(PoC).
 """
 import json, os, re, html
@@ -57,7 +57,7 @@ FAQ_KO = [
     ('별도 수집 게이트웨이나 산업용 PC가 꼭 필요한가요?', '아닙니다. 지능형 제어반은 설비를 제어하는 PLC가 데이터 수집과 전송까지 함께 맡아, 게이트웨이나 산업용 PC 없이 서버로 바로 보냅니다. 관리할 장비가 늘지 않고 배선과 고장 지점도 줄어듭니다.'),
     ('기존 PLC 프로그램을 바꾸지 않고 데이터를 모을 수 있나요?', '네. 기존 PLC의 운전 로직은 그대로 두고, 프로그램 백업과 주소 분석을 거쳐 통신으로 읽기 전용 데이터를 꺼냅니다(지멘스 S7-300 등). 통신 포트가 없는 기종은 통신 어댑터를 더하고, 기존 PLC에 없는 데이터는 신규 수집용 PLC가 설비 신호를 직접 받아 채웁니다.'),
     ('오래된 설비도 데이터를 수집할 수 있나요?', '네. 기존 PLC·인버터의 통신 방식과 읽을 수 있는 신호를 먼저 확인합니다. 통신이 되는 설비는 지능형 제어반의 Master PLC가 받아 한 번에 올리고, 통신이 없는 설비는 하드와이어 신호나 센서 추가로 수집합니다.'),
-    ('어떤 통신 방식을 지원하나요?', '현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(KT 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.'),
+    ('어떤 통신 방식을 지원하나요?', '현장 설비와는 Modbus(TCP/RTU)·EtherNet/IP·EtherCAT·하드와이어·Socket 방식으로 데이터를 받습니다(실제 적용 사례 기준 5종). 서버로는 MQTT·HTTPS로 보내며 통신 구간은 TLS로 암호화합니다.'),
     ('통신이 끊기면 데이터가 사라지나요?', '아닙니다. 통신이 끊겨도 설비 제어는 현장 PLC가 계속하고, 끊긴 동안의 측정값은 제어반에 보관했다가 연결이 복구되면 자동으로 다시 보냅니다.'),
     ('수집한 데이터를 MES·ERP로 보낼 수 있나요?', '네. 모은 데이터를 표준 구조로 정리해 DataHub(클라우드 또는 고객사 서버)에 저장하고, API(REST·WebSocket)로 MES·ERP·AI 분석·디지털트윈에 보냅니다. MES·AI 기업과 함께할 때는 현장 설비 연동(OT) 구간을 맡습니다.'),
     ('외부 클라우드를 쓸 수 없는 공장도 되나요?', '네. 온프레미스형으로 고객사 서버나 사내망에 설치해 외부 인터넷 없이 운영할 수 있습니다. 클라우드형도 LTE로 사내망과 분리해 연결할 수 있습니다. <a href="cloudlink.html">내부 서버만 쓸 때 OPC UA와 비교 →</a>'),
@@ -74,7 +74,7 @@ FAQ_EN = [
     ('Do we need a separate data collection gateway or industrial PC?', 'No. In the Intelligent Control Panel the PLC that controls the equipment also collects and transmits the data, sending it straight to the server without a gateway or industrial PC. There are no extra devices to manage, and fewer wiring and failure points.'),
     ('Can data be collected without changing the existing PLC program?', 'Yes. The existing PLC logic stays as it is. After backing up the program and analyzing the addresses, we extract read-only data over communication (Siemens S7-300 and others). Models without a communication port get an added adapter, and data the existing PLC does not have is filled in by a new data-collection PLC that takes equipment signals directly.'),
     ('Can we collect data from older equipment?', 'Yes. We first check the protocols and readable signals of the existing PLCs and drives. Equipment that can communicate is read by the panel’s master PLC and sent in one stream; equipment without communication is collected through hard-wired signals or added sensors.'),
-    ('Which protocols are supported?', 'On the equipment side we read data over Modbus (TCP/RTU), EtherNet/IP, EtherCAT, hard-wired signals and Socket (five methods in our KT deployment). To the server we send over MQTT and HTTPS, with TLS encryption on the link.'),
+    ('Which protocols are supported?', 'On the equipment side we read data over Modbus (TCP/RTU), EtherNet/IP, EtherCAT, hard-wired signals and Socket (five methods in our field deployment). To the server we send over MQTT and HTTPS, with TLS encryption on the link.'),
     ('Is data lost if the connection drops?', 'No. The site PLC keeps controlling the equipment, and readings taken while offline are stored in the panel and resent automatically when the connection returns.'),
     ('Can collected data go to our MES or ERP?', 'Yes. Collected data is organized into a standard structure and stored in the DataHub (cloud or your own server), then delivered through an API (REST and WebSocket) to MES, ERP, AI analytics and digital twins. When working with MES and AI companies, we handle the field (OT) side.'),
     ('What if our plant cannot use an external cloud?', 'The on-premises option installs on your own server or internal network and runs without an internet connection. The cloud option can also connect over LTE, separate from your plant network. <a href="cloudlink.html">OPC UA compared for in-house servers →</a>'),
@@ -144,7 +144,7 @@ BODY_KO = '''<section class="sub-hero">
       <div class="kicker">Why DONG-IN ENSIS</div>
       <h2 class="h2">제어반 회사가 하는<br><span class="b">설비 데이터 수집</span></h2>
     </div>
-    <div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)"><div class="why-num"><b>5</b><span>수집 방식 · KT 적용 사례</span></div><div class="why-num"><b>0</b><span>추가 수집 장비 · 게이트웨이·PC 없이</span></div><div class="why-num"><b>10~12</b><span>표준 구축 기간(주) · 현장 조건에 따라 다름</span></div></div>
+    <div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)"><div class="why-num"><b>5</b><span>수집 방식 · 실제 적용 사례</span></div><div class="why-num"><b>0</b><span>추가 수집 장비 · 게이트웨이·PC 없이</span></div><div class="why-num"><b>10~12</b><span>표준 구축 기간(주) · 현장 조건에 따라 다름</span></div></div>
     %%CARDS%%
   </div>
 </section>
@@ -156,7 +156,7 @@ BODY_KO = '''<section class="sub-hero">
       <h2 class="h2">수집장비 없이 PLC 하나로<br><span class="b">원격 데이터 수집</span></h2>
     </div>
     <div class="proof rv">
-      <div class="proof-l"><span class="tag">실제 적용 · KT</span><b>원격 데이터 수집,<br>PLC에서 클라우드까지 직접 연결</b><p>수집장비 없이 PLC 하나로 기계 운전 데이터를 모아, 동인엔시스 클라우드링크로 원격 진단·서비스 서버에 바로 보냈습니다(HTTPS·MQTT).</p></div>
+      <div class="proof-l"><span class="tag">실제 적용 사례</span><b>원격 데이터 수집,<br>PLC에서 클라우드까지 직접 연결</b><p>수집장비 없이 PLC 하나로 기계 운전 데이터를 모아, 동인엔시스 클라우드링크로 원격 진단·서비스 서버에 바로 보냈습니다(HTTPS·MQTT).</p></div>
       <ul class="proof-r">
         <li><b>5<small>종</small></b><span>수집 방식</span><em>Modbus · EtherNet/IP · EtherCAT · 하드와이어 · Socket</em></li>
         <li><b>1<small>대</small></b><span>제어기</span><em>Schneider M262</em></li>
@@ -251,7 +251,7 @@ BODY_EN = '''<section class="sub-hero">
       <div class="kicker">Why DONG-IN ENSIS</div>
       <h2 class="h2">Equipment data collection<br><span class="b">by a control panel maker</span></h2>
     </div>
-    <div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)"><div class="why-num"><b>5</b><span>Collection methods · KT case</span></div><div class="why-num"><b>0</b><span>Extra devices · no gateway or PC</span></div><div class="why-num"><b>10–12</b><span>Standard schedule (weeks) · depends on site conditions</span></div></div>
+    <div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)"><div class="why-num"><b>5</b><span>Collection methods · field case</span></div><div class="why-num"><b>0</b><span>Extra devices · no gateway or PC</span></div><div class="why-num"><b>10–12</b><span>Standard schedule (weeks) · depends on site conditions</span></div></div>
     %%CARDS%%
   </div>
 </section>
@@ -263,7 +263,7 @@ BODY_EN = '''<section class="sub-hero">
       <h2 class="h2">Remote data collection<br><span class="b">with one PLC, no gateway</span></h2>
     </div>
     <div class="proof rv">
-      <div class="proof-l"><span class="tag">In use · KT</span><b>Remote data collection,<br>straight from PLC to cloud</b><p>In a KT project, one PLC collected machine operating data without a separate collection device and DONG-IN ENSIS CloudLink sent it over HTTPS and MQTT to a remote diagnostics and service server.</p></div>
+      <div class="proof-l"><span class="tag">In use</span><b>Remote data collection,<br>straight from PLC to cloud</b><p>In a customer project, one PLC collected machine operating data without a separate collection device and DONG-IN ENSIS CloudLink sent it over HTTPS and MQTT to a remote diagnostics and service server.</p></div>
       <ul class="proof-r">
         <li><b>5</b><span>Collection methods</span><em>Modbus · EtherNet/IP · EtherCAT · hard-wired · Socket</em></li>
         <li><b>1</b><span>Controller</span><em>Schneider M262</em></li>
