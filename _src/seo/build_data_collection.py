@@ -297,6 +297,7 @@ BODY_EN = '''<section class="sub-hero">
 
 
 CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 설비를 <em>제어하는 PLC가 데이터까지 직접 서버로 보냅니다.</em> 설비에 내린 지령과 그 결과(측정값·상태·알람)가 같은 시각에 함께 기록되어, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.</p>
+    %%VDIFF%%
     %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="설비 데이터 수집 방법 비교" tabindex="0"><table>
       <thead><tr><th>구분</th><th>① 센서를 따로 붙여 수집</th><th>② Edge 게이트웨이</th><th>③ 지능형 제어반</th></tr></thead>
@@ -312,6 +313,7 @@ CMP_KO = """<p class="dc-key rv"><b>가장 큰 차이</b>지능형 제어반은 
       <li class="me"><b>③ 지능형 제어반</b><span>아는 것: 값 + 지령·상태·알람</span><span>추가 장비: 없음</span><span>이럴 때: 제어반 신설·교체, AI까지 쓸 때</span></li>
     </ul>"""
 CMP_EN = """<p class="dc-key rv"><b>The key difference</b>In the Intelligent Control Panel, <em>the PLC that controls the equipment sends the data straight to the server.</em> Commands given to the equipment and their results (readings, status, alarms) are recorded at the same moment, so you can see why a value came out the way it did.</p>
+    %%VDIFF%%
     %%DCFLOW%%
     <div class="dc-cmp rv" role="region" aria-label="Comparison of equipment data collection methods" tabindex="0"><table>
       <thead><tr><th></th><th>① Add-on sensors</th><th>② Edge gateway</th><th>③ Intelligent Control Panel</th></tr></thead>
@@ -425,10 +427,12 @@ def build(L, body, faq):
     sys.path.insert(0, f'{ROOT}/_src/diagrams')
     from fig_dc_cards import cards
     from fig_dc_compare import figure as dc_flow
+    sys.path.insert(0, f'{ROOT}/_src/video')
+    from diff_video import block as vdiff  # 「무엇이 다른가」 95초 영상 칸
     from PIL import Image
     w1, h1 = Image.open(f'{ROOT}/img/apps/mfg-vibration.jpg').size
     body = (body.replace('%%PAIN%%', pain_html).replace('%%CMP%%', CMP_KO if ko else CMP_EN).replace('%%PROC%%', proc_html)
-            .replace('%%CARDS%%', cards('ko' if ko else 'en')).replace('%%DCFLOW%%', dc_flow('ko' if ko else 'en')).replace('%%W1%%', str(w1)).replace('%%H1%%', str(h1)))
+            .replace('%%CARDS%%', cards('ko' if ko else 'en')).replace('%%DCFLOW%%', dc_flow('ko' if ko else 'en')).replace('%%VDIFF%%', vdiff('ko' if ko else 'en')).replace('%%W1%%', str(w1)).replace('%%H1%%', str(h1)))
     page = top + body.replace('%%FIG%%', '  ' + fig).replace('%%FAQ%%', faq_html) + bottom
     open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
     print('->', L['out'], len(page))

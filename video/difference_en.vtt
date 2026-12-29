@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:02.160 --> 00:00:05.930
+2:14 a.m. The motor current suddenly jumped.
+
+00:00:06.540 --> 00:00:09.080
+Is it a fault, or is it normal?
+
+00:00:09.190 --> 00:00:12.820
+The value alone cannot tell you.
+It carries no reason for the rise.
+
+00:00:13.690 --> 00:00:15.974
+This is how data collection has worked until now.
+
+00:00:15.974 --> 00:00:19.080
+One more PC is placed beside the control panel,
+just to collect data.
+
+00:00:19.440 --> 00:00:23.650
+At set intervals, this PC asks for values
+and passes them on to the server.
+
+00:00:23.980 --> 00:00:28.280
+An alarm that appears and clears between requests
+can be missed.
+
+00:00:28.590 --> 00:00:31.810
+And the server keeps only the values that were read.
+
+00:00:32.190 --> 00:00:35.410
+But one device already knows the reason.
+
+00:00:35.530 --> 00:00:38.640
+The PLC in the control panel,
+which gives the motor its commands.
+
+00:00:39.090 --> 00:00:43.210
+So DONG-IN ENSIS made the PLC
+send its data straight to the server.
+
+00:00:43.670 --> 00:00:47.080
+The Intelligent Control Panel.
+No extra collection PC is needed.
+
+00:00:47.540 --> 00:00:51.250
+The command given and the result returned
+are kept as a pair, at the same moment.
+
+00:00:53.340 --> 00:00:57.216
+2:14 a.m., once more.
+There was a command to raise the speed.
+
+00:00:57.216 --> 00:00:59.290
+So the higher current is normal.
+
+00:01:00.050 --> 00:01:03.270
+But this time the command is unchanged,
+and only the current went up.
+
+00:01:03.550 --> 00:01:06.440
+That is an abnormal sign.
+The person in charge is alerted right away.
+
+00:01:07.740 --> 00:01:10.160
+If the connection drops, the panel stores the data
+
+00:01:11.130 --> 00:01:13.130
+and sends all of it once the link is back.
+
+00:01:14.350 --> 00:01:18.530
+Data sent once reaches the monitoring screen
+and the MES together.
+
+00:01:19.990 --> 00:01:23.690
+Nothing was added.
+The control panel itself has changed.
+
+00:01:28.170 --> 00:01:30.684
+Control the equipment, connect the data.
+
+00:01:30.684 --> 00:01:32.820
+DONG-IN ENSIS, Intelligent Control Panel.
