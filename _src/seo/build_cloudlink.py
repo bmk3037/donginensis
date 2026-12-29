@@ -271,3 +271,4 @@ if __name__ == '__main__':
         open(f'{ROOT}/{L["out"]}', 'w', encoding='utf-8').write(page)
         print('->', L['out'], len(page))
     subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)
+    subprocess.run([sys.executable, f'{ROOT}/_src/diagrams/explain_figs.py'], check=True)   # 이해 돕는 그림 칸 다시 넣기
