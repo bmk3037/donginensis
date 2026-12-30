@@ -44,47 +44,86 @@ CSS = ('<style>.exf{position:relative;margin:32px 0 0;background:#fff;border:1px
 
 # ---- 표·칸·도식 대신 넣는 그림(대표 요청 2026.12.30) ----
 # old: 그 자리에 있던 것(처음 한 번, 또는 페이지 생성기를 다시 돌린 뒤에 찾아 바꾼다). cards = 그림 카드 3개, cols = 그림 1장 + 아래 설명
+# 글은 바꾸기 전 표·칸·도식에 있던 설명을 그대로 옮긴 것이다(대표 요청 2026.12.30: 「그림에 기존 설명은 그대로 붙이는 게 낫다」). 줄여 쓰지 않는다.
+# cards 글: (작은 이름, 제목, 설명 또는 [(항목, 내용)…], 그림 설명) · img 글: (제목, 그림 설명, [(이름, 설명, [항목…])…], 덧붙임)
 SWAPS = {
     'problem': dict(page='index.html', old=['<div class="prob-grid">'], cards=['problem-1', 'problem-2', 'problem-3'],
-        ko=[('새벽에 멈췄는데, 이유를 모릅니다', '고장 난 뒤에야 달려갑니다.', '', '밤에 멈춘 펌프를 손전등으로 살펴보는 작업자'),
-            ('숙련자가 떠나면 노하우도 떠납니다', '감과 경험은 적혀 있지 않습니다.', '', '짐을 들고 떠나는 숙련자와 빈 공책을 든 젊은 작업자'),
-            ('모터가 뜨거워져도 모릅니다', '기록이 없어 미리 막기 어렵습니다.', '', '빨갛게 달아오른 모터를 모르고 지나치는 작업자')],
-        en=[('It stopped at night. Nobody knows why.', 'We only rush in after it breaks.', '', 'A worker checks a stopped pump at night with a flashlight'),
-            ('The expert leaves. So does the know-how.', 'Experience was never written down.', '', 'A skilled worker leaves with a box while a young worker holds an empty notebook'),
-            ('The motor overheats unnoticed.', 'With no records, it is hard to prevent.', '', 'A worker walks past a red-hot motor without noticing')]),
+        ko=[('ISSUE 01', '새벽에 멈춘 설비,<br>원인은 아무도 모릅니다', '고장이 난 뒤에야 출동하고, 정지 시간만큼 생산 손실이 쌓입니다.', '밤에 멈춘 펌프를 손전등으로 살펴보는 작업자'),
+            ('ISSUE 02', '숙련자가 떠나면<br>설비 노하우도 사라집니다', '소리와 감으로 판단하던 경험은 기록으로 남지 않습니다.', '짐을 들고 떠나는 숙련자와 빈 공책을 든 젊은 작업자'),
+            ('ISSUE 03', '과열·과부하 징후가<br>기록되지 않습니다', '온도·전류·진동의 변화를 추적할 이력이 없어 예방이 어렵습니다.', '빨갛게 달아오른 모터를 모르고 지나치는 작업자')],
+        en=[('ISSUE 01', 'Equipment stops at dawn,<br>and no one knows why', 'Crews respond only after a failure, and lost production grows with every hour of downtime.', 'A worker checks a stopped pump at night with a flashlight'),
+            ('ISSUE 02', 'When experts retire,<br>their know-how leaves too', 'Judgment based on sound and experience is never recorded.', 'A skilled worker leaves with a box while a young worker holds an empty notebook'),
+            ('ISSUE 03', 'Signs of overheating and overload<br>go unrecorded', 'Without a history of temperature, current and vibration, prevention is difficult.', 'A worker walks past a red-hot motor without noticing')]),
     'ways': dict(page='cloudlink.html', old=['<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['ways-1', 'ways-2', 'ways-3'], me=True,
-        ko=[('각자 와서 묻습니다', '받을 곳마다 PLC에 접속합니다.', ('OPC UA로 수집', '사내 SCADA가 여러 장비를 읽을 때'), '여러 사람이 줄을 서서 제어반에 차례로 묻는 모습'),
-            ('심부름꾼이 전해 줍니다', '중간 장비가 읽어서 나눠 줍니다.', ('게이트웨이·엣지 PC', '기존 PLC를 그대로 두고 모을 때'), '한 사람이 제어반에서 상자를 받아 사람들에게 전하는 모습'),
-            ('한 번 말하면 모두 듣습니다', 'PLC가 바로 보냅니다. 중간 장비가 없습니다.', ('클라우드링크', '제어반을 새로 만들거나 바꿀 때'), '제어반에 이어진 확성기 소리를 여러 사람이 함께 듣는 모습')],
-        en=[('Everyone comes and asks', 'Each system connects to the PLC.', ('OPC UA', 'In-house SCADA reads many devices'), 'People queue to ask the control panel one by one'),
-            ('A messenger passes it on', 'A device in between reads and forwards.', ('Gateway or edge PC', 'You keep the existing PLCs'), 'One person carries a box from the panel to others'),
-            ('Said once, everyone hears', 'The PLC sends it directly. No device in between.', ('CloudLink', 'You build or replace the panel'), 'Several people listen together to a megaphone wired to the panel')]),
+        ko=[('OPC UA로 수집', '각자 와서 묻습니다', [('데이터 흐름', '수집 프로그램이 접속해 읽음'), ('중간 장비', '외부 서버로 보낼 때 수집 PC를 두는 경우가 많음'), ('받을 시스템이 늘 때', '시스템마다 PLC에 접속'), ('데이터 형식', 'OPC UA 규격'), ('이럴 때 맞음', '사내 SCADA가 여러 장비를 같은 규격으로 읽을 때')], '여러 사람이 줄을 서서 제어반에 차례로 묻는 모습'),
+            ('게이트웨이·엣지 PC', '심부름꾼이 전해 줍니다', [('데이터 흐름', '게이트웨이가 읽어서 전달'), ('중간 장비', '게이트웨이 또는 산업용 PC'), ('받을 시스템이 늘 때', '게이트웨이가 나눠 줌'), ('데이터 형식', '제품마다 다름'), ('이럴 때 맞음', '기존 PLC 여러 대를 그대로 두고 모을 때')], '한 사람이 제어반에서 상자를 받아 사람들에게 전하는 모습'),
+            ('클라우드링크', '한 번 말하면 모두 듣습니다', [('데이터 흐름', 'PLC가 직접 전송'), ('중간 장비', '없음'), ('받을 시스템이 늘 때', 'PLC는 한 번만 보내고 브로커가 나눠 줌(MQTT)'), ('데이터 형식', 'JSON · XML'), ('이럴 때 맞음', '제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때')], '제어반에 이어진 확성기 소리를 여러 사람이 함께 듣는 모습')],
+        en=[('Collecting over OPC UA', 'Everyone comes and asks', [('Data flow', 'A collection program connects and reads'), ('Device in between', 'Often a collection PC when sending to an external server'), ('When systems are added', 'Each system connects to the PLC'), ('Data format', 'OPC UA specification'), ('Best for', 'In-house SCADA reading many devices in one standard')], 'People queue to ask the control panel one by one'),
+            ('Gateway or edge PC', 'A messenger passes it on', [('Data flow', 'The gateway reads and forwards'), ('Device in between', 'Gateway or industrial PC'), ('When systems are added', 'The gateway passes data on'), ('Data format', 'Varies by product'), ('Best for', 'Collecting from several existing PLCs left as they are')], 'One person carries a box from the panel to others'),
+            ('CloudLink', 'Said once, everyone hears', [('Data flow', 'The PLC sends directly'), ('Device in between', 'None'), ('When systems are added', 'The PLC sends once and a broker passes it on (MQTT)'), ('Data format', 'JSON or XML'), ('Best for', 'New or replacement panels sending straight to a server')], 'Several people listen together to a megaphone wired to the panel')]),
     'know': dict(page='equipment-data-collection.html', old=['<div class="sfig rv" id="dcflow">', '<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['know-1', 'know-2', 'know-3'], me=True,
-        ko=[('겉에서 재기만 합니다', '숫자만 압니다.', ('센서를 따로 붙일 때', '몇 대만 빨리 시험할 때'), '작업자가 모터 겉에 측정기를 대고 고개를 갸웃하는 모습'),
-            ('전해 듣습니다', '들은 값만 압니다.', ('Edge 게이트웨이', '기존 제어반을 그대로 둘 때'), '동료가 전화로 불러 주는 값을 받아 적는 모습'),
-            ('시키고, 결과도 적습니다', '값이 왜 바뀌었는지 압니다.', ('지능형 제어반', '제어반 신설·교체, AI까지 쓸 때'), '제어반 단추를 누르면서 공책에 결과를 적는 모습')],
-        en=[('Only measures from outside', 'Knows the number only.', ('Add-on sensors', 'A quick test on a few machines'), 'A worker holds a meter to a motor, unsure what it means'),
-            ('Only hears about it', 'Knows only what it is told.', ('Edge gateway', 'You keep the existing panel'), 'A colleague reads a value over the phone and it is written down'),
-            ('Gives the order, writes the result', 'Knows why the value changed.', ('Intelligent Control Panel', 'New or replaced panel, and AI'), 'An operator presses a panel button and records the result')]),
-    'gate': dict(page='manufacturing.html', old=['<div class="sfig rv">'], after='id="security"', cols='1.35fr 1fr 1fr', img=[('gate', 'G/one-way-gate.png', 130, 880)],
-        ko=('데이터는 나가고, 조작은 못 들어옵니다', '벽 구멍으로 데이터 상자는 나가고, 자물쇠 달린 문 앞에서 바깥 사람은 막힌 그림', [('현장 제어반', '직접 판단하고 움직입니다'), ('잠긴 문', '밖에서 설비를 직접 못 움직입니다'), ('서버', '암호로 잠근 데이터만 받습니다')]),
-        en=('Data goes out. Control stays in.', 'Data boxes leave through a hole in the wall while a person outside is stopped at a locked door', [('Panel on site', 'Decides and controls'), ('Locked door', 'No direct control from outside'), ('Server', 'Receives encrypted data only')])),
-    'steps': dict(page='manufacturing.html', old=['<div class="opt-stack rv">'], cols='1fr 1fr 1fr', w=700, img=[('steps', 'E/steps-service.png', 40, 960)],
-        ko=('제어반부터. 나머지는 필요할 때', '계단 세 칸에 제어반, 화면, 점검하는 사람이 차례로 놓인 그림', [('제어반', '1~2대부터 시작합니다'), ('화면 · 알람', '사무실과 휴대폰에서 봅니다'), ('유지관리', '함께 점검합니다')]),
-        en=('Start with the panel. Add the rest when you need it.', 'Three steps with a control panel, a screen and a service engineer', [('Panel', 'Start with 1–2 machines'), ('Screen · alarms', 'See it at the office or on your phone'), ('Care', 'We check it with you')])),
-    'ship': dict(page='integrated-control-system.html', old=['<div class="sfig rv">'], cols='1.5fr 1fr 1fr', img=[('ship', 'F/hybrid-ship.png', 120, 880)],
-        ko=('엔진·모터·배터리를 제어반 하나로', '반으로 자른 배 안에서 엔진, 모터, 배터리가 제어반 하나에 이어진 그림', [('엔진 · 모터', '배를 움직입니다'), ('통합제어반', '상황에 맞게 바꿔 씁니다'), ('배터리', '전기를 담아 둡니다')]),
-        en=('Engine, motor and battery on one panel', 'A ship cut open: engine, motor and battery all wired to one control panel', [('Engine · motor', 'Move the ship'), ('Integrated panel', 'Switches between them'), ('Battery', 'Stores the power')])),
+        ko=[('① 센서를 따로 붙여 수집', '겉에서 재기만 합니다', [('아는 것', '센서 값만'), ('보내는 방식', '센서가 수신기로 보냄'), ('추가 장비', '센서·수신기'), ('불편', '값이 대부분 업체 플랫폼에 따로 쌓여 MES로 다시 옮겨야 함<br>지령을 몰라 이상인지 부하 탓인지 구분 어려움'), ('이럴 때 맞음', '몇 대만 빨리 시험할 때')], '작업자가 모터 겉에 측정기를 대고 고개를 갸웃하는 모습'),
+            ('② Edge 게이트웨이', '전해 듣습니다', [('아는 것', '읽어 온 값만'), ('보내는 방식', '게이트웨이가 읽어 감(대부분)'), ('추가 장비', '게이트웨이 PC'), ('불편', '남이 짠 PLC 주소를 찾아 하나씩 연결<br>읽는 주기 사이 짧은 알람은 놓칠 수 있음<br>게이트웨이 PC 장애·보안 관리'), ('이럴 때 맞음', '기존 제어반을 그대로 둘 때')], '동료가 전화로 불러 주는 값을 받아 적는 모습'),
+            ('③ 지능형 제어반', '시키고, 결과도 적습니다', [('아는 것', '값 + 지령·상태·알람'), ('보내는 방식', '제어하는 PLC가 직접 보냄(MQTT·HTTPS)'), ('추가 장비', '없음'), ('장점', '지령과 결과가 같은 시각에 함께 기록<br>게이트웨이·수신기 없음<br>제어반 하나로 관리'), ('이럴 때 맞음', '제어반 신설·교체, AI까지 쓸 때')], '제어반 단추를 누르면서 공책에 결과를 적는 모습')],
+        en=[('① Add-on sensors', 'Only measures from outside', [('Knows', 'Sensor values only'), ('Sends', 'Sensor → its receiver'), ('Extra devices', 'Sensors, receiver'), ('Cons', 'Data mostly stays on a vendor platform and needs a second hop to the MES<br>Faults look like load changes'), ('Best for', 'A quick trial on a few machines')], 'A worker holds a meter to a motor, unsure what it means'),
+            ('② Edge gateway', 'Only hears about it', [('Knows', 'Values it reads only'), ('Sends', 'Gateway polls the PLC (usually)'), ('Extra devices', 'Gateway PC'), ('Cons', 'PLC addresses mapped one by one<br>Short alarms between polls can be missed<br>Gateway PC upkeep and security'), ('Best for', 'Keeping the existing panel as is')], 'A colleague reads a value over the phone and it is written down'),
+            ('③ Intelligent Control Panel', 'Gives the order, writes the result', [('Knows', 'Values + commands, status, alarms'), ('Sends', 'The PLC pushes directly (MQTT·HTTPS)'), ('Extra devices', 'None'), ('Pros', 'Commands and results logged at the same moment<br>No gateway or receiver<br>One panel to manage'), ('Best for', 'New or replacement panels, using data for AI')], 'An operator presses a panel button and records the result')]),
+    'gate': dict(page='manufacturing.html', old=['<div class="sfig rv">'], after='id="security"', cols='1fr 1fr 1fr', img=[('gate', 'G/one-way-gate.png', 130, 880)],
+        ko=('데이터는 나가고, 조작은 못 들어옵니다', '벽 구멍으로 데이터 상자는 나가고, 자물쇠 달린 문 앞에서 바깥 사람은 막힌 그림',
+            [('고객 현장 · 지능형 제어반', 'PLC 제어 · 데이터 수집', ['<i>01</i>인터록 · 최종 제어는 현장 PLC가 보유']),
+             ('나가는 길', 'MQTT · HTTPS', ['<i>02</i>TLS 암호화 전송', '클라우드형도 LTE로 사내망과 분리 가능', '서버는 설비를 직접 제어하지 않음']),
+             ('클라우드 또는 고객사 서버', 'DataHub 저장 · 관리', ['<i>03</i>온프레미스형은 외부 인터넷 없이 운영', '<i>04</i>대시보드 · API(고객 · 파트너 시스템)는 계정 · 권한별 접속'])]),
+        en=('Data goes out. Control stays in.', 'Data boxes leave through a hole in the wall while a person outside is stopped at a locked door',
+            [('Customer site · Intelligent Control Panel', 'PLC control · data', ['<i>01</i>Interlocks and final control stay with the site PLC']),
+             ('The way out', 'MQTT · HTTPS', ['<i>02</i>TLS encrypted', 'Cloud option can use LTE, separate from plant network', 'The server never controls machines']),
+             ('Cloud or your own server', 'DataHub storage · management', ['<i>03</i>On-premise option runs with no internet', '<i>04</i>Dashboard · API (customer · partner) with per-account access'])])),
+    'steps': dict(page='manufacturing.html', old=['<div class="opt-stack rv">'], cols='1fr 1fr 1fr', w=880, img=[('steps', 'E/steps-service.png', 40, 960)],
+        ko=('제어반부터. 나머지는 필요할 때', '계단 세 칸에 제어반, 화면, 점검하는 사람이 차례로 놓인 그림',
+            [('제어반 구축 <em>여기서 시작</em>', '설비를 제어하면서 데이터를 모으는 제어반을 설치합니다.', ['신규 설치·교체', 'PLC·시운전', '1~2대부터']),
+             ('데이터 서비스 <em>필요하면 추가</em>', '모은 데이터를 저장하고 화면과 알람으로 보여 드립니다.', ['대시보드', '이상 징후 알람', 'MES 연동(API)']),
+             ('유지관리 <em>필요하면 추가</em>', '도입 후에도 설비 상태와 알람 기준을 함께 관리합니다.', ['원격 상태 확인', '정기 점검', '현장 대응'])]),
+        en=('Start with the panel. Add the rest when you need it.', 'Three steps with a control panel, a screen and a service engineer',
+            [('Panel build <em>Start here</em>', 'We install a panel that controls your machines and collects their data.', ['New or replacement', 'PLC · commissioning', 'From 1–2 machines']),
+             ('Data services <em>Add if needed</em>', 'Collected data is stored and shown as dashboards and alarms.', ['Dashboard', 'Early-warning alarms', 'MES link (API)']),
+             ('Maintenance <em>Add if needed</em>', 'After installation, we keep managing status and alarm settings with you.', ['Remote checks', 'Regular inspection', 'On-site support'])])),
+    'pack': dict(page='smart-factory.html', old=['<div class="pkg-fig"'], cols='1fr 1fr 1fr', w=880, solo=True, img=[('pack', 'E/steps-factory.png', 180, 960)],   # solo: 옆에 있던 연출 사진을 빼고 한 줄로 넓게(그림과 사진이 어울리지 않음)
+        ko=('필요한 만큼 단계적으로', '계단 세 칸에 제어반, 서버와 화면, AI를 뜻하는 두뇌가 차례로 놓인 그림',
+            [('Basic', '처음 도입하는 기업', ['설비 데이터 수집', '모니터링 · 알람']), ('Standard', 'MES·ERP 연계 기업', ['데이터 표준화', 'DataHub · API', 'MES · ERP 연계']),
+             ('AI Advanced', '제조 AI 활용 기업', ['AI 이상감지 <em>실증(PoC) 중</em>', '디지털트윈 연계'])]),
+        en=('Grow one step at a time', 'Three steps with a control panel, a server with screens, and a brain for AI',
+            [('Basic', 'First smart factory', ['Equipment data', 'Monitoring · alarms']), ('Standard', 'Need MES/ERP links', ['Data standards', 'DataHub · API', 'MES · ERP link']),
+             ('AI Advanced', 'Using manufacturing AI', ['AI anomaly detection <em>In pilot (PoC)</em>', 'Digital twin link'])])),
+    'ship': dict(page='integrated-control-system.html', old=['<div class="sfig rv">'], cols='1.1fr 1.2fr 1fr', img=[('ship', 'F/hybrid-ship.png', 120, 880)],
+        ko=('여러 동력원을 하나의 제어로 — 하이브리드 추진 선박', '반으로 자른 배 안에서 엔진, 모터, 배터리가 제어반 하나에 이어진 그림',
+            [('엔진 · 모터', '', ['디젤엔진: 발전 · 추진', '전기모터: 추진', '상황에 맞는 동력원으로 운항']), ('통합제어반', '하나의 제어로 묶음', ['운항 상황에 따라 동력원 전환', '감시 화면: 추진·전력 상태를 한 화면에']), ('배터리', '', ['충전 · 방전'])],
+            ('같은 통합 제어 방식으로', [('LNG 연료가스', 'FGSS·BOG 압축기'), ('수소추진선박', '연료전지·수소탱크'), ('산업 플랜트', '생산라인 전체')])),
+        en=('Many power sources, one control — hybrid propulsion vessels', 'A ship cut open: engine, motor and battery all wired to one control panel',
+            [('Engine · motor', '', ['Diesel engine: power · propulsion', 'Electric motor: propulsion', 'Runs on the right power source']), ('Integrated panel', 'One control for all', ['Switches power source by voyage', 'Monitoring: propulsion and power on one screen']), ('Battery', '', ['Charge · discharge'])],
+            ('Same integrated control for', [('LNG fuel gas', 'FGSS · BOG compressor'), ('Hydrogen vessels', 'Fuel cell · H2 tank'), ('Industrial plants', 'Whole lines')]))),
 }
 CARDS = {'problem-1': 'A/night-stop.png', 'problem-2': 'A/expert-leaves.png', 'problem-3': 'A/hot-motor.png', 'ways-1': 'B/ask-each.png', 'ways-2': 'B/messenger.png', 'ways-3': 'B/speak-once.png',
          'know-1': 'C/outside-only.png', 'know-2': 'C/hears-it.png', 'know-3': 'C/orders-and-records.png'}
 CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 0;padding:0;list-style:none}.ex3 li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ex3 li.me{outline:2px solid #1857A5;outline-offset:-1px}'
     '.ex3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.ex3 div{padding:18px 22px 22px}.ex3 b{display:block;margin:0 0 4px;font-size:15px;font-weight:700;color:#1857A5}.ex3 h3{margin:0;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#0A2A55}'
-    '.ex3 p{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--ink)}.ex3 p.w{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--sub)}.ex3 p.w i{font-style:normal;font-weight:700;color:#0A2A55;margin-right:8px}.ex3-n{margin:12px 0 0;font-size:13px;color:var(--sub)}'
-    '.exf.sm .exf-n{position:static;padding:0 16px 12px;text-align:center}.exf.sm .exf-c{padding-bottom:6px}.exf.sm .exf-c div{padding:0 8px}.exf.sm dt{font-size:15.5px}.exf.sm dd{font-size:14px}'
-    '@media (max-width:900px){.ex3{grid-template-columns:1fr;gap:14px;margin-top:28px}.ex3 div{padding:14px 18px 16px}.ex3 h3{font-size:18px}.ex3 p{margin-top:4px;font-size:15px}.ex3 p.w{margin-top:10px;padding-top:10px}}'
-    '@media (min-width:641px) and (max-width:900px){.ex3 li{display:grid;grid-template-columns:42% 1fr;align-items:center}}</style>')
-WHEN = dict(ko='이럴 때', en='Best for')
+    '.ex3 p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--ink)}.ex3-n{margin:12px 0 0;font-size:13px;color:var(--sub)}'
+    # 항목 줄: 세 카드의 같은 항목이 같은 높이에 오게 한다(subgrid, 모르는 브라우저에서는 그냥 차례로 놓인다)
+    '.ex3 .r{padding:11px 22px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink)}.ex3 .r i{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:#1857A5}.ex3 .r:last-child{padding-bottom:20px}'
+    '@supports (grid-template-rows:subgrid){@media (min-width:901px){.ex3.rw{row-gap:0}.ex3.rw li{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}}}'
+    '@media (max-width:900px){.ex3{grid-template-columns:1fr;gap:14px;margin-top:28px}.ex3 div{padding:14px 18px 16px}.ex3 h3{font-size:18px}.ex3 p{margin-top:6px;font-size:15px}.ex3 .r{display:grid;grid-template-columns:92px 1fr;gap:0 12px;padding:9px 18px;font-size:15px}.ex3 .r i{padding-top:1px;text-wrap:balance}.ex3 .r:last-child{padding-bottom:16px}}'
+    '@media (min-width:641px) and (max-width:900px){.ex3:not(.rw) li{display:grid;grid-template-columns:42% 1fr;align-items:center}.ex3.rw li{display:grid;grid-template-columns:42% 1fr;background:linear-gradient(90deg,#EEF2F7 42%,#fff 42%)}.ex3.rw img{grid-row:1/8;align-self:center}.ex3.rw li>div{grid-column:2}}'
+    # 그림 1장 아래 원래 설명을 항목까지 붙일 때
+    '.exf.rx .exf-c{padding:24px 0 26px}.exf.rx .exf-c div{text-align:left}.exf.rx dd{color:var(--ink)}.exf.rx dd.s{color:var(--sub)}.exf.rx ul{margin:10px 0 0;padding:0;list-style:none}.exf.rx li{position:relative;margin:6px 0 0;padding-left:24px;font-size:15.5px;line-height:1.55}'
+    '.exf.rx li:before{content:"";position:absolute;left:5px;top:.32em;width:5px;height:10px;border:solid #1857A5;border-width:0 2px 2px 0;transform:rotate(45deg)}.exf.rx li.n{padding-left:34px}.exf.rx li.n:before{display:none}.exf.rx li i{position:absolute;left:0;top:.22em;font-style:normal;font-size:12px;line-height:1.5;font-weight:700;color:#1857A5;border:1px solid #1857A5;border-radius:4px;padding:0 4px}'
+    '.exf.rx li em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:#0A2A55;border:1px solid #1857A5;border-radius:4px;padding:0 6px;margin-left:2px}'
+    '.exf-m{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px 24px;align-items:baseline;max-width:940px;margin:0 auto;padding:18px 22px 24px;border-top:1px solid var(--line);font-size:15px;line-height:1.55}.exf-m b{color:#0A2A55}.exf-m span b{display:block;color:#1857A5}'
+    '@media (max-width:640px){.exf.rx .exf-c{grid-template-columns:1fr!important;padding:4px 0 8px}.exf.rx .exf-c div{padding:16px 18px}.exf.rx .exf-c div+div{border-left:0;border-top:1px solid var(--line)}.exf.rx dt{font-size:16.5px}.exf.rx dd,.exf.rx li{font-size:15px}.exf-m{grid-template-columns:1fr;padding:16px 18px}.exf-m span b{display:inline;margin-right:8px}}</style>')
+
+
+def col(name, text, items=None):
+    """그림 아래 한 칸: 이름, 설명, (있으면) 항목들"""
+    if items is None: return f'<div><dt>{name}</dt><dd>{text}</dd></div>'
+    li = ''.join(f'<li{" class=" + chr(34) + "n" + chr(34) if x.startswith("<i>") else ""}>{x}</li>' for x in items)
+    return f'<div><dt>{name}</dt>' + (f'<dd class="s">{text}</dd>' if text else '') + f'<dd><ul>{li}</ul></dd></div>'
 
 
 def figure(name, lang, f=None):
@@ -93,19 +132,20 @@ def figure(name, lang, f=None):
         n, _, a, b = f['img'][i]
         return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={V}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
     if f['cols']:
-        body = im(0, t[1]) + f'<dl class="exf-c" style="grid-template-columns:{f["cols"]}">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t[2]) + '</dl>'
+        body = im(0, t[1]) + f'<dl class="exf-c" style="grid-template-columns:{f["cols"]}">' + ''.join(col(*x) for x in t[2]) + '</dl>'
+        if len(t) > 3: body += f'<div class="exf-m"><b>{t[3][0]}</b>' + ''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t[3][1]) + '</div>'
     else:
         body = ''.join(f'<dl class="exf-r"><dt>{a}</dt><dd>{b}</dd></dl>' + im(i, t[3][i]) for i, (a, b) in enumerate(t[2]))
     if f.get('w'): body = body.replace('<img ', f'<img style="max-width:{f["w"]}px" ', 1).replace('style="grid', f'style="max-width:{f["w"]}px;grid', 1)   # 키가 큰 그림은 폭을 줄인다
-    return f'<figure class="exf{" sm" if f.get("small") else ""} rv" id="easy-{name}"><p class="exf-h">{t[0]}</p>{body}<figcaption class="exf-n">{NOTE[lang]}</figcaption></figure>'
+    return f'<figure class="exf{" rx" if f["cols"] and len(t[2][0]) > 2 else ""} rv" id="easy-{name}"><p class="exf-h">{t[0]}</p>{body}<figcaption class="exf-n">{NOTE[lang]}</figcaption></figure>'
 
 
 def three(name, lang):
-    f = SWAPS[name]; pre = '../' if lang == 'en' else ''; out = ''
-    for i, (h, p, tag, alt) in enumerate(f[lang]):
-        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == 2 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div>'
-                + (f'<b>{tag[0]}</b>' if tag else '') + f'<h3>{h}</h3><p>{p}</p>' + (f'<p class="w"><i>{WHEN[lang]}</i>{tag[1]}</p>' if tag else '') + '</div></li>')
-    return f'<ul class="ex3 rv" id="easy-{name}">{out}</ul><p class="ex3-n rv">{NOTE[lang]}</p>'
+    f = SWAPS[name]; pre = '../' if lang == 'en' else ''; out = ''; rows = isinstance(f[lang][0][2], list)
+    for i, (tag, h, p, alt) in enumerate(f[lang]):
+        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == 2 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
+                + ('</div>' + ''.join(f'<div class="r"><i>{a}</i><span>{b}</span></div>' for a, b in p) if rows else f'<p>{p}</p></div>') + '</li>')
+    return f'<ul class="ex3{" rw" if rows else ""} rv" id="easy-{name}">{out}</ul><p class="ex3-n rv">{NOTE[lang]}</p>'
 
 
 def cut(s, start, frm=0):
@@ -141,6 +181,9 @@ def apply(pages=None):
                             while s[j:j + 1] in ' \r\n' and s[j:j + 1]: j += 1
                             s = s[:i] + s[j:]
                         s = s[:a] + h + nl + '    ' + s[a:]
+                    if f.get('solo'):
+                        i = s.index(f'<!--EXS:{name}-->'); a, b = s.rfind('<section', 0, i), s.index('</section>', i)
+                        s = s[:a] + re.sub(r'\s*<figure class="prod-img rv">.*?</figure>', '', s[a:b], flags=re.S).replace('class="wrap prod-grid"', 'class="wrap"') + s[b:]
             i = re.search(r'<!--EX[FS][^>]*-->', s).end(); s = s[:i] + CSS + s[i:]
             open(q, 'w', encoding='utf-8', newline='').write(s); print('이해 그림', ' '.join(names), p)
 

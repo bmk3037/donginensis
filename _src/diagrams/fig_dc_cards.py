@@ -62,10 +62,10 @@ def card_buffer(L):
 
 def card_secure(L):
     """MQTT·HTTPS(TLS) → DataHub → MES·ERP"""
-    o = [panel(16, 46, 56, 96), T(44, 162, 12, L['panel'])]
+    o = [panel(16, 46, 56, 96), T(44, 162, 12 if len(L['panel']) < 10 else 10.5, L['panel'])]
     o.append(arrow(74, 94, 128))
     o.append(f'<circle cx="101" cy="94" r="12" fill="#fff" stroke="{BLUE}" stroke-width="2"/><path d="M97 93 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="{INK}" stroke-width="1.8"/><rect x="95" y="93" width="12" height="8" rx="1.5" fill="{INK}"/>')
-    o.append(T(101, 128, 10, 'MQTT · HTTPS', GRAY, 700) + T(101, 141, 10, 'TLS', BLUE, 700))
+    o.append(T(101, 121, 10, 'MQTT', GRAY, 700) + T(101, 133, 10, 'HTTPS', GRAY, 700) + T(101, 146, 10, 'TLS', BLUE, 700))
     o.append(f'<rect x="132" y="66" width="86" height="56" rx="8" fill="{BLUE}"/>' + T(175, 92, 12.5, 'DataHub', '#fff', 800) + T(175, 108, 10, L['store'], '#E1ECFA', 600))
     o.append(arrow(220, 78, 250) + arrow(220, 110, 250))
     o.append(f'<rect x="254" y="56" width="92" height="40" rx="8" fill="#fff" stroke="{BLUE}" stroke-width="1.6"/>' + T(300, 81, 11.5, 'MES · ERP', BLUE, 800))

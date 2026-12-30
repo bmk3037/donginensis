@@ -290,7 +290,7 @@ TX = {
  'record': {'ko': dict(motor='모터', panel='지능형 제어반', log='운전 기록', axis=['00', '06', '12', '18', '24시'], cap='24시간 자동 기록'),
             'en': dict(motor='Motor', panel='Smart panel', log='Run log', axis=['0h', '6h', '12h', '18h', '24h'], cap='Logged 24/7')},
  'alarm': {'ko': dict(limit='기준값', sig='진동 · 온도 · 전류', alert='경고', tag='P-101 진동', phone='담당자 휴대폰'),
-           'en': dict(limit='Limit', sig='Vibration · temp · current', alert='ALERT', tag='P-101 vibration', phone='Your phone')},
+           'en': dict(limit='Limit', sig='Vibration · temp · current', alert='ALERT', tag='P-101 vib.', phone='Your phone')},
  'onepanel': {'ko': dict(before='기존', old=['제어반', '수집장비', '게이트웨이'], oldcap='장비 3종 · 배선 따로', new='지능형 제어반 1면', newcap='제어 + 데이터 수집'),
               'en': dict(before='Before', old=['Control panel', 'Data logger', 'Gateway'], oldcap='3 devices, separate wiring', new='One smart panel', newcap='Control + data')},
  'oneteam': {'ko': dict(bracket='동인엔시스가 한 번에', pw=150, eq='설비', wire='현장 연결', panel='제어반', data='운전 데이터', server='데이터 서버'),
@@ -320,7 +320,7 @@ TX = {
  'rnd2': {'ko': dict(bars=[(2021.25, 2026.0, '전기복합 추진어선', '추진모터 드라이브 · 통합자동제어', LIGHT, BLUE), (2022.25, 2027.0, '소형 수소추진선박', '통합제어 · 감시 · 시스템 통합', NAVY, '#fff')]),
           'en': dict(bars=[(2021.25, 2026.0, 'Hybrid fishing vessel', 'Motor drives · integrated control', LIGHT, BLUE), (2022.25, 2027.0, 'Hydrogen vessel', 'Control · monitoring · integration', NAVY, '#fff')])},
  'sites2': {'ko': dict(tiles=[('하이브리드 선박', '통합제어 · 감시'), ('LNG FGSS', '연료가스 공급'), ('추진 시험설비', 'MASTC · PMS'), ('생산 플랜트', '미국 · 7개국')]),
-            'en': dict(tiles=[('Hybrid ships', 'Control · monitoring'), ('LNG FGSS', 'Fuel gas supply'), ('Propulsion test', 'MASTC · PMS'), ('Plants', 'USA · 7 countries')])},
+            'en': dict(tiles=[('Hybrid ships', 'Control system'), ('LNG FGSS', 'Fuel gas supply'), ('Propulsion test', 'MASTC · PMS'), ('Plants', 'USA · 7 countries')])},
 }
 
 DRAW = {'record': d_record, 'alarm': d_alarm, 'onepanel': d_onepanel, 'oneteam': d_oneteam, 'retrofit': d_retrofit, 'site': d_site,

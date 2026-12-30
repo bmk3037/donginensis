@@ -9,7 +9,7 @@ T = {'ko': dict(ot='현장 설비 연동(OT) 구간', new='신규 설비', new_s
                 icp='지능형 제어반', icp_s='Master PLC · 제어 + 데이터 수집', tag='게이트웨이 · 산업용 PC 없이', link='MQTT · HTTPS', link_s='TLS 암호화',
                 hub_s='표준화 · 저장', hub_s2='클라우드 또는 온프레미스',
                 aria='신규 설비와 기존 설비 데이터를 지능형 제어반의 Master PLC가 받아 한 번에, 게이트웨이나 산업용 PC 없이 MQTT·HTTPS로 DataHub(클라우드 또는 온프레미스)에 보내 표준화·저장하고, 웹·모바일 대시보드·알람과 API로 MES·ERP에 보냄'),
-     'en': dict(ot='Equipment integration (OT)', new='New machines', new_s='Motors · pumps · fans', old='Existing machines', old_s='PLC · VFD · EOCR · sensors', old_sm='VFD · EOCR · sensors',
+     'en': dict(ot='Equipment integration (OT)', new='New machines', new_s='Motors · pumps · fans', old='Existing machines', old_s='VFD · EOCR · sensors', old_sm='VFD · EOCR · sensors',
                 icp='Intelligent Control Panel', icp_s='Master PLC · control + data', tag='No gateway · no industrial PC', link='MQTT · HTTPS', link_s='TLS encrypted',
                 hub_s='Standardize · store', hub_s2='Cloud or on-premise',
                 aria='The Intelligent Control Panel Master PLC takes data from new and existing machines and sends it in one stream over MQTT or HTTPS without a gateway or industrial PC to DataHub (cloud or on-premise), where it is standardized and stored and sent to dashboards, alarms and MES/ERP via API')}
