@@ -1,6 +1,6 @@
 """「무엇이 다른가」 구슬 영상 칸 — 지능형 제어반과 기존 데이터 수집의 차이(95초, 대표 요청 2026.12.29).
 
-넣는 곳(국문·영문): 메인 `#nogw` 비교 그림 아래 · 설비 데이터 수집 페이지 「무엇이 다른가요」.
+넣는 곳(국문·영문): 메인 `#nogw` 제목 아래 · 설비 데이터 수집 페이지 「무엇이 다른가요」.
   python3 _src/video/diff_video.py          메인 두 페이지의 <!--VDIFF:START-->~<!--VDIFF:END--> 를 다시 채운다
   python3 _src/seo/build_data_collection.py 설비 데이터 수집 페이지(이 파일의 block()을 가져다 쓴다)
 파일: video/difference.mp4(H.264) · difference_av1.mp4(AV1) · difference_ko.vtt · difference_en.vtt · difference_poster.webp · difference_poster_en.webp

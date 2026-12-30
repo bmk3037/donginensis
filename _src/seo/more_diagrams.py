@@ -363,8 +363,9 @@ def apply(site):
     for lang, pre in (('ko', ''), ('en', 'en/')):
         f = os.path.join(site, pre + 'index.html'); t = open(f, encoding='utf-8', newline='').read()
         m = re.search(r'<!--wd:cmp-->.*?<!--/wd:cmp-->|<div class="row old">.*?<div class="legend">.*?</div>', t, re.S)
-        t = t[:m.start()] + cmp_block(lang) + t[m.end():]
-        open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
+        if m:   # 2026.12.30 메인 비교 그림을 뺐다(대표 의견): 그림이 없으면 건너뛴다(바로 아래 95초 영상이 같은 이야기)
+            t = t[:m.start()] + cmp_block(lang) + t[m.end():]
+            open(f, 'w', encoding='utf-8', newline='').write(t); print('바꿈', f)
         for page in CHECK_ICONS:
             f = os.path.join(site, pre + page + '.html'); t = open(f, encoding='utf-8', newline='').read()
             m = re.search(r'<!--wd:pain-->.*?<!--/wd:pain-->|<div class="check-grid rv">.*?</div>\s*</div>', t, re.S)
