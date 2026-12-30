@@ -225,11 +225,28 @@ ICONS.update({
  'bop': ic(f'<path d="M6 56 V30 L18 24 V30 L30 24 V30 L42 24 V56 Z" fill="#fff" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/><rect x="46" y="12" width="8" height="44" fill="{NAVY}"/><rect x="12" y="38" width="7" height="7" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/><rect x="27" y="38" width="7" height="7" fill="{LIGHT}" stroke="{BLUE}" stroke-width="1.4"/>'
            f'<circle cx="50" cy="12" r="9" fill="{GREEN}"/><path d="M51 6 L46 13 H50 L48 18 L54 11 H50 Z" fill="#fff"/>'),
 })
+
+
+def vfd_s(x, y, w=24, h=40, c=BLUE, dash=''):
+    """인버터 한 대: 표시창 · 단추 둘 · 통풍구"""
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="{c}" stroke-width="2"{d}/><rect x="{x + 4}" y="{y + 5}" width="{w - 8}" height="9" rx="1.5" fill="{GREY if dash else NAVY}"/>'
+            f'<circle cx="{x + w / 2 - 4}" cy="{y + 20}" r="2" fill="{LINE if dash else GREEN}"/><circle cx="{x + w / 2 + 4}" cy="{y + 20}" r="2" fill="{LINE}"/>'
+            + ''.join(f'<line x1="{x + 5}" y1="{y + 27 + i * 4}" x2="{x + w - 5}" y2="{y + 27 + i * 4}" stroke="{LINE}" stroke-width="1.8"/>' for i in range(max(1, int((h - 27) // 4)))))
+
+
+ICONS.update({   # 인버터·PLC·UPS 공급(2026.12.30): 고장 / 단종 / 설정·시운전 / 선박·플랜트 경험
+ 'vfdfail': ic(vfd_s(9, 13) + f'<path d="M46 12 L60 37 H32 Z" fill="{RED}" stroke="{LIGHT}" stroke-width="2.4" stroke-linejoin="round"/><rect x="44.6" y="20" width="2.8" height="9" fill="#fff"/><rect x="44.6" y="31" width="2.8" height="2.8" fill="#fff"/>'),
+ 'vfdnew': ic(vfd_s(5, 17, 18, 34, GREY, '3 3') + f'<path d="M26 34 H34 M30.5 29.5 l4.5 4.5 l-4.5 4.5" fill="none" stroke="{BLUE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' + vfd_s(38, 13, 21, 40)),
+ 'vfdset': ic(vfd_s(9, 11) + ''.join(f'<rect x="43.5" y="28" width="5" height="26" rx="1.4" fill="{BLUE}" transform="rotate({a} 46 41)"/>' for a in (0, 45, 90, 135)) + f'<circle cx="46" cy="41" r="9.4" fill="{BLUE}"/><circle cx="46" cy="41" r="4" fill="#fff"/>'),
+ 'shipok': ic(ship(2) + f'<circle cx="50" cy="15" r="10" fill="{BLUE}"/><path d="M45 15 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2.6"/>'),
+})
 CHECK_ICONS = {'manufacturing': ['night', 'stop', 'retire', 'paper', 'oldpanel', 'grant'],
                'partner': ['plcs', 'gateway', 'shock', 'formats', 'crew', 'site'],
                'smart-factory': ['start', 'walk', 'mes', 'olddata', 'grant', 'alarm'],
                'control-panel-manufacturing': ['newpanel', 'oldpanel', 'vfd', 'ship', 'fat', 'paneldata'],
                'plc-programming': ['panelplc', 'reladder', 'interlock', 'cloudup', 'fat', 'h2ship'],
+               'inverter': ['vfdfail', 'vfdnew', 'grant', 'vfdset', 'power', 'shipok'],
                'ai-predictive-maintenance': ['nodata', 'fewfail', 'detect', 'power', 'offline', 'site'],
                'hydrogen-control-system': ['h2station', 'proven', 'h2ship', 'h2data', 'local', 'bop'],
                'integrated-control-system': ['ship', 'power', 'plcs', 'interlock', 'crew', 'cloudup']}

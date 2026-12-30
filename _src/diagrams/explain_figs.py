@@ -127,7 +127,43 @@ SWAPS = {
         en=[('STEP 1 · In use', 'Data collection', 'Operating data recorded 24/7 by the Intelligent Control Panel', 'A control panel wired to a pump'), ('STEP 2 · In use', 'Threshold alarms', 'Warnings and alarms on the dashboard', 'A gauge past its limit line and a red bell'),
             ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal', 'A brain and a magnifying glass find one red wave in a record'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to site controllers for instant decisions', 'A small brain on a controller beside a motor'),
             ('STEP 5 · Pilot', 'Energy&#8209;saving control', 'Optimized setpoints back to the PLC, aiming for 5%+ power saving', 'Three lightning bolts getting smaller beside a motor')]),
+    # ---- 3차 8곳(대표 요청 2026.12.30 「8곳 모두와 아이콘」). 새로 끼우는 것(before)과 도식을 갈음하는 것(old). 나머지는 아래 INTO ----
+    'ups': dict(page='inverter.html', before='<ul class="feat"', after='id="ups"', cards=['ups-1', 'ups-2'], norv=True,
+        ko=[('UPS가 없으면', '정전되면 설비가 멈춥니다', 'PLC·제어반·서버가 갑자기 꺼져 설비가 멈추거나 데이터가 사라집니다.', '전깃줄이 끊겨 제어반 화면이 꺼지고 펌프가 멈춘 모습'),
+            ('UPS가 있으면', '배터리가 바로 이어받습니다', '정전이나 순간 전압 강하가 생겨도 배터리에 저장한 전기로 일정 시간 전원을 이어 줍니다.', '전깃줄이 끊겨도 UPS 배터리가 제어반과 펌프에 전기를 이어 주는 모습')],
+        en=[('Without a UPS', 'An outage stops the equipment', 'PLCs, control panels and servers shut off suddenly, equipment stops or data is lost.', 'The power line is cut, the panel screens are dark and the pump has stopped'),
+            ('With a UPS', 'Batteries take over at once', 'In an outage or a voltage dip, the UPS keeps power running for a set time from its batteries.', 'The power line is cut but the UPS batteries keep the panel and the pump running')]),
+    'h2': dict(page='hydrogen-control-system.html', old=['<div class="sfig rv" id="h2scope">'], cards=['h2-1', 'h2-2'], head=dict(ko='수소 설비별 제어 범위', en='Hydrogen control scope by facility'),
+        ko=[('충전소 설비 제어', '액화수소충전소', [('제어 대상', '펌프, 열매체유 순환 장비'), ('제어', 'VFD · PLC · UPS<br>제어시스템 · 전력제어'), ('감시', '실시간 감시<br>에너지 절감 · 설비 보호 · 안전 관리')], '액화수소충전소의 탱크, 펌프, 순환 장비, 충전기가 제어반 하나에 이어진 그림'),
+            ('시스템통합제어', '수소추진선박', [('제어 대상', '연료전지, 수소탱크, 추진모터'), ('제어', '통합 제어반<br>하나의 제어로 묶음'), ('감시', '통합 감시<br>운전 · 전력 데이터 수집')], '반으로 자른 수소추진선 안에서 연료전지, 수소탱크, 추진모터가 제어반 하나에 이어진 그림')],
+        en=[('Station control', 'Liquid H2 station', [('Equipment', 'Pumps, thermal oil circulation'), ('Control', 'VFD · PLC · UPS<br>Control and power control'), ('Monitoring', 'Real-time monitoring<br>Energy saving · protection · safety')], 'Tank, pump, circulation unit and dispenser of a liquid hydrogen station wired to one control panel'),
+            ('Integrated control', 'Hydrogen vessel', [('Equipment', 'Fuel cell, H2 tank, propulsion motor'), ('Control', 'Integrated panel<br>One control for all'), ('Monitoring', 'Integrated monitoring<br>Operating and power data')], 'A hydrogen vessel cut open: fuel cell, hydrogen tanks and motor wired to one control panel')]),
+    'platform': dict(page='index.html', before='<div class="pf-two">', stack='platform',
+        ko=('모양이 다른 부품들 위에 파란 판 하나가 놓이고, 그 위 화면 셋이 모두 같은 그래프를 보여 주는 그림',
+            [('같은 화면 <em>시연 중</em>', '현장 · 사무실 · 휴대폰'), ('윗단 · 표준 플랫폼', '데이터와 화면을 같은 방식으로'), ('아랫단 · 멀티 벤더 부품', '고객이 원하는 브랜드로')]),
+        en=('Different components below, one blue platform on top, and three screens showing the same graph',
+            [('Same screen <em>in demo</em>', 'On site · office · phone'), ('Top layer · standard platform', 'Data and screens managed the same way'), ('Base layer · multi-vendor', 'The brands you choose')])),
 }
+# 글은 그대로 두고 그 칸의 도식·아이콘 자리에 그림만 넣는 곳. after: 이 말 뒤에서 찾는다 · grid: 칸 묶음 · more: 도식 안에 있던 글 한 줄
+INTO = {
+    'base': dict(page='company.html', after='id="foundation"', grid='<div class="aiw">', kind='pt', img=['base-1', 'base-2', 'base-3'],
+        ko=['공장에서 제어반을 배선하고 검사하는 작업자들', '수소충전소와 선박 앞에 놓인 제어반', '모터 시험 장치와 배 모형 앞에서 데이터를 보는 연구원들'],
+        en=['Workers wiring and testing control panels in a workshop', 'A control panel in front of a hydrogen station and a ship', 'Researchers studying data beside a motor test rig and a ship model']),
+    'aiwhy': dict(page='ai-predictive-maintenance.html', after='하는 AI</span>', after_en='that builds the panel</span>', grid='<div class="aiw">', kind='pt', img=['aiwhy-1', 'aiwhy-2', 'aiwhy-3'],
+        ko=['모터에 붙인 센서 셋이 제어반으로 이어지고 데이터 상자가 쌓이는 그림', 'AI를 뜻하는 두뇌가 제어반에 알려 주고, 제어반이 펌프를 움직이는 그림', '서랍 넷 가운데 빨간 불이 켜진 하나만 빼서 바꾸는 작업자'],
+        en=['Three sensors on a motor wired to the panel, with data boxes stacking up', 'A brain for AI advises the control panel, and the panel runs the pump', 'A technician swaps the one drawer module with a red lamp while the others stay in'],
+        more=dict(ko=['모터의 온도·진동·전류 → 제어반 PLC → 운전&nbsp;데이터 24시간&nbsp;기록', 'AI 분석(최적 운전값 찾기) → 현장 PLC → 설비·모터 → 데이터는 다시&nbsp;AI로', 'VFD 네 대 중 한 대에 고장 징후 → 해당 모듈만 교체, 나머지는 계속&nbsp;운전'],
+                  en=['Motor temperature, vibration, current → panel PLC → data logged 24/7', 'AI analytics (optimal setpoints) → site PLC → equipment → data back to&nbsp;AI', 'Fault sign on one of four VFDs → swap this module only, the rest keep&nbsp;running'])),
+    'motion': dict(page='plc-schneider-motion.html', after='Line-up</div>', grid='<div class="mo-line rv">', kind='mo', img=['motion-1', 'motion-2', 'motion-3'],
+        ko=['서보 모터 하나로 상자를 앞뒤로 옮기는 작은 기계', '서보 모터 네 개가 함께 움직이는 기계', '로봇 세 대가 상자를 집는 긴 고속 라인'], en=['', '', '']),
+    'send': dict(page='cloudlink.html', after='Transport</div>', grid='<div class="cl-two rv">', kind='cl', img=['send-1', 'send-2'],
+        ko=['제어반 옆 안테나가 방송하듯 보내고 라디오 세 대가 함께 받는 그림', '창구에서 자물쇠 달린 봉투 하나를 내고 접수증을 받는 그림'],
+        en=['A mast beside the panel broadcasts and three radios receive it together', 'One locked envelope handed over at a counter, with a receipt given back']),
+    'proc': dict(page='index.html', after='Process</div>', grid='<div class="proc-grid', kind='proc', img=['proc-1', 'proc-2', 'proc-3', 'proc-4'],
+        ko=['태블릿을 들고 펌프를 살펴보는 기술자', '제어반 안을 배선하는 기술자', '서버와 화면을 이은 모습', '제어반 단추를 눌러 펌프를 돌려 보는 기술자'],
+        en=['An engineer with a tablet inspects a pump', 'A technician wires a control panel', 'A server connected to a screen', 'An engineer starts the pump from the control panel']),
+}
+INTO['dcproc'] = dict(INTO['proc'], page='equipment-data-collection.html')
 # 옛 도식 안에 있던 글(기존 장비 3종, 암호화, 외부 연결 없음 등)은 설명 아래 한 줄로 남긴다
 MORE = {
     'gain': dict(ko=['모터 → 지능형 제어반 → 운전 기록(0~24시 자동)', '진동·온도·전류가 기준값을 넘으면 → 담당자&nbsp;휴대폰에 경고', '기존 제어반 + 수집장비 + 게이트웨이(장비 3종·배선&nbsp;따로) → 지능형 제어반 1면'],
@@ -137,10 +173,14 @@ MORE = {
     'where': dict(ko=['공장 A·B → 암호화 → 클라우드 → 웹·모바일', '고객사 사내망 안에서 제어반 → 사내 서버 → 사내 PC, 외부&nbsp;연결&nbsp;없음'],
                   en=['Plants A and B → encrypted → cloud → web · mobile', 'Inside the customer network: panel → server → office PC, no internet']),
 }
+STACK = (110, 910)   # 메인 층 그림을 위아래로 자르는 자리
 CARDS = {'problem-1': 'A/night-stop.png', 'problem-2': 'A/expert-leaves.png', 'problem-3': 'A/hot-motor.png', 'ways-1': 'B/ask-each.png', 'ways-2': 'B/messenger.png', 'ways-3': 'B/speak-once.png',
          'know-1': 'C/outside-only.png', 'know-2': 'C/hears-it.png', 'know-3': 'C/orders-and-records.png',
          'gain-1': 'H/record-day-night.png', 'gain-2': 'H/warn-first.png', 'gain-3': 'H/one-panel-two-jobs.png', 'dcwhy-1': 'I/five-into-one.png', 'dcwhy-2': 'I/drawbridge.png', 'dcwhy-3': 'I/locked-parcels.png', 'where-1': 'J/cloud.png', 'where-2': 'J/own-server.png',
-         'road-1': 'K/k1-collect.png', 'road-2': 'K/k2-alarm.png', 'road-3': 'K/k3-ai-find.png', 'road-4': 'K/k4-edge.png', 'road-5': 'K/k5-saving.png'}
+         'road-1': 'K/k1-collect.png', 'road-2': 'K/k2-alarm.png', 'road-3': 'K/k3-ai-find.png', 'road-4': 'K/k4-edge.png', 'road-5': 'K/k5-saving.png',
+         'ups-1': 'L/ups-without.png', 'ups-2': 'L/ups-with.png', 'h2-1': 'M/h2-station.png', 'h2-2': 'M/h2-ship.png', 'base-1': 'O/base-factory.png', 'base-2': 'O/base-field.png', 'base-3': 'O/base-lab.png',
+         'aiwhy-1': 'P/ai-source.png', 'aiwhy-2': 'P/ai-decides.png', 'aiwhy-3': 'P/ai-drawer.png', 'motion-1': 'Q/motion-1.png', 'motion-2': 'Q/motion-2.png', 'motion-3': 'Q/motion-3.png',
+         'send-1': 'R/send-broadcast.png', 'send-2': 'R/send-counter.png', 'proc-1': 'S/s1-survey.png', 'proc-2': 'S/s2-build.png', 'proc-3': 'S/s3-server.png', 'proc-4': 'S/s4-start.png'}
 CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 0;padding:0;list-style:none}.ex3 li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ex3 li.me{outline:2px solid #1857A5;outline-offset:-1px}'
     '.ex3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.ex3 div{padding:18px 22px 22px}.ex3 b{display:block;margin:0 0 4px;font-size:15px;font-weight:700;color:#1857A5}.ex3 h3{margin:0;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#0A2A55}'
     '.ex3 p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--ink)}.ex3-n{margin:12px 0 0;font-size:13px;color:var(--sub)}'
@@ -161,7 +201,16 @@ CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,
     '@media (min-width:641px) and (max-width:900px){.ex2 .opt-w{display:grid;grid-template-columns:46% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 46%,#fff 46%)}.ex3.fx li{background:linear-gradient(90deg,#EEF2F7 42%,#fff 42%)}}'
     # 다섯 단계: PC는 그림 아래 글, 태블릿·휴대폰은 그림 왼쪽·글 오른쪽으로 차례로
     '.ex5.proc-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px}.ex5 .proc-item{padding:0}.ex5 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.ex5 .t{padding:18px 18px 24px}.ex5 .t .w{color:#1857A5}.ex5 .t h4{font-weight:800;color:#0A2A55}.ex5 .t p{font-size:15px;line-height:1.6;color:var(--ink)}'
-    '@media (max-width:900px){.ex5.proc-grid{grid-template-columns:1fr!important}.ex5 .proc-item{display:grid;grid-template-columns:38% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 38%,#fff 38%);border-left:0;border-top:1px solid var(--line)}.ex5 .proc-item:first-child{border-top:0}.ex5 .t{padding:14px 16px}.ex5 .t h4{margin:3px 0 4px;font-size:17px}}</style>')
+    '@media (max-width:900px){.ex5.proc-grid{grid-template-columns:1fr!important}.ex5 .proc-item{display:grid;grid-template-columns:38% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 38%,#fff 38%);border-left:0;border-top:1px solid var(--line)}.ex5 .proc-item:first-child{border-top:0}.ex5 .t{padding:14px 16px}.ex5 .t h4{margin:3px 0 4px;font-size:17px}}'
+    # 3차: 두 장 나란히(.du) · 층 그림(.exk) · 글은 두고 그림만 넣은 칸(.px, .ph) · 네 단계(.ex4)
+    '.ex3.du{grid-template-columns:1fr 1fr;margin-top:30px}@media (min-width:641px){.ex3.du li{display:flex;flex-direction:column;background:#fff}.ex3.du li>div{grid-column:auto}.ex3.du .r{display:grid;grid-template-columns:92px 1fr;gap:0 12px}}@media (max-width:640px){.ex3.du{grid-template-columns:1fr}}.ex-h{margin:44px 0 -8px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#0A2A55}'
+    '.exk{display:grid;grid-template-columns:minmax(0,1fr) 300px;margin:36px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.exk img{display:block;width:100%;height:100%;object-fit:cover;background:#EEF2F7}.exk ol{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:43fr 20fr 37fr}'
+    '.exk li{display:flex;flex-direction:column;justify-content:center;padding:0 24px;border-top:1px solid var(--line)}.exk li:first-child{border-top:0}.exk b{font-size:18px;font-weight:800;line-height:1.4;color:#1857A5}.exk span{margin-top:3px;font-size:15.5px;line-height:1.5;color:var(--ink)}.exk em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:#0A2A55;border:1px solid #1857A5;border-radius:4px;padding:0 6px;margin-left:2px;vertical-align:1px}'
+    '.exk .u{background:#1857A5}.exk .u b,.exk .u span{color:#fff}.exk+.ex3-n+.pf-two{margin-top:20px}@media (max-width:900px){.exk{grid-template-columns:1fr;margin-top:26px}.exk ol{display:block}.exk li{padding:12px 18px}.exk b{font-size:16.5px}.exk span{font-size:15px}}'
+    '.pt-fig.ph{padding:0;background:#EEF2F7}.pt-fig.ph img,.px>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.pt-body p.o{margin:-6px 0 16px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--sub)}'
+    '.mo-card.px,.cl-two article.px{padding:0;overflow:hidden}.mo-card .t{padding:22px 24px 24px}.cl-two .t{padding:22px 28px 26px}.ex5.ex4.proc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}'
+    '@media (min-width:641px) and (max-width:1000px){.pt-card:has(.ph){display:grid;grid-template-columns:42% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 42%,#fff 42%)}.pt-fig.ph{border-bottom:0}}'
+    '@media (min-width:641px) and (max-width:900px){.mo-card.px{display:grid;grid-template-columns:42% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 42%,#fff 42%)}}@media (max-width:640px){.cl-two .t,.mo-card .t{padding:16px 18px 20px}}</style>')
 
 
 def col(name, text, items=None):
@@ -190,7 +239,40 @@ def three(name, lang):
     for i, (tag, h, p, alt) in enumerate(f[lang]):
         out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == 2 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
                 + ('</div>' + ''.join(f'<div class="r"><i>{a}</i><span>{b}</span></div>' for a, b in p) if rows else f'<p>{p}</p>' + (f'<p class="o">{MORE[name][lang][i]}</p>' if name in MORE else '') + '</div>') + '</li>')
-    return f'<ul class="ex3{" rw" if rows else " fx" if name in MORE else ""} rv" id="easy-{name}">{out}</ul><p class="ex3-n rv">{NOTE[lang]}</p>'
+    k = (' rw' if rows else ' fx' if name in MORE else '') + (' du' if len(f['cards']) == 2 else ''); rv = '' if f.get('norv') else ' rv'
+    head = f'<p class="ex-h{rv}">{f["head"][lang]}</p>' if f.get('head') else ''
+    return f'{head}<ul class="ex3{k}{rv}" id="easy-{name}">{out}</ul><p class="ex3-n{rv}">{NOTE[lang]}</p>'
+
+
+def stack(name, lang):
+    """층 그림 하나와 오른쪽 세 층 이름(위에서부터)"""
+    f = SWAPS[name]; pre = '../' if lang == 'en' else ''; alt, rows = f[lang]
+    return (f'<figure class="exk rv" id="easy-{name}"><img src="{pre}img/explain/{f["stack"]}.webp?v={V}" alt="{alt}" width="1536" height="800" loading="lazy"><ol>'
+            + ''.join(f'<li{" class=" + chr(34) + "u" + chr(34) if i == 1 else ""}><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(rows)) + f'</ol></figure><p class="ex3-n rv">{NOTE[lang]}</p>')
+
+
+def into(name, lang, s):
+    """INTO: 칸 안의 글은 그대로 두고 도식·아이콘 자리만 그림으로 바꾼다(여러 번 돌려도 같다)"""
+    f = INTO[name]; pre = '../' if lang == 'en' else ''; a = s.index(f['after_en'] if lang == 'en' and 'after_en' in f else f['after'])
+    a, b = cut(s, f['grid'], a); g = s[a:b]; n = 0; small = f['kind'] == 'proc'
+    def im():
+        nonlocal n; n += 1
+        return f'<img src="{pre}img/explain/{f["img"][n - 1]}.webp?v={V}" alt="{f[lang][n - 1]}" width="{640 if small else 960}" height="{427 if small else 640}" loading="lazy">'
+    if f['kind'] == 'pt':
+        at = 0
+        while '<div class="pt-fig' in g[at:]:
+            i, j = cut(g, '<div class="pt-fig', at); h = f'<div class="pt-fig ph">{im()}</div>'; g = g[:i] + h + g[j:]; at = i + len(h)
+        if 'more' in f:
+            it = iter(f['more'][lang]); g = re.sub(r'(<p class="pt-one">.*?</p>)(?:<p class="o">.*?</p>)?', lambda m: f'{m.group(1)}<p class="o">{next(it)}</p>', g, flags=re.S)
+    else:
+        tag, cls, body = dict(mo=('div', 'mo-card', r'<small>.*?</ul>'), cl=('article', '', r'<h3>.*?</p>'), proc=('div', 'proc-item', r'<div class="w">.*?</div><h4>.*?</h4><p>.*?</p>'))[f['kind']]
+        new = f'<{tag} class="{(cls + " px").strip() if not small else cls}">'; old = f'<{tag} class="{cls}">' if cls else f'<{tag}>'
+        g = re.sub(rf'(?:{new}<img[^>]*><div class="t">({body})</div>|{old}(?:<div class="cic"[^>]*><svg.*?</svg></div>)?({body}))</{tag}>', lambda m: f'{new}{im()}<div class="t">{m.group(1) or m.group(2)}</div></{tag}>', g, flags=re.S)
+        if small: g = re.sub(r'^<div class="proc-grid(?: ex5 ex4)? rv"', '<div class="proc-grid ex5 ex4 rv"', g)
+    assert n == len(f['img']), (name, lang, n)
+    mark = f'<!--EXI:{name}-->'; note = f'<!--EXN--><p class="ex3-n rv">{NOTE[lang]}</p><!--/EXN-->'
+    tail = re.sub(r'^<!--EXN-->.*?<!--/EXN-->', '', s[b:], flags=re.S); head = s[:a]
+    return head + ('' if head.endswith(mark) else mark) + g + note + tail
 
 
 def pair(name, lang):
@@ -209,7 +291,7 @@ def five(name, lang):
 
 def draw(name, lang):
     f = SWAPS[name]
-    return three(name, lang) if 'cards' in f else pair(name, lang) if 'pair' in f else five(name, lang) if 'five' in f else figure(name, lang, f)
+    return three(name, lang) if 'cards' in f else pair(name, lang) if 'pair' in f else five(name, lang) if 'five' in f else stack(name, lang) if 'stack' in f else figure(name, lang, f)
 
 
 def cut(s, start, frm=0):
@@ -223,11 +305,13 @@ def cut(s, start, frm=0):
 
 def apply(pages=None):
     todo = {}
-    for name, f in list(FIGS.items()) + list(SWAPS.items()): todo.setdefault(f['page'], []).append(name)
+    for name, f in list(FIGS.items()) + list(SWAPS.items()) + list(INTO.items()): todo.setdefault(f['page'], []).append(name)
     for page, names in todo.items():
         if pages and page not in pages: continue
         for lang, p in (('ko', page), ('en', 'en/' + page)):
-            q = os.path.join(ROOT, p); s = open(q, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
+            q = os.path.join(ROOT, p)
+            if not os.path.exists(q): continue   # 모션 제어는 국문만 있다
+            s = open(q, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
             s = re.sub(r'<style>\.exf\{.*?</style>', '', s, flags=re.S)
             for name in names:
                 if name in FIGS:
@@ -235,12 +319,13 @@ def apply(pages=None):
                     if not n:
                         i = s.index(f['before'], s.index(f'<div class="kicker">{f["kicker"]}</div>'))
                         s = s[:i] + (f'  <div class="wrap">{h}</div>{nl}' if f['before'] == '</section>' else f'{h}{nl}    ') + s[i:]
+                elif name in INTO: s = into(name, lang, s)
                 else:
                     f = SWAPS[name]; h = f'<!--EXS:{name}-->{draw(name, lang)}<!--/EXS-->'
                     s, n = re.subn(rf'<!--EXS:{name}-->.*?<!--/EXS-->', lambda m: h, s, flags=re.S)
                     if not n:
-                        frm = s.index(f['after']) if f.get('after') else 0; a, _ = cut(s, f['old'][0], frm)
-                        for o in f['old']:
+                        frm = s.index(f['after']) if f.get('after') else 0; a = s.index(f['before'], frm) if f.get('before') else cut(s, f['old'][0], frm)[0]
+                        for o in f.get('old', []):
                             i, j = cut(s, o, frm)
                             while s[j:j + 1] in ' \r\n' and s[j:j + 1]: j += 1
                             s = s[:i] + s[j:]
@@ -248,7 +333,7 @@ def apply(pages=None):
                     if f.get('solo'):
                         i = s.index(f'<!--EXS:{name}-->'); a, b = s.rfind('<section', 0, i), s.index('</section>', i)
                         s = s[:a] + re.sub(r'\s*<figure class="prod-img rv"[^>]*>.*?</figure>', '', s[a:b], flags=re.S).replace('class="wrap prod-grid"', 'class="wrap"') + s[b:]
-            i = re.search(r'<!--EX[FS][^>]*-->', s).end(); s = s[:i] + CSS + s[i:]
+            i = re.search(r'<!--EX[FSI][^>]*-->', s).end(); s = s[:i] + CSS + s[i:]
             open(q, 'w', encoding='utf-8', newline='').write(s); print('이해 그림', ' '.join(names), p)
 
 
@@ -269,7 +354,7 @@ def images(src):
     import numpy as np
     os.makedirs(os.path.join(ROOT, 'img', 'explain'), exist_ok=True)
     old = '--old' in sys.argv   # 2026.12.30부터 원본 폴더가 둘: 상세페이지_이해그림_1229(FIGS, --old) · 그림교체후보_1230(SWAPS)
-    for f in (FIGS.values() if old else [dict(img=[(n, p, 0, 1024)]) for n, p in CARDS.items()] + [x for x in SWAPS.values() if 'img' in x]):
+    for f in (FIGS.values() if old else [dict(img=[(n, p, 0, 1024)]) for n, p in CARDS.items()] + [x for x in SWAPS.values() if 'img' in x] + [dict(img=[('platform', 'N/platform.png', *STACK)])]):
         for n, file, a, b in f['img']:
             if '--only' in sys.argv and not n.startswith(tuple(sys.argv[sys.argv.index('--only') + 1].split(','))): continue
             x = np.asarray(Image.open(os.path.join(src, file)).convert('RGB')).astype(float)
@@ -282,7 +367,7 @@ def images(src):
                 e = np.median(x[:, :5] if side is r else x[:, -5:], 1); k = np.ones(61) / 61
                 e = np.stack([np.convolve(np.pad(e[:, c], 30, 'edge'), k, 'valid') for c in range(3)], 1)
                 x = np.clip(x * (1 + (t / e - 1)[:, None] * side[None, :, None]), 0, 255)
-            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); pic = Image.fromarray(x[a:b].round().astype('uint8')); (tight(pic, (640, 427)) if n.startswith('road') else tight(pic) if n in CARDS else pic).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
+            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); pic = Image.fromarray(x[a:b].round().astype('uint8')); (tight(pic, (640, 427)) if n.startswith(('road', 'proc')) else tight(pic) if n in CARDS else pic).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
 
 
 if __name__ == '__main__':
