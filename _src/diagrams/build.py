@@ -5,7 +5,7 @@
 import os, sys, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-FIGS = ["security", "business", "h2scope"]
+FIGS = ["business", "h2scope"]   # security는 2026.12.30 그림(explain_figs.py의 gate)으로 바꿔 뺐다
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or FIGS):

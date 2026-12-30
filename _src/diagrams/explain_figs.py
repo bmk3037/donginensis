@@ -42,8 +42,56 @@ CSS = ('<style>.exf{position:relative;margin:32px 0 0;background:#fff;border:1px
        '@media (max-width:640px){.exf-h{padding:16px 16px 14px;font-size:18px}.exf-c{padding:14px 0 2px}.exf-c div{padding:0 8px}.exf dt{font-size:14.5px}.exf dd{font-size:13.5px;line-height:1.5}.exf-r{padding:12px 16px 10px}.exf-r dt,.exf-r dd{display:block;margin:0}}</style>')
 
 
-def figure(name, lang):
-    f = FIGS[name]; t = f[lang]; pre = '../' if lang == 'en' else ''
+# ---- 표·칸·도식 대신 넣는 그림(대표 요청 2026.12.30) ----
+# old: 그 자리에 있던 것(처음 한 번, 또는 페이지 생성기를 다시 돌린 뒤에 찾아 바꾼다). cards = 그림 카드 3개, cols = 그림 1장 + 아래 설명
+SWAPS = {
+    'problem': dict(page='index.html', old=['<div class="prob-grid">'], cards=['problem-1', 'problem-2', 'problem-3'],
+        ko=[('새벽에 멈췄는데, 이유를 모릅니다', '고장 난 뒤에야 달려갑니다.', '', '밤에 멈춘 펌프를 손전등으로 살펴보는 작업자'),
+            ('숙련자가 떠나면 노하우도 떠납니다', '감과 경험은 적혀 있지 않습니다.', '', '짐을 들고 떠나는 숙련자와 빈 공책을 든 젊은 작업자'),
+            ('모터가 뜨거워져도 모릅니다', '기록이 없어 미리 막기 어렵습니다.', '', '빨갛게 달아오른 모터를 모르고 지나치는 작업자')],
+        en=[('It stopped at night. Nobody knows why.', 'We only rush in after it breaks.', '', 'A worker checks a stopped pump at night with a flashlight'),
+            ('The expert leaves. So does the know-how.', 'Experience was never written down.', '', 'A skilled worker leaves with a box while a young worker holds an empty notebook'),
+            ('The motor overheats unnoticed.', 'With no records, it is hard to prevent.', '', 'A worker walks past a red-hot motor without noticing')]),
+    'ways': dict(page='cloudlink.html', old=['<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['ways-1', 'ways-2', 'ways-3'], me=True,
+        ko=[('각자 와서 묻습니다', '받을 곳마다 PLC에 접속합니다.', ('OPC UA로 수집', '사내 SCADA가 여러 장비를 읽을 때'), '여러 사람이 줄을 서서 제어반에 차례로 묻는 모습'),
+            ('심부름꾼이 전해 줍니다', '중간 장비가 읽어서 나눠 줍니다.', ('게이트웨이·엣지 PC', '기존 PLC를 그대로 두고 모을 때'), '한 사람이 제어반에서 상자를 받아 사람들에게 전하는 모습'),
+            ('한 번 말하면 모두 듣습니다', 'PLC가 바로 보냅니다. 중간 장비가 없습니다.', ('클라우드링크', '제어반을 새로 만들거나 바꿀 때'), '제어반에 이어진 확성기 소리를 여러 사람이 함께 듣는 모습')],
+        en=[('Everyone comes and asks', 'Each system connects to the PLC.', ('OPC UA', 'In-house SCADA reads many devices'), 'People queue to ask the control panel one by one'),
+            ('A messenger passes it on', 'A device in between reads and forwards.', ('Gateway or edge PC', 'You keep the existing PLCs'), 'One person carries a box from the panel to others'),
+            ('Said once, everyone hears', 'The PLC sends it directly. No device in between.', ('CloudLink', 'You build or replace the panel'), 'Several people listen together to a megaphone wired to the panel')]),
+    'know': dict(page='equipment-data-collection.html', old=['<div class="sfig rv" id="dcflow">', '<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['know-1', 'know-2', 'know-3'], me=True,
+        ko=[('겉에서 재기만 합니다', '숫자만 압니다.', ('센서를 따로 붙일 때', '몇 대만 빨리 시험할 때'), '작업자가 모터 겉에 측정기를 대고 고개를 갸웃하는 모습'),
+            ('전해 듣습니다', '들은 값만 압니다.', ('Edge 게이트웨이', '기존 제어반을 그대로 둘 때'), '동료가 전화로 불러 주는 값을 받아 적는 모습'),
+            ('시키고, 결과도 적습니다', '값이 왜 바뀌었는지 압니다.', ('지능형 제어반', '제어반 신설·교체, AI까지 쓸 때'), '제어반 단추를 누르면서 공책에 결과를 적는 모습')],
+        en=[('Only measures from outside', 'Knows the number only.', ('Add-on sensors', 'A quick test on a few machines'), 'A worker holds a meter to a motor, unsure what it means'),
+            ('Only hears about it', 'Knows only what it is told.', ('Edge gateway', 'You keep the existing panel'), 'A colleague reads a value over the phone and it is written down'),
+            ('Gives the order, writes the result', 'Knows why the value changed.', ('Intelligent Control Panel', 'New or replaced panel, and AI'), 'An operator presses a panel button and records the result')]),
+    'gate': dict(page='manufacturing.html', old=['<div class="sfig rv">'], after='id="security"', cols='1.35fr 1fr 1fr', img=[('gate', 'G/one-way-gate.png', 130, 880)],
+        ko=('데이터는 나가고, 조작은 못 들어옵니다', '벽 구멍으로 데이터 상자는 나가고, 자물쇠 달린 문 앞에서 바깥 사람은 막힌 그림', [('현장 제어반', '직접 판단하고 움직입니다'), ('잠긴 문', '밖에서 설비를 직접 못 움직입니다'), ('서버', '암호로 잠근 데이터만 받습니다')]),
+        en=('Data goes out. Control stays in.', 'Data boxes leave through a hole in the wall while a person outside is stopped at a locked door', [('Panel on site', 'Decides and controls'), ('Locked door', 'No direct control from outside'), ('Server', 'Receives encrypted data only')])),
+    'steps': dict(page='manufacturing.html', old=['<div class="opt-stack rv">'], cols='1fr 1fr 1fr', w=700, img=[('steps', 'E/steps-service.png', 40, 960)],
+        ko=('제어반부터. 나머지는 필요할 때', '계단 세 칸에 제어반, 화면, 점검하는 사람이 차례로 놓인 그림', [('제어반', '1~2대부터 시작합니다'), ('화면 · 알람', '사무실과 휴대폰에서 봅니다'), ('유지관리', '함께 점검합니다')]),
+        en=('Start with the panel. Add the rest when you need it.', 'Three steps with a control panel, a screen and a service engineer', [('Panel', 'Start with 1–2 machines'), ('Screen · alarms', 'See it at the office or on your phone'), ('Care', 'We check it with you')])),
+    'pack': dict(page='smart-factory.html', old=['<div class="pkg-fig"'], cols='1fr 1fr 1fr', small=True, img=[('pack', 'E/steps-factory.png', 180, 960)],
+        ko=('한 칸씩 올라갑니다', '계단 세 칸에 제어반, 서버와 화면, AI를 뜻하는 두뇌가 차례로 놓인 그림', [('Basic', '모으고 봅니다'), ('Standard', 'MES·ERP와 잇습니다'), ('AI Advanced <em>실증 중</em>', 'AI가 이상을 찾습니다')]),
+        en=('One step at a time', 'Three steps with a control panel, a server with screens, and a brain for AI', [('Basic', 'Collect and see'), ('Standard', 'Link MES and ERP'), ('AI Advanced <em>In pilot</em>', 'AI finds what is odd')])),
+    'ship': dict(page='integrated-control-system.html', old=['<div class="sfig rv">'], cols='1.5fr 1fr 1fr', img=[('ship', 'F/hybrid-ship.png', 120, 880)],
+        ko=('엔진·모터·배터리를 제어반 하나로', '반으로 자른 배 안에서 엔진, 모터, 배터리가 제어반 하나에 이어진 그림', [('엔진 · 모터', '배를 움직입니다'), ('통합제어반', '상황에 맞게 바꿔 씁니다'), ('배터리', '전기를 담아 둡니다')]),
+        en=('Engine, motor and battery on one panel', 'A ship cut open: engine, motor and battery all wired to one control panel', [('Engine · motor', 'Move the ship'), ('Integrated panel', 'Switches between them'), ('Battery', 'Stores the power')])),
+}
+CARDS = {'problem-1': 'A/night-stop.png', 'problem-2': 'A/expert-leaves.png', 'problem-3': 'A/hot-motor.png', 'ways-1': 'B/ask-each.png', 'ways-2': 'B/messenger.png', 'ways-3': 'B/speak-once.png',
+         'know-1': 'C/outside-only.png', 'know-2': 'C/hears-it.png', 'know-3': 'C/orders-and-records.png'}
+CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 0;padding:0;list-style:none}.ex3 li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ex3 li.me{outline:2px solid #1857A5;outline-offset:-1px}'
+    '.ex3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.ex3 div{padding:18px 22px 22px}.ex3 b{display:block;margin:0 0 4px;font-size:15px;font-weight:700;color:#1857A5}.ex3 h3{margin:0;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#0A2A55}'
+    '.ex3 p{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--ink)}.ex3 p.w{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--sub)}.ex3 p.w i{font-style:normal;font-weight:700;color:#0A2A55;margin-right:8px}.ex3-n{margin:12px 0 0;font-size:13px;color:var(--sub)}'
+    '.exf.sm .exf-n{position:static;padding:0 16px 12px;text-align:center}.exf.sm .exf-c{padding-bottom:6px}.exf.sm .exf-c div{padding:0 8px}.exf.sm dt{font-size:15.5px}.exf.sm dd{font-size:14px}'
+    '@media (max-width:900px){.ex3{grid-template-columns:1fr;gap:14px;margin-top:28px}.ex3 div{padding:14px 18px 16px}.ex3 h3{font-size:18px}.ex3 p{margin-top:4px;font-size:15px}.ex3 p.w{margin-top:10px;padding-top:10px}}'
+    '@media (min-width:641px) and (max-width:900px){.ex3 li{display:grid;grid-template-columns:42% 1fr;align-items:center}}</style>')
+WHEN = dict(ko='이럴 때', en='Best for')
+
+
+def figure(name, lang, f=None):
+    f = f or FIGS[name]; t = f[lang]; pre = '../' if lang == 'en' else ''
     def im(i, alt):
         n, _, a, b = f['img'][i]
         return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={V}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
@@ -51,19 +99,64 @@ def figure(name, lang):
         body = im(0, t[1]) + f'<dl class="exf-c" style="grid-template-columns:{f["cols"]}">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in t[2]) + '</dl>'
     else:
         body = ''.join(f'<dl class="exf-r"><dt>{a}</dt><dd>{b}</dd></dl>' + im(i, t[3][i]) for i, (a, b) in enumerate(t[2]))
-    return f'<!--EXF-->{CSS}<figure class="exf rv" id="easy-{name}"><p class="exf-h">{t[0]}</p>{body}<figcaption class="exf-n">{NOTE[lang]}</figcaption></figure><!--/EXF-->'
+    if f.get('w'): body = body.replace('<img ', f'<img style="max-width:{f["w"]}px" ', 1).replace('style="grid', f'style="max-width:{f["w"]}px;grid', 1)   # 키가 큰 그림은 폭을 줄인다
+    return f'<figure class="exf{" sm" if f.get("small") else ""} rv" id="easy-{name}"><p class="exf-h">{t[0]}</p>{body}<figcaption class="exf-n">{NOTE[lang]}</figcaption></figure>'
+
+
+def three(name, lang):
+    f = SWAPS[name]; pre = '../' if lang == 'en' else ''; out = ''
+    for i, (h, p, tag, alt) in enumerate(f[lang]):
+        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == 2 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div>'
+                + (f'<b>{tag[0]}</b>' if tag else '') + f'<h3>{h}</h3><p>{p}</p>' + (f'<p class="w"><i>{WHEN[lang]}</i>{tag[1]}</p>' if tag else '') + '</div></li>')
+    return f'<ul class="ex3 rv" id="easy-{name}">{out}</ul><p class="ex3-n rv">{NOTE[lang]}</p>'
+
+
+def cut(s, start, frm=0):
+    """start로 여는 태그부터 짝이 맞는 닫는 태그까지의 자리"""
+    i = s.index(start, frm); tag = re.match(r'<(\w+)', start).group(1); d = 0
+    for m in re.finditer(rf'<(/?){tag}\b[^>]*>', s[i:]):
+        d += -1 if m.group(1) else 1
+        if not d: return i, i + m.end()
+    raise ValueError(start)
 
 
 def apply(pages=None):
-    for name, f in FIGS.items():
-        if pages and f['page'] not in pages: continue
-        for lang, p in (('ko', f['page']), ('en', 'en/' + f['page'])):
-            q = os.path.join(ROOT, p); s = open(q, encoding='utf-8', newline='').read(); h = figure(name, lang)
-            s, n = re.subn(r'<!--EXF-->.*?<!--/EXF-->', lambda m: h, s, flags=re.S)
-            if not n:
-                i = s.index(f['before'], s.index(f'<div class="kicker">{f["kicker"]}</div>')); nl = '\r\n' if '\r\n' in s else '\n'
-                s = s[:i] + (f'  <div class="wrap">{h}</div>{nl}' if f['before'] == '</section>' else f'{h}{nl}    ') + s[i:]
-            open(q, 'w', encoding='utf-8', newline='').write(s); print('이해 그림', name, p)
+    todo = {}
+    for name, f in list(FIGS.items()) + list(SWAPS.items()): todo.setdefault(f['page'], []).append(name)
+    for page, names in todo.items():
+        if pages and page not in pages: continue
+        for lang, p in (('ko', page), ('en', 'en/' + page)):
+            q = os.path.join(ROOT, p); s = open(q, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
+            s = re.sub(r'<style>\.exf\{.*?</style>', '', s, flags=re.S)
+            for name in names:
+                if name in FIGS:
+                    f = FIGS[name]; h = f'<!--EXF-->{figure(name, lang)}<!--/EXF-->'; s, n = re.subn(r'<!--EXF-->.*?<!--/EXF-->', lambda m: h, s, flags=re.S)
+                    if not n:
+                        i = s.index(f['before'], s.index(f'<div class="kicker">{f["kicker"]}</div>'))
+                        s = s[:i] + (f'  <div class="wrap">{h}</div>{nl}' if f['before'] == '</section>' else f'{h}{nl}    ') + s[i:]
+                else:
+                    f = SWAPS[name]; h = f'<!--EXS:{name}-->{three(name, lang) if "cards" in f else figure(name, lang, f)}<!--/EXS-->'
+                    s, n = re.subn(rf'<!--EXS:{name}-->.*?<!--/EXS-->', lambda m: h, s, flags=re.S)
+                    if not n:
+                        frm = s.index(f['after']) if f.get('after') else 0; a, _ = cut(s, f['old'][0], frm)
+                        for o in f['old']:
+                            i, j = cut(s, o, frm)
+                            while s[j:j + 1] in ' \r\n' and s[j:j + 1]: j += 1
+                            s = s[:i] + s[j:]
+                        s = s[:a] + h + nl + '    ' + s[a:]
+            i = re.search(r'<!--EX[FS][^>]*-->', s).end(); s = s[:i] + CSS + s[i:]
+            open(q, 'w', encoding='utf-8', newline='').write(s); print('이해 그림', ' '.join(names), p)
+
+
+def tight(pic):
+    """카드 그림: 가운데 물건을 크게 보이게 3:2로 잘라 960×640으로(가장자리 여백 5%)"""
+    from PIL import Image
+    import numpy as np
+    x = np.asarray(pic).astype(int); m = np.abs(x - [238, 242, 247]).max(2) > 26; W, H = pic.size
+    xs = np.where(m.mean(0) > .012)[0]; ys = np.where(m.mean(1) > .012)[0]; l, r, t, b = xs[0], xs[-1], ys[0], ys[-1]
+    w = min(W, max(1060, (r - l) * 1.13, (b - t) * 1.2 * 1.5)); h = w / 1.5
+    cx = min(max((l + r) / 2, w / 2), W - w / 2); cy = min(max((t + b) / 2 - h * .02, h / 2), H - h / 2)
+    return pic.crop((round(cx - w / 2), round(cy - h / 2), round(cx + w / 2), round(cy + h / 2))).resize((960, 640), Image.LANCZOS)
 
 
 def images(src):
@@ -71,7 +164,8 @@ def images(src):
     from PIL import Image
     import numpy as np
     os.makedirs(os.path.join(ROOT, 'img', 'explain'), exist_ok=True)
-    for f in FIGS.values():
+    old = '--old' in sys.argv   # 2026.12.30부터 원본 폴더가 둘: 상세페이지_이해그림_1229(FIGS, --old) · 그림교체후보_1230(SWAPS)
+    for f in (FIGS.values() if old else [dict(img=[(n, p, 0, 1024)]) for n, p in CARDS.items()] + [x for x in SWAPS.values() if 'img' in x]):
         for n, file, a, b in f['img']:
             x = np.asarray(Image.open(os.path.join(src, file)).convert('RGB')).astype(float)
             bg = np.median(np.concatenate([x[:60].reshape(-1, 3), x[-40:].reshape(-1, 3)]), 0)
@@ -83,7 +177,7 @@ def images(src):
                 e = np.median(x[:, :5] if side is r else x[:, -5:], 1); k = np.ones(61) / 61
                 e = np.stack([np.convolve(np.pad(e[:, c], 30, 'edge'), k, 'valid') for c in range(3)], 1)
                 x = np.clip(x * (1 + (t / e - 1)[:, None] * side[None, :, None]), 0, 255)
-            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); Image.fromarray(x[a:b].round().astype('uint8')).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
+            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); pic = Image.fromarray(x[a:b].round().astype('uint8')); (tight(pic) if n in CARDS else pic).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
 
 
 if __name__ == '__main__':

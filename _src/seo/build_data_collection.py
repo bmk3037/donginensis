@@ -443,4 +443,4 @@ if __name__ == '__main__':
     build(EN, BODY_EN, FAQ_EN)
     import subprocess, sys
     subprocess.run([sys.executable, f'{ROOT}/_src/seo/head_extras.py'], check=True)   # 휴대폰용 사진·수정일
-    subprocess.run([sys.executable, f'{ROOT}/_src/diagrams/explain_figs.py'], check=True)   # 이해 돕는 그림 칸 다시 넣기
+    subprocess.run([sys.executable, f'{ROOT}/_src/diagrams/explain_figs.py'], check=True)   # 이해 돕는 그림 칸 다시 넣기(위 비교표·비교 도식도 여기서 그림 카드로 바뀐다 — 글은 explain_figs.py의 SWAPS에서 고친다)
