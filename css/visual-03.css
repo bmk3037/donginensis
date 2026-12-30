@@ -6,7 +6,7 @@
 [data-scene="ai-predictive-maintenance"] .sub-hero{--photo:url("../img/guide/motor-sensor.jpg")}
 [data-scene="integrated-control-system"] .sub-hero{--photo:url("../img/apps/marine-deck.jpg")}
 [data-scene="hydrogen-control-system"] .sub-hero{--photo:url("../img/h2/h2-station-forecourt.jpg")}
-[data-scene="plc-programming"] .sub-hero{--photo:url("../img/plc/plc-programming-engineer.jpg")}
+[data-scene="plc-programming"] .sub-hero{--photo:url("../img/plc/plc-programming-engineer.jpg?v=2")}
 [data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/motion/mo-panel-servo.jpg")}
 [data-scene="partner"] .sub-hero{--photo:url("../img/guide/it-ot-collab.jpg")}
 [data-scene="inverter"] .sub-hero{--photo:url("../img/plc/plc-rack-inverter.jpg")}
@@ -28,7 +28,7 @@
 [data-scene="news-lh2-station-control"] .sub-hero{--photo:url("../img/news/scene-h2-control-room.jpg")}
 [data-scene="news-strong-small-business-2024"] .sub-hero{--photo:url("../img/apps/mfg-panel-line.jpg")}
 [data-scene="news-chungnam-hospital-ship"] .sub-hero{--photo:url("../img/news/scene-hybrid-vessel-room.jpg")}
-[data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/field-panel.jpg")}
+[data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/field-panel.jpg?v=2")}
 [data-scene="news-iso-integrated-management"] .sub-hero{--photo:url("../img/news/news-iso-integrated-management-factory.jpg")}
 /* HERO-M:START 휴대폰용 첫 화면 사진 (_src/seo/head_extras.py가 만듦) */
 @media(max-width:767px){
@@ -40,7 +40,7 @@
  [data-scene="ai-predictive-maintenance"] .sub-hero{--photo:url("../img/hero-m/motor-sensor.webp")}
  [data-scene="integrated-control-system"] .sub-hero{--photo:url("../img/hero-m/marine-deck.webp")}
  [data-scene="hydrogen-control-system"] .sub-hero{--photo:url("../img/hero-m/h2-station-forecourt.webp")}
- [data-scene="plc-programming"] .sub-hero{--photo:url("../img/hero-m/plc-programming-engineer.webp")}
+ [data-scene="plc-programming"] .sub-hero{--photo:url("../img/hero-m/plc-programming-engineer.webp?v=2")}
  [data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/hero-m/mo-panel-servo.webp")}
  [data-scene="partner"] .sub-hero{--photo:url("../img/hero-m/it-ot-collab.webp")}
  [data-scene="inverter"] .sub-hero{--photo:url("../img/hero-m/plc-rack-inverter.webp")}
@@ -62,7 +62,7 @@
  [data-scene="news-lh2-station-control"] .sub-hero{--photo:url("../img/hero-m/scene-h2-control-room.webp")}
  [data-scene="news-strong-small-business-2024"] .sub-hero{--photo:url("../img/hero-m/mfg-panel-line.webp")}
  [data-scene="news-chungnam-hospital-ship"] .sub-hero{--photo:url("../img/hero-m/scene-hybrid-vessel-room.webp")}
- [data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/hero-m/field-panel.webp")}
+ [data-scene="news-hidden-champion-2023"] .sub-hero{--photo:url("../img/hero-m/field-panel.webp?v=2")}
  [data-scene="news-iso-integrated-management"] .sub-hero{--photo:url("../img/hero-m/news-iso-integrated-management-factory.webp")}
 }
 /* HERO-M:END */

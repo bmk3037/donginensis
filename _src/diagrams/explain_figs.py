@@ -8,7 +8,9 @@
 import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 V = 1
-VER = {'checkup': 2}   # 그림만 다시 그렸을 때 올린다(2026.12.30 checkup: 떠 있던 전선을 바닥 배선으로)
+# 그림만 다시 그렸을 때 올린다. 2026.12.30 검수: 제어반 두 문 모두 손잡이는 왼쪽·경첩은 오른쪽, 열린 문 안쪽에는 화면의 뒷면, 전선은 바닥에 놓고 전선 구멍으로, 로봇은 틀에 고정
+VER = {'checkup': 3, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 motion-3 pack panel proc-2 proc-3 record road-1 send-1 send-2 ship steps ups-1 ups-2 ways-1 ways-2 ways-3 where-2'.split(), 2)}
+def v(n): return VER.get(n, V)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
 FIGS = {
@@ -233,7 +235,7 @@ def figure(name, lang, f=None):
     f = f or FIGS[name]; t = f[lang]; pre = '../' if lang == 'en' else ''
     def im(i, alt):
         n, _, a, b = f['img'][i]
-        return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={VER.get(n, V)}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
+        return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={v(n)}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
     if f['cols']:
         body = im(0, t[1]) + f'<dl class="exf-c" style="grid-template-columns:{f["cols"]}">' + ''.join(col(*x) for x in t[2]) + '</dl>'
         if len(t) > 3: body += f'<div class="exf-m"><b>{t[3][0]}</b>' + ''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t[3][1]) + '</div>'
@@ -246,7 +248,7 @@ def figure(name, lang, f=None):
 def three(name, lang):
     f = SWAPS[name]; pre = '../' if lang == 'en' else ''; out = ''; rows = isinstance(f[lang][0][2], list)
     for i, (tag, h, p, alt) in enumerate(f[lang]):
-        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == len(f["cards"]) - 1 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
+        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == len(f["cards"]) - 1 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={v(f["cards"][i])}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
                 + ('</div>' + ''.join(f'<div class="r"><i>{a}</i><span>{b}</span></div>' for a, b in p) if rows else f'<p>{p}</p>' + (f'<p class="o">{MORE[name][lang][i]}</p>' if name in MORE else '') + '</div>') + '</li>')
     k = (' rw' if rows else ' fx' if name in MORE else '') + (' du' if len(f['cards']) == 2 else ''); rv = '' if f.get('norv') else ' rv'
     head = f'<p class="ex-h{rv}">{f["head"][lang]}</p>' if f.get('head') else ''
@@ -256,7 +258,7 @@ def three(name, lang):
 def stack(name, lang):
     """층 그림 하나와 오른쪽 세 층 이름(위에서부터)"""
     f = SWAPS[name]; pre = '../' if lang == 'en' else ''; alt, rows = f[lang]
-    return (f'<figure class="exk rv" id="easy-{name}"><img src="{pre}img/explain/{f["stack"]}.webp?v={V}" alt="{alt}" width="1536" height="800" loading="lazy"><ol>'
+    return (f'<figure class="exk rv" id="easy-{name}"><img src="{pre}img/explain/{f["stack"]}.webp?v={v(f["stack"])}" alt="{alt}" width="1536" height="800" loading="lazy"><ol>'
             + ''.join(f'<li{" class=" + chr(34) + "u" + chr(34) if i == 1 else ""}><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(rows)) + f'</ol></figure><p class="ex3-n rv">{NOTE[lang]}</p>')
 
 
@@ -266,7 +268,7 @@ def into(name, lang, s):
     a, b = cut(s, f['grid'], a); g = s[a:b]; n = 0; small = f['kind'] == 'proc'
     def im():
         nonlocal n; n += 1
-        return f'<img src="{pre}img/explain/{f["img"][n - 1]}.webp?v={V}" alt="{f[lang][n - 1]}" width="{640 if small else 960}" height="{427 if small else 640}" loading="lazy">'
+        return f'<img src="{pre}img/explain/{f["img"][n - 1]}.webp?v={v(f["img"][n - 1])}" alt="{f[lang][n - 1]}" width="{640 if small else 960}" height="{427 if small else 640}" loading="lazy">'
     if f['kind'] == 'pt':
         at = 0
         while '<div class="pt-fig' in g[at:]:
@@ -286,7 +288,7 @@ def into(name, lang, s):
 
 def pair(name, lang):
     f = SWAPS[name]; pre = '../' if lang == 'en' else ''; word, two = f[lang]
-    box = [f'<div class="opt-w"><img src="{pre}img/explain/{f["pair"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div class="t"><span class="opt-wt">{tag}</span><h4>{h}</h4><div class="opt-chips">'
+    box = [f'<div class="opt-w"><img src="{pre}img/explain/{f["pair"][i]}.webp?v={v(f["pair"][i])}" alt="{alt}" width="960" height="640" loading="lazy"><div class="t"><span class="opt-wt">{tag}</span><h4>{h}</h4><div class="opt-chips">'
            + ''.join(f'<span>{x}</span>' for x in chips) + f'</div><p class="o">{MORE[name][lang][i]}</p></div></div>' for i, (tag, h, chips, alt) in enumerate(two)]
     return f'<div class="opt-where ex2 rv" id="easy-{name}">{box[0]}<div class="opt-or">{word}</div>{box[1]}</div><p class="ex3-n rv">{NOTE[lang]}</p>'
 
@@ -294,7 +296,7 @@ def pair(name, lang):
 def five(name, lang):
     f = SWAPS[name]; pre = '../' if lang == 'en' else ''
     return f'<div class="proc-grid ex5 rv" id="easy-{name}">' + ''.join(
-        f'<div class="proc-item"><img src="{pre}img/explain/{f["five"][i]}.webp?v={V}" alt="{alt}" width="640" height="427" loading="lazy"><div class="t"><div class="w">{w}</div><h4>{h}</h4><p>{p}</p></div></div>'
+        f'<div class="proc-item"><img src="{pre}img/explain/{f["five"][i]}.webp?v={v(f["five"][i])}" alt="{alt}" width="640" height="427" loading="lazy"><div class="t"><div class="w">{w}</div><h4>{h}</h4><p>{p}</p></div></div>'
         for i, (w, h, p, alt) in enumerate(f[lang])) + f'</div><p class="ex3-n rv">{NOTE[lang]}</p>'
 
 
@@ -366,7 +368,8 @@ def images(src):
     for f in (FIGS.values() if old else [dict(img=[(n, p, 0, 1024)]) for n, p in CARDS.items()] + [x for x in SWAPS.values() if 'img' in x] + [dict(img=[('platform', 'N/platform.png', *STACK)])]):
         for n, file, a, b in f['img']:
             if '--only' in sys.argv and not n.startswith(tuple(sys.argv[sys.argv.index('--only') + 1].split(','))): continue
-            x = np.asarray(Image.open(os.path.join(src, file)).convert('RGB')).astype(float)
+            fix = os.path.join(src, '고침', n + '.png')   # 원본을 고친 판이 있으면 그것을 쓴다(손잡이 옮기기: 그림교체후보_1230/move_handle.py)
+            x = np.asarray(Image.open(fix if os.path.exists(fix) else os.path.join(src, file)).convert('RGB')).astype(float)
             bg = np.median(np.concatenate([x[:60].reshape(-1, 3), x[-40:].reshape(-1, 3)]), 0)
             g = np.array([238, 242, 247]) / bg; w = np.clip((x[..., 2] - x[..., 0]) / max(bg[2] - bg[0], 1), 0, 1)[..., None]   # 흰 물건은 색을 틀지 않고 밝기만 올린다
             x = np.clip(x * (w * g + (1 - w) * g.mean()), 0, 255)

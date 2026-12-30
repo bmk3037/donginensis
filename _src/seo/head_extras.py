@@ -17,17 +17,18 @@ START, END = '/* HERO-M:START 휴대폰용 첫 화면 사진 (_src/seo/head_extr
 def photos():
     s = open(CSS, encoding='utf-8').read()
     base = re.sub(re.escape(START) + '.*?' + re.escape(END), '', s, flags=re.S)
-    m = dict(re.findall(r'^\[data-scene="([^"]+)"\] \.sub-hero\{--photo:url\("\.\./([^"]+)"\)\}', base, re.M))
+    m = dict(re.findall(r'^\[data-scene="([^"]+)"\] \.sub-hero\{--photo:url\("\.\./([^"]+)"\)\}', base, re.M))   # 사진을 바꾸면 주소 뒤에 ?v=2처럼 번호를 붙인다
     os.makedirs(ROOT + '/img/hero-m', exist_ok=True)
     rules = []
     for scene, src in m.items():
+        src, _, ver = src.partition('?')
         name = os.path.splitext(os.path.basename(src))[0] + '.webp'
         out = f'{ROOT}/img/hero-m/{name}'
         if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(f'{ROOT}/{src}'):
             im = Image.open(f'{ROOT}/{src}').convert('RGB')
             if im.height > 640: im = im.resize((round(im.width * 640 / im.height), 640), Image.LANCZOS)
             im.save(out, 'WEBP', quality=60, method=6)
-        rules.append(f' [data-scene="{scene}"] .sub-hero{{--photo:url("../img/hero-m/{name}")}}')
+        rules.append(f' [data-scene="{scene}"] .sub-hero{{--photo:url("../img/hero-m/{name}{"?" + ver if ver else ""}")}}')
     block = START + '\n@media(max-width:767px){\n' + '\n'.join(rules) + '\n}\n' + END
     # 원래 사진 규칙 바로 뒤에 두어야 휴대폰에서 이 규칙이 이긴다
     last = list(re.finditer(r'^\[data-scene="[^"]+"\] \.sub-hero\{--photo:.*$', base, re.M))[-1].end()
