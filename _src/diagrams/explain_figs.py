@@ -8,6 +8,7 @@
 import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 V = 1
+VER = {'checkup': 2}   # 그림만 다시 그렸을 때 올린다(2026.12.30 checkup: 떠 있던 전선을 바닥 배선으로)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
 FIGS = {
@@ -22,7 +23,7 @@ FIGS = {
             ['사람이 손수레로 상자를 나르는 사이 빨간 상자 하나가 제어반 옆에 남은 모습', '제어반에서 서버까지 이어진 파란 길로 상자가 끊김 없이 가는 모습']),
         en=('Sent straight to the server', '', [('With a collection PC', 'It comes at set times. Alarms in between can be missed.'), ('With CloudLink', 'Sent right away.')],
             ['A person carries boxes on a cart while one red box is left beside the control panel', 'Boxes run without a break on a blue track from the control panel to the server'])),
-    'checkup': dict(page='manufacturing.html', kicker='Benefits', before='<div class="aiw">', cols='1.05fr .9fr 1.05fr', img=[('checkup', '4/motor-checkup.png', 165, 985)],
+    'checkup': dict(page='manufacturing.html', kicker='Benefits', before='<div class="aiw">', cols='1.05fr .9fr 1.05fr', img=[('checkup', '6/motor-checkup.png', 165, 985)],
         ko=('모터도 건강검진이 필요합니다', '모터에 청진기를 대고, 심전도 같은 기록과 제어반이 이어진 그림', [('측정', '온도·전류·진동을 잽니다'), ('비교', '평소와 같은지 봅니다'), ('기록', '24시간 남깁니다')]),
         en=('Motors need check-ups too', 'A stethoscope on a motor, a heartbeat-like record and a control panel connected to it', [('Measure', 'Temperature, current, vibration'), ('Compare', 'With normal'), ('Record', '24 hours a day')])),
     'learn': dict(page='ai-predictive-maintenance.html', kicker='Data', before='</section>', cols='2.2fr 1fr', img=[('learn', '2/one-of-many.png', 300, 800)],
@@ -232,7 +233,7 @@ def figure(name, lang, f=None):
     f = f or FIGS[name]; t = f[lang]; pre = '../' if lang == 'en' else ''
     def im(i, alt):
         n, _, a, b = f['img'][i]
-        return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={V}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
+        return f'<div class="exf-i"><img src="{pre}img/explain/{n}.webp?v={VER.get(n, V)}" alt="{alt}" width="1536" height="{b - a}" loading="lazy"></div>'
     if f['cols']:
         body = im(0, t[1]) + f'<dl class="exf-c" style="grid-template-columns:{f["cols"]}">' + ''.join(col(*x) for x in t[2]) + '</dl>'
         if len(t) > 3: body += f'<div class="exf-m"><b>{t[3][0]}</b>' + ''.join(f'<span><b>{a}</b>{b}</span>' for a, b in t[3][1]) + '</div>'
