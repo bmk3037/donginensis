@@ -236,6 +236,10 @@ def vfd_s(x, y, w=24, h=40, c=BLUE, dash=''):
 
 
 ICONS.update({   # 인버터·PLC·UPS 공급(2026.12.30): 고장 / 단종 / 설정·시운전 / 선박·플랜트 경험
+ 'transfer': ic(f'<rect x="7" y="12" width="19" height="14" rx="2.4" fill="#fff" stroke="{NAVY}" stroke-width="2.4"/><rect x="26.6" y="16.4" width="2.8" height="5.2" rx="1" fill="{NAVY}"/><path d="M12.4 16 V22 M16.5 16 V22 M20.6 16 V22" stroke="{BLUE}" stroke-width="2.4" stroke-linecap="round"/>'   # 배터리와 엔진 가운데 하나로 갈아타는 전환 스위치
+                + ''.join(f'<rect x="14.6" y="35.4" width="3.8" height="19.2" rx="1" fill="{NAVY}" transform="rotate({a} 16.5 45)"/>' for a in (0, 45, 90, 135)) + f'<circle cx="16.5" cy="45" r="7" fill="{NAVY}"/><circle cx="16.5" cy="45" r="2.8" fill="#fff"/>'
+                + f'<path d="M49 32 L36.5 45" stroke="{GREY}" stroke-width="2.6" stroke-dasharray="3 3.4" stroke-linecap="round"/><path d="M49 32 L36.5 19" stroke="{BLUE}" stroke-width="4" stroke-linecap="round"/><path d="M49 32 H59" stroke="{BLUE}" stroke-width="4" stroke-linecap="round"/>'
+                + f'<circle cx="36.5" cy="19" r="3.4" fill="{BLUE}"/><circle cx="36.5" cy="45" r="3" fill="#fff" stroke="{GREY}" stroke-width="2.2"/><circle cx="49" cy="32" r="4.2" fill="#fff" stroke="{BLUE}" stroke-width="2.6"/>'),
  'vfdfail': ic(vfd_s(9, 13) + f'<path d="M46 12 L60 37 H32 Z" fill="{RED}" stroke="{LIGHT}" stroke-width="2.4" stroke-linejoin="round"/><rect x="44.6" y="20" width="2.8" height="9" fill="#fff"/><rect x="44.6" y="31" width="2.8" height="2.8" fill="#fff"/>'),
  'vfdnew': ic(vfd_s(5, 17, 18, 34, GREY, '3 3') + f'<path d="M26 34 H34 M30.5 29.5 l4.5 4.5 l-4.5 4.5" fill="none" stroke="{BLUE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' + vfd_s(38, 13, 21, 40)),
  'vfdset': ic(vfd_s(9, 11) + ''.join(f'<rect x="43.5" y="28" width="5" height="26" rx="1.4" fill="{BLUE}" transform="rotate({a} 46 41)"/>' for a in (0, 45, 90, 135)) + f'<circle cx="46" cy="41" r="9.4" fill="{BLUE}"/><circle cx="46" cy="41" r="4" fill="#fff"/>'),
@@ -249,7 +253,7 @@ CHECK_ICONS = {'manufacturing': ['night', 'stop', 'retire', 'paper', 'oldpanel',
                'inverter': ['vfdfail', 'vfdnew', 'grant', 'vfdset', 'power', 'shipok'],
                'ai-predictive-maintenance': ['nodata', 'fewfail', 'detect', 'power', 'offline', 'site'],
                'hydrogen-control-system': ['h2station', 'proven', 'h2ship', 'h2data', 'local', 'bop'],
-               'integrated-control-system': ['ship', 'power', 'plcs', 'interlock', 'crew', 'cloudup']}
+               'integrated-control-system': ['ship', 'transfer', 'plcs', 'interlock', 'crew', 'cloudup']}
 
 
 def pain_grid(page, texts):

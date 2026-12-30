@@ -138,6 +138,12 @@ SWAPS = {
             ('시스템통합제어', '수소추진선박', [('제어 대상', '연료전지, 수소탱크, 추진모터'), ('제어', '통합 제어반<br>하나의 제어로 묶음'), ('감시', '통합 감시<br>운전 · 전력 데이터 수집')], '반으로 자른 수소추진선 안에서 연료전지, 수소탱크, 추진모터가 제어반 하나에 이어진 그림')],
         en=[('Station control', 'Liquid H2 station', [('Equipment', 'Pumps, thermal oil circulation'), ('Control', 'VFD · PLC · UPS<br>Control and power control'), ('Monitoring', 'Real-time monitoring<br>Energy saving · protection · safety')], 'Tank, pump, circulation unit and dispenser of a liquid hydrogen station wired to one control panel'),
             ('Integrated control', 'Hydrogen vessel', [('Equipment', 'Fuel cell, H2 tank, propulsion motor'), ('Control', 'Integrated panel<br>One control for all'), ('Monitoring', 'Integrated monitoring<br>Operating and power data')], 'A hydrogen vessel cut open: fuel cell, hydrogen tanks and motor wired to one control panel')]),
+    # 대표 「그림이 뭔가 맘에 안드니 검토」(2026.12.30): 두 쪽이 다 네 갈래라 차이가 안 보여, 접속 수를 큰 숫자로
+    'fan': dict(page='cloudlink.html', old=['<div class="sfig rv" id="clfan">'], cards=['fan-1', 'fan-2'], me=True, head=dict(ko='사내 시스템이 늘어날 때', en='When more in-house systems need the data'),
+        ko=[('시스템마다 PLC에 접속', '시스템이 늘면 PLC 접속도 늘어남', [('PLC 접속', '<strong>4개</strong>하나 늘면 5개'), ('연결', 'PLC → 웹 모니터링, 데이터베이스, MES·ERP, 분석 시스템')], '제어반 하나에 굵은 선 네 개가 엉켜 꽂혀 있고, 다섯째 장비를 든 사람이 또 선을 꽂으러 오는 그림'),
+            ('클라우드링크 + MQTT 브로커', 'PLC는 한 번만 보냄', [('PLC 접속', '<strong>1개</strong>하나 늘어도 1개'), ('연결', 'PLC(클라우드링크) → 브로커(사내&nbsp;서버) → 웹&nbsp;모니터링, 데이터베이스, MES·ERP, 분석&nbsp;시스템')], '제어반에서 파란 선 하나만 나와 파란 분배 상자로 가고, 상자에서 다섯 장비로 가지런히 나뉘는 그림')],
+        en=[('Each system connects to the PLC', 'More systems mean more PLC connections', [('PLC links', '<strong>4</strong>one more system makes 5'), ('Path', 'PLC → web screens, database, MES or ERP, analytics')], 'Four thick cables tangle into one control panel while a worker brings a fifth device to plug in'),
+            ('CloudLink with an MQTT broker', 'The PLC sends only once', [('PLC links', '<strong>1</strong>one more system, still 1'), ('Path', 'PLC (CloudLink) → broker (in&#8209;house&nbsp;server) → web screens, database, MES or ERP, analytics')], 'One blue cable leaves the panel for a blue distribution box, which feeds five devices in order')]),
     'platform': dict(page='index.html', before='<div class="pf-two">', stack='platform',
         ko=('모양이 다른 부품들 위에 파란 판 하나가 놓이고, 그 위 화면 셋이 모두 같은 그래프를 보여 주는 그림',
             [('같은 화면 <em>시연 중</em>', '현장 · 사무실 · 휴대폰'), ('윗단 · 표준 플랫폼', '데이터와 화면을 같은 방식으로'), ('아랫단 · 멀티 벤더 부품', '고객이 원하는 브랜드로')]),
@@ -180,6 +186,7 @@ CARDS = {'problem-1': 'A/night-stop.png', 'problem-2': 'A/expert-leaves.png', 'p
          'road-1': 'K/k1-collect.png', 'road-2': 'K/k2-alarm.png', 'road-3': 'K/k3-ai-find.png', 'road-4': 'K/k4-edge.png', 'road-5': 'K/k5-saving.png',
          'ups-1': 'L/ups-without.png', 'ups-2': 'L/ups-with.png', 'h2-1': 'M/h2-station.png', 'h2-2': 'M/h2-ship.png', 'base-1': 'O/base-factory.png', 'base-2': 'O/base-field.png', 'base-3': 'O/base-lab.png',
          'aiwhy-1': 'P/ai-source.png', 'aiwhy-2': 'P/ai-decides.png', 'aiwhy-3': 'P/ai-drawer.png', 'motion-1': 'Q/motion-1.png', 'motion-2': 'Q/motion-2.png', 'motion-3': 'Q/motion-3.png',
+         'fan-1': 'U/fan-direct.png', 'fan-2': 'U/fan-hub.png',
          'send-1': 'R/send-broadcast.png', 'send-2': 'R/send-counter.png', 'proc-1': 'S/s1-survey.png', 'proc-2': 'S/s2-build.png', 'proc-3': 'S/s3-server.png', 'proc-4': 'S/s4-start.png'}
 CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 0;padding:0;list-style:none}.ex3 li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ex3 li.me{outline:2px solid #1857A5;outline-offset:-1px}'
     '.ex3 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#EEF2F7}.ex3 div{padding:18px 22px 22px}.ex3 b{display:block;margin:0 0 4px;font-size:15px;font-weight:700;color:#1857A5}.ex3 h3{margin:0;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:#0A2A55}'
@@ -204,6 +211,7 @@ CSS = CSS.replace('</style>', '.ex3{display:grid;grid-template-columns:repeat(3,
     '@media (max-width:900px){.ex5.proc-grid{grid-template-columns:1fr!important}.ex5 .proc-item{display:grid;grid-template-columns:38% 1fr;align-items:center;background:linear-gradient(90deg,#EEF2F7 38%,#fff 38%);border-left:0;border-top:1px solid var(--line)}.ex5 .proc-item:first-child{border-top:0}.ex5 .t{padding:14px 16px}.ex5 .t h4{margin:3px 0 4px;font-size:17px}}'
     # 3차: 두 장 나란히(.du) · 층 그림(.exk) · 글은 두고 그림만 넣은 칸(.px, .ph) · 네 단계(.ex4)
     '.ex3.du{grid-template-columns:1fr 1fr;margin-top:30px}@media (min-width:641px){.ex3.du li{display:flex;flex-direction:column;background:#fff}.ex3.du li>div{grid-column:auto}.ex3.du .r{display:grid;grid-template-columns:92px 1fr;gap:0 12px}}@media (max-width:640px){.ex3.du{grid-template-columns:1fr}}.ex-h{margin:44px 0 -8px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#0A2A55}'
+    '.ex3 .r strong{margin-right:10px;font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#5B6B7F;vertical-align:-2px}.ex3 .me .r strong{color:#1857A5}'
     '.exk{display:grid;grid-template-columns:minmax(0,1fr) 300px;margin:36px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.exk img{display:block;width:100%;height:100%;object-fit:cover;background:#EEF2F7}.exk ol{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:43fr 20fr 37fr}'
     '.exk li{display:flex;flex-direction:column;justify-content:center;padding:0 24px;border-top:1px solid var(--line)}.exk li:first-child{border-top:0}.exk b{font-size:18px;font-weight:800;line-height:1.4;color:#1857A5}.exk span{margin-top:3px;font-size:15.5px;line-height:1.5;color:var(--ink)}.exk em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:#0A2A55;border:1px solid #1857A5;border-radius:4px;padding:0 6px;margin-left:2px;vertical-align:1px}'
     '.exk .u{background:#1857A5}.exk .u b,.exk .u span{color:#fff}.exk+.ex3-n+.pf-two{margin-top:20px}@media (max-width:900px){.exk{grid-template-columns:1fr;margin-top:26px}.exk ol{display:block}.exk li{padding:12px 18px}.exk b{font-size:16.5px}.exk span{font-size:15px}}'
@@ -237,7 +245,7 @@ def figure(name, lang, f=None):
 def three(name, lang):
     f = SWAPS[name]; pre = '../' if lang == 'en' else ''; out = ''; rows = isinstance(f[lang][0][2], list)
     for i, (tag, h, p, alt) in enumerate(f[lang]):
-        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == 2 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
+        out += (f'<li{" class=" + chr(34) + "me" + chr(34) if f.get("me") and i == len(f["cards"]) - 1 else ""}><img src="{pre}img/explain/{f["cards"][i]}.webp?v={V}" alt="{alt}" width="960" height="640" loading="lazy"><div><b>{tag}</b><h3>{h}</h3>'
                 + ('</div>' + ''.join(f'<div class="r"><i>{a}</i><span>{b}</span></div>' for a, b in p) if rows else f'<p>{p}</p>' + (f'<p class="o">{MORE[name][lang][i]}</p>' if name in MORE else '') + '</div>') + '</li>')
     k = (' rw' if rows else ' fx' if name in MORE else '') + (' du' if len(f['cards']) == 2 else ''); rv = '' if f.get('norv') else ' rv'
     head = f'<p class="ex-h{rv}">{f["head"][lang]}</p>' if f.get('head') else ''
@@ -367,7 +375,7 @@ def images(src):
                 e = np.median(x[:, :5] if side is r else x[:, -5:], 1); k = np.ones(61) / 61
                 e = np.stack([np.convolve(np.pad(e[:, c], 30, 'edge'), k, 'valid') for c in range(3)], 1)
                 x = np.clip(x * (1 + (t / e - 1)[:, None] * side[None, :, None]), 0, 255)
-            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); pic = Image.fromarray(x[a:b].round().astype('uint8')); (tight(pic, (640, 427)) if n.startswith(('road', 'proc')) else tight(pic) if n in CARDS else pic).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
+            o = os.path.join(ROOT, 'img', 'explain', n + '.webp'); pic = Image.fromarray(x[a:b].round().astype('uint8')); (tight(pic, (640, 427)) if n.startswith(('road', 'proc')) else pic.resize((960, 640), Image.LANCZOS) if n.startswith('fan') else tight(pic) if n in CARDS else pic).save(o, quality=84, method=6); print(n, bg.round(), os.path.getsize(o) // 1024, 'KB')
 
 
 if __name__ == '__main__':
