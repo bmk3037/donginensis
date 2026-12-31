@@ -47,7 +47,8 @@ EN = dict(
 )
 
 FAQ_KO = [
-    ('설비 데이터 수집이란 무엇인가요?', '모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
+    ('설비 데이터 수집이란 무엇인가요?', '설비 데이터 수집은 모터·펌프·송풍기 같은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 정해진 주기로, 또는 상태가 바뀔 때마다 자동으로 기록해 서버로 보내는 일입니다. 동인엔시스는 설비를 제어하는 PLC가 이 일을 함께 맡게 합니다. 사람이 점검표에 손으로 적던 값을 24시간 빠짐없이 남기고, 기준을 벗어나면 바로 알 수 있게 됩니다.'),
+    ('설비 데이터를 수집하는 방법에는 무엇이 있나요?', '크게 세 가지입니다. ① 설비에 센서를 따로 붙이는 방법은 몇 대만 빨리 시험할 때 맞습니다. ② 게이트웨이나 수집 PC가 PLC 값을 읽어 가는 방법은 기존 제어반을 그대로 둘 때 맞습니다. ③ MQTT 같은 통신을 지원하는 제어반의 PLC가 서버로 직접 보내는 방법은 제어반을 새로 만들거나 바꿀 때 맞습니다. 동인엔시스는 주로 세 번째 방법으로 구축합니다. <a href="plc-mqtt.html">PLC 데이터를 MQTT로 보내는 방법 →</a>'),
     ('설비 데이터 수집 업체를 고를 때 무엇을 확인해야 하나요?', '네 가지를 확인하면 됩니다. ① 지금 쓰는 PLC·인버터에서 값을 읽을 수 있는지 ② 기존 운전 로직을 건드리지 않는지 ③ 통신이 끊긴 동안의 기록이 남는지 ④ 제어반 제작과 현장 설치, 시운전까지 한 곳에서 맡는지입니다. 동인엔시스는 제어반을 직접 설계·제작하는 회사라 현장 분석부터 시운전까지 한 번에 맡습니다.'),
     ('부산·경남이 아닌 공장도 데이터 수집을 맡길 수 있나요?', '네, 협의할 수 있습니다. 부산 본사와 양산·기장 공장을 기반으로 부산·경남(김해·양산·창원 등) 현장을 맡고, 다른 지역 공장도 현장 조건을 확인한 뒤 협의합니다.'),
     ('일반 센서만 붙여서 데이터를 모으면 되지 않나요?', '설비 몇 대를 빨리 시험해 볼 때는 센서만 붙이는 방법도 좋습니다. 다만 센서는 값만 알 뿐 설비에 어떤 지령이 내려졌는지는 모릅니다. 진동이 올라도 부하가 바뀐 것인지 이상인지 구분하기 어렵습니다. 지능형 제어반은 설비를 제어하는 PLC가 지령·상태·알람과 측정값을 같은 시각에 함께 기록해, 값이 왜 그렇게 나왔는지까지 알 수 있습니다.'),
@@ -64,7 +65,8 @@ FAQ_KO = [
     ('구축 기간은 얼마나 걸리나요?', '지능형 제어반 표준 일정으로 현장 분석 1주, 제어반 제작 5주, 서버 구성 2주, 시운전·안정화 2~4주로 10~12주입니다. 설비 1~2대로 먼저 시작해 같은 구조로 늘려 갈 수 있습니다. 현장 조건에 따라 달라질 수 있습니다.'),
 ]
 FAQ_EN = [
-    ('What is equipment data collection?', 'It means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals, and sending them to a server. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
+    ('What is equipment data collection?', 'Equipment data collection means automatically recording values such as temperature, current, vibration and run status while motors, pumps and blowers operate, at set intervals or whenever a state changes, and sending them to a server. At DONG-IN ENSIS, the PLC that controls the equipment does this as well. Values once written by hand on check sheets are kept 24 hours a day, and you know at once when a reading goes out of range.'),
+    ('What methods are there for collecting equipment data?', 'There are three main ways. ① Adding separate sensors suits a quick trial on a few machines. ② Having a gateway or collection PC read PLC values suits cases where the existing panel stays as it is. ③ Having a PLC that supports protocols such as MQTT send data straight to the server suits new or replacement panels. DONG-IN ENSIS mainly builds the third. <a href="plc-mqtt.html">How to send PLC data over MQTT →</a>'),
     ('What should we check when choosing an equipment data collection company?', 'Check four things: (1) whether values can be read from the PLCs and drives you already use, (2) whether the existing control logic stays untouched, (3) whether records survive a communication outage, and (4) whether one company handles panel building, installation and commissioning. DONG-IN ENSIS designs and builds control panels itself, so it covers everything from site survey to commissioning.'),
     ('Do you work with factories outside Busan and Gyeongnam?', 'Yes, by arrangement. We work from our Busan head office and our Yangsan and Gijang factories, mainly in Busan and Gyeongnam. For other regions we check the site conditions first and then agree on the scope.'),
     ('Can we just attach sensors to collect data?', 'Add-on sensors are a good way to try a few machines quickly. But a sensor only knows its value, not what the equipment was commanded to do, so it is hard to tell a load change from a fault when vibration rises. In the Intelligent Control Panel, the PLC that controls the equipment records commands, status, alarms and readings at the same moment, so you can see why a value came out the way it did.'),
@@ -108,7 +110,7 @@ BODY_KO = '''<section class="sub-hero">
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">설비 데이터 수집이란<br><span class="b">무엇을 모으는 일인가요</span></h2>
-      <p class="lead">설비 데이터 수집은 설비가 돌아가는 동안 나오는 값을 정해진 주기로 자동 기록해 서버로 보내는 일입니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집은 스마트팩토리 구축의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
+      <p class="lead"><b>설비 데이터 수집은 설비가 돌아가는 동안 나오는 온도·전류·진동·운전 상태 같은 값을 자동으로 기록해 서버로 보내는 일입니다.</b> 동인엔시스는 설비를 제어하는 PLC가 이 일을 함께 맡게 합니다. 점검표에 손으로 적던 값이 24시간 빠짐없이 남고, 기준을 벗어나면 바로 알림을 받습니다. 스마트공장 데이터 수집은 스마트팩토리 구축의 첫 단계로, 원격 모니터링·설비 가동률 계산·예지보전의 바탕이 됩니다.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>온도</b><span>모터 권선온도(U·V·W), 베어링 온도, 대기 온습도</span></div></li>
         <li><span class="ic">02</span><div><b>전기</b><span>전압·전류·전력량 — 인버터(VFD)·EOCR·계측기에서 읽습니다</span></div></li>
@@ -215,7 +217,7 @@ BODY_EN = '''<section class="sub-hero">
     <div class="rv">
       <div class="kicker">What</div>
       <h2 class="h2">What equipment data<br><span class="b">collection gathers</span></h2>
-      <p class="lead">Equipment data collection automatically records values from running machines at set intervals and sends them to a server. Readings once written by hand are kept 24 hours a day, and you are alerted as soon as one goes out of range. It is the first step of smart factory data collection and the basis for remote monitoring, equipment uptime tracking and predictive maintenance.</p>
+      <p class="lead"><b>Equipment data collection means automatically recording values such as temperature, current, vibration and run status from running machines and sending them to a server.</b> At DONG-IN ENSIS, the PLC that controls the equipment does this as well. Readings once written by hand are kept 24 hours a day, and you are alerted as soon as one goes out of range. It is the first step of smart factory data collection and the basis for remote monitoring, equipment uptime tracking and predictive maintenance.</p>
       <ul class="feat">
         <li><span class="ic">01</span><div><b>Temperature</b><span>Motor winding (U, V, W), bearing, ambient temperature and humidity</span></div></li>
         <li><span class="ic">02</span><div><b>Electrical</b><span>Voltage, current and energy, read from drives (VFDs), motor protection relays and meters</span></div></li>
