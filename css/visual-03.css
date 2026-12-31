@@ -2,6 +2,7 @@
 [data-scene="smart-control-panel"] .sub-hero{--photo:url("../img/product-panel.jpg")}
 [data-scene="plc-mqtt"] .sub-hero{--photo:url("../img/guide/plc-lan.jpg")}
 [data-scene="ups-replacement"] .sub-hero{--photo:url("../img/ups/ups-check.jpg")}
+[data-scene="process-automation"] .sub-hero{--photo:url("../img/automation/auto.jpg")}
 [data-scene="cloudlink"] .sub-hero{--photo:url("../img/news/news-plc-data-collection.jpg?v=2")}
 [data-scene="company"] .sub-hero{--photo:url("../img/sites/hq-ns-tower.jpg")}
 [data-scene="manufacturing"] .sub-hero{--photo:url("../img/apps/mfg-steel-blower.jpg")}
@@ -40,6 +41,7 @@
  [data-scene="smart-control-panel"] .sub-hero{--photo:url("../img/hero-m/product-panel.webp")}
  [data-scene="plc-mqtt"] .sub-hero{--photo:url("../img/hero-m/plc-lan.webp")}
  [data-scene="ups-replacement"] .sub-hero{--photo:url("../img/hero-m/ups-check.webp")}
+ [data-scene="process-automation"] .sub-hero{--photo:url("../img/hero-m/auto.webp")}
  [data-scene="cloudlink"] .sub-hero{--photo:url("../img/hero-m/news-plc-data-collection.webp?v=2")}
  [data-scene="company"] .sub-hero{--photo:url("../img/hero-m/hq-ns-tower.webp")}
  [data-scene="manufacturing"] .sub-hero{--photo:url("../img/hero-m/mfg-steel-blower.webp")}
