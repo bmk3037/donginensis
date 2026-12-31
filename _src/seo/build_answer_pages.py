@@ -14,6 +14,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'diagrams'))
 from build_data_collection import shell, ROOT
+import site_parts as sp
 
 DAY = '2026-12-31'
 BASE = 'https://donginensis.com/'
@@ -39,16 +40,18 @@ PAGES['smart-control-panel.html'] = dict(
         secs=[
             ('What', '지능형 제어반은<br><span class="b">무엇을 하나요</span>',
              '<b>동인엔시스의 지능형 제어반은 PLC로 모터·펌프 같은 설비를 제어하면서, 온도·전류·진동 같은 운전 데이터까지 직접 모아 서버나 클라우드로 보내는 제어반입니다.</b> 설비를 제어하는 PLC가 데이터도 보내므로 수집 게이트웨이나 산업용 PC를 따로 두지 않습니다. 측정값이 기준을 벗어나면 담당자에게 알려 줍니다.',
-             [('fig', E + 'panel.webp', '센서는 눈, 제어반은 두뇌, 모터와 펌프는 근육에 빗댄 그림', [('눈 · 센서', '온도·전류·진동을 잽니다'), ('두뇌 · 제어반', 'PLC가 판단하고 기록합니다'), ('근육 · 모터와 펌프', '지시대로 움직입니다')])]),
+             [('fig', '제어반은 설비의 두뇌입니다', E + 'panel.webp', '센서는 눈, 제어반은 두뇌, 모터와 펌프는 근육에 빗댄 그림', [('눈 · 센서', '온도·전류·진동을 잽니다'), ('두뇌 · 제어반', 'PLC가 판단하고 기록합니다'), ('근육 · 모터와 펌프', '지시대로 움직입니다')])]),
             ('Difference', '일반 제어반과<br><span class="b">무엇이 다른가요</span>',
              '일반 제어반도 PLC로 운전 순서를 정하고 위험할 때 설비를 멈춥니다. 구성에 따라 기록도 합니다. 뒤떨어진 제품이 아닙니다. 지능형 제어반은 <b>기록하고, 보내고, 알리는 일</b>까지 처음부터 함께 갖춘 제어반입니다.',
-             [('fig', E + 'record.webp', '왼쪽은 작업자가 펌프를 돌며 점검표에 적는 모습, 오른쪽은 제어반이 자동으로 기록해 자리에서 보는 모습', [('사람이 적는 현장', '돌아다니며 점검표에 적습니다'), ('지능형 제어반을 둔 현장', '제어하면서 스스로 기록하고, 자리에서 봅니다')]),
+             [('fig', '손으로 적던 일을 제어반이 합니다', E + 'record.webp', '왼쪽은 작업자가 펌프를 돌며 점검표에 적는 모습, 오른쪽은 제어반이 자동으로 기록해 자리에서 보는 모습', [('사람이 적는 현장', '돌아다니며 점검표에 적습니다'), ('지능형 제어반을 둔 현장', '제어하면서 스스로 기록하고, 자리에서 봅니다')]),
               ('icons', [('database', '기록', '운전 값과 상태를 24시간 남깁니다'), ('device-mobile', '원격 확인', '사무실 PC와 휴대폰으로 봅니다'), ('bell', '알림', '기준을 넘으면 담당자에게 알립니다'), ('plug-connected', '연결', 'MES·ERP에 API로 넘깁니다')])]),
             ('Fit', '이런 현장에<br><span class="b">맞습니다</span>', '',
              [('cards', [(E + 'problem-1.webp', '밤에 멈추면 원인을 모르는 설비', '멈추기 전의 기록이 남습니다', '밤에 멈춘 펌프를 손전등으로 살펴보는 작업자'), (E + 'problem-2.webp', '숙련자의 감에 기대는 설비', '값과 기준으로 판단합니다', '짐을 들고 떠나는 숙련자와 빈 공책을 든 젊은 작업자'), (E + 'problem-3.webp', '과열을 뒤늦게 아는 설비', '온도와 전류의 변화를 먼저 봅니다', '빨갛게 달아오른 모터를 모르고 지나치는 작업자')], NOTE['ko']),
               ('note', '<b>일반 제어반으로 충분한 곳도 있습니다.</b> 멈춰도 생산에 영향이 적고, 바로 바꿔 쓸 예비품이 있고, 기록할 일이 없는 설비라면 굳이 지능형으로 하지 않아도 됩니다.')]),
             ('Process', '표준 10~12주,<br><span class="b">이렇게 진행합니다</span>', '',
-             [('cards', [(G + 'motor-sensor.jpg', '현장 분석 · 1주', '설비와 잴 값을 정합니다', '모터에 센서를 단 모습'), ('img/panel/panel-workshop-wiring.jpg', '제어반 제작 · 5주', '설계·배선하고 공장에서 검사합니다', '작업장에서 제어반을 배선하는 모습'), (G + 'office-dashboard.jpg', '서버 구성 · 2주', '저장할 곳과 화면을 준비합니다', '사무실 화면에 설비 데이터가 나오는 모습'), ('img/plc/plc-commissioning.jpg', '시운전 · 2~4주', '현장에서 돌리며 기준값을 맞춥니다', '현장에서 제어반을 시운전하는 모습')], SHOT['ko'] + ' · 기간은 현장 조건에 따라 달라질 수 있습니다.')]),
+             [('steps', [('search', 'STEP 1 · 1주', '현장 분석', '설비와 잴 값을 정합니다'), ('tool', 'STEP 2 · 5주', '지능형 제어반 제작', '설계·배선하고 공장에서 검사합니다'), ('server', 'STEP 3 · 2주', '서버 구성', '저장할 곳과 화면을 준비합니다'), ('circle-play', 'STEP 4 · 2~4주', '시운전 · 안정화', '현장에서 돌리며 기준값을 맞춥니다')]),
+              ('note', '표준 구축 기간 <b>10 ~ 12주</b> · 현장 조건에 따라 달라질 수 있습니다.'),
+              ('photos', [('img/panel/panel-workshop-wiring.jpg', 'STEP 2 제작 — 작업장에서 배선하고 시험합니다', '작업장에서 제어반을 배선하는 모습'), ('img/plc/plc-commissioning.jpg', 'STEP 4 시운전 — 현장에서 돌려 보며 확인합니다', '현장에서 제어반을 시운전하는 모습')])]),
         ],
         faq=[
             ('지능형 제어반이란 무엇인가요?', '동인엔시스의 지능형 제어반은 PLC로 모터·펌프 같은 설비를 제어하면서 온도·전류·진동 같은 운전 데이터까지 직접 모아 서버나 클라우드로 보내는 제어반입니다. 측정값이 기준을 벗어나면 담당자에게 알려 줍니다.'),
@@ -72,16 +75,18 @@ PAGES['smart-control-panel.html'] = dict(
         secs=[
             ('What', 'What does an Intelligent<br><span class="b">Control Panel do?</span>',
              '<b>The DONG-IN ENSIS Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it straight to a server or the cloud.</b> The PLC that controls the equipment also sends the data, so no separate collection gateway or industrial PC is needed. When a reading goes out of range, the person in charge is notified.',
-             [('fig', E + 'panel.webp', 'Sensors shown as an eye, the control panel as a brain, the motor and pump as muscle', [('Eye · sensors', 'Measure temperature, current, vibration'), ('Brain · control panel', 'The PLC decides and records'), ('Muscle · motor and pump', 'Move as instructed')])]),
+             [('fig', 'The control panel is the brain', E + 'panel.webp', 'Sensors shown as an eye, the control panel as a brain, the motor and pump as muscle', [('Eye · sensors', 'Measure temperature, current, vibration'), ('Brain · control panel', 'The PLC decides and records'), ('Muscle · motor and pump', 'Move as instructed')])]),
             ('Difference', 'How is it different from<br><span class="b">a conventional panel?</span>',
              'A conventional PLC panel also manages sequences and stops equipment when it is unsafe, and some record data as well. It is not an inferior product. An intelligent panel is built from the start to <b>record, send and alert</b> too.',
-             [('fig', E + 'record.webp', 'Left: a worker writes pump readings on a check sheet. Right: the control panel records them and they are viewed at a desk', [('Records written by hand', 'Someone walks around with a check sheet'), ('With an Intelligent Control Panel', 'It controls and records, and you view it at your desk')]),
+             [('fig', 'The panel writes it down for you', E + 'record.webp', 'Left: a worker writes pump readings on a check sheet. Right: the control panel records them and they are viewed at a desk', [('Records written by hand', 'Someone walks around with a check sheet'), ('With an Intelligent Control Panel', 'It controls and records, and you view it at your desk')]),
               ('icons', [('database', 'Records', 'Values and status, 24 hours a day'), ('device-mobile', 'Remote view', 'On an office PC or a phone'), ('bell', 'Alerts', 'When a threshold is crossed'), ('plug-connected', 'Connects', 'To MES and ERP through an API')])]),
             ('Fit', 'Where it<br><span class="b">makes sense</span>', '',
              [('cards', [(E + 'problem-1.webp', 'Stops at night, cause unknown', 'The record before the stop remains', 'A worker checks a stopped pump at night with a flashlight'), (E + 'problem-2.webp', 'Relies on one expert', 'Judge by values and thresholds', 'A skilled worker leaves with a box while a young worker holds an empty notebook'), (E + 'problem-3.webp', 'Overheating found too late', 'See temperature and current change first', 'A worker walks past a red-hot motor without noticing')], NOTE['en']),
               ('note', '<b>Sometimes a conventional panel is enough.</b> If a stop hardly affects production, a spare is ready to swap in, and there is nothing to record, you do not need an intelligent panel.')]),
             ('Process', 'A standard project<br><span class="b">takes 10 to 12 weeks</span>', '',
-             [('cards', [(G + 'motor-sensor.jpg', 'Site survey · 1 week', 'Decide the equipment and what to measure', 'A sensor mounted on a motor'), ('img/panel/panel-workshop-wiring.jpg', 'Panel build · 5 weeks', 'Design, wire and test in our factory', 'Wiring a control panel in the workshop'), (G + 'office-dashboard.jpg', 'Server setup · 2 weeks', 'Prepare storage and screens', 'Equipment data on an office screen'), ('img/plc/plc-commissioning.jpg', 'Commissioning · 2 to 4 weeks', 'Run on site and set the thresholds', 'Commissioning a control panel on site')], SHOT['en'] + '. Timelines vary with site conditions.')]),
+             [('steps', [('search', 'STEP 1 · 1 week', 'Site survey', 'Decide the equipment and what to measure'), ('tool', 'STEP 2 · 5 weeks', 'Panel build', 'Design, wire and test in our factory'), ('server', 'STEP 3 · 2 weeks', 'Server setup', 'Prepare storage and screens'), ('circle-play', 'STEP 4 · 2–4 weeks', 'Commissioning', 'Run on site and set the thresholds')]),
+              ('note', 'A standard project takes <b>10 to 12 weeks</b>. Timelines vary with site conditions.'),
+              ('photos', [('img/panel/panel-workshop-wiring.jpg', 'STEP 2 Build — wired and tested in our workshop', 'Wiring a control panel in the workshop'), ('img/plc/plc-commissioning.jpg', 'STEP 4 Commissioning — checked while running on site', 'Commissioning a control panel on site')])]),
         ],
         faq=[
             ('What is an Intelligent Control Panel?', 'The DONG-IN ENSIS Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it to a server or the cloud. When a reading goes out of range, the person in charge is notified.'),
@@ -111,8 +116,7 @@ PAGES['plc-mqtt.html'] = dict(
         secs=[
             ('Answer', '게이트웨이 없이<br><span class="b">보낼 수 있나요</span>',
              '<b>네. PLC가 MQTT를 지원하면 게이트웨이 없이 PLC가 MQTT 브로커에 직접 접속해 운전 데이터를 보낼 수 있습니다.</b> 브로커는 서버 쪽에서 메시지를 받아 필요한 시스템에 나눠 주는 프로그램입니다. 동인엔시스는 PLC 안에서 돌아가는 통신 프로그램 「동인엔시스 클라우드링크」로 운전 데이터를 브로커에 보냅니다.',
-             [('fig', E + 'direct-1.webp', '사람이 손수레로 상자를 나르는 사이 빨간 상자 하나가 제어반 옆에 남은 모습', [('정해진 때에만 읽어 가면', '읽는 사이에 생겼다 사라진 짧은 알람은 놓칠 수 있습니다.')]),
-              ('fig', E + 'direct-2.webp', '제어반에서 서버까지 이어진 파란 길로 상자가 끊김 없이 가는 모습', [('알람이 생긴 때 바로 보내면', 'PLC가 그 자리에서 서버로 보냅니다. 통신이 끊겼을 때 다시 보내는 방법도 함께 정합니다.')])]),
+             [('rows', '제어반이 서버로 바로 보냅니다', [(E + 'direct-1.webp', '정해진 때에만 읽어 가면', '읽는 사이에 생겼다 사라진 짧은 알람은 놓칠 수 있습니다.', '사람이 손수레로 상자를 나르는 사이 빨간 상자 하나가 제어반 옆에 남은 모습'), (E + 'direct-2.webp', '알람이 생긴 때 바로 보내면', 'PLC가 그 자리에서 서버로 보냅니다. 통신이 끊겼을 때 다시 보내는 방법도 함께 정합니다.', '제어반에서 서버까지 이어진 파란 길로 상자가 끊김 없이 가는 모습')])]),
             ('How', '네 단계로<br><span class="b">준비합니다</span>', '',
              [('icons', [('cpu', '1. PLC 확인', '기종과 펌웨어가 MQTT와 TLS를 지원하는지 봅니다'), ('list-details', '2. 보낼 값 정하기', '항목·단위·주기를 정해 JSON 같은 형식으로 묶습니다'), ('lock', '3. 접속 설정', '브로커 주소와 토픽, 인증, TLS 암호화를 넣습니다'), ('checklist', '4. 시운전 확인', '서버에 들어온 값과 PLC 제어 주기를 봅니다')]),
               ('code', '보내는 데이터 예시 (JSON)', JSON_KO, '토픽 예시', 'factory1/pump-01/status', '토픽은 우편함 주소와 같습니다. 받는 시스템은 필요한 토픽만 골라 받습니다. 구조를 보여 주기 위한 예시이며, 항목 이름과 단위, 진동을 재는 기준은 받는 시스템에 맞춰 정합니다.')]),
@@ -144,8 +148,7 @@ PAGES['plc-mqtt.html'] = dict(
         secs=[
             ('Answer', 'Can it be done<br><span class="b">without a gateway?</span>',
              '<b>Yes. If the PLC supports MQTT, it can connect to the MQTT broker and send operating data itself, without a gateway.</b> The broker is a program on the server side that receives messages and passes them to the systems that need them. DONG-IN ENSIS sends operating data to the broker with CloudLink, a communication program that runs inside the PLC.',
-             [('fig', E + 'direct-1.webp', 'A person carries boxes on a cart while one red box is left beside the control panel', [('Read only at set times', 'Short alarms that come and go between reads can be missed.')]),
-              ('fig', E + 'direct-2.webp', 'Boxes run without a break on a blue track from the control panel to the server', [('Sent by the PLC as it happens', 'The PLC sends an alarm right away. We also plan how to resend after a connection loss.')])]),
+             [('rows', 'Sent straight to the server', [(E + 'direct-1.webp', 'Read only at set times', 'Short alarms that come and go between reads can be missed.', 'A person carries boxes on a cart while one red box is left beside the control panel'), (E + 'direct-2.webp', 'Sent by the PLC as it happens', 'The PLC sends an alarm right away. We also plan how to resend after a connection loss.', 'Boxes run without a break on a blue track from the control panel to the server')])]),
             ('How', 'Four steps<br><span class="b">to prepare</span>', '',
              [('icons', [('cpu', '1. Check the PLC', 'Do the model and firmware support MQTT and TLS?'), ('list-details', '2. Choose the values', 'Set items, units and intervals, and pack them in a format such as JSON'), ('lock', '3. Set the connection', 'Broker address, topic, authentication and TLS'), ('checklist', '4. Commission', 'Check the values at the server and the PLC cycle time')]),
               ('code', 'Example payload (JSON)', JSON_KO, 'Example topic', 'factory1/pump-01/status', 'A topic works like a mailbox address. Each system picks only the topics it needs. This is an example of the structure; item names, units and the vibration measurement basis follow the receiving system.')]),
@@ -238,20 +241,7 @@ PAGES['ups-replacement.html'] = dict(
         links=[('inverter.html#ups', 'Inverter, PLC and UPS supply →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('hydrogen-control-system.html', 'Liquid hydrogen station project →')]),
 )
 
-CSS = ('<style>.ap-lead{max-width:900px;margin:22px 0 0;font-size:19px;line-height:1.8;color:var(--ink)}.ap-lead b{color:#0A2A55}'
-       '.ap-fig{margin:34px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.ap-fig .im{background:#EEF2F7;display:flex;justify-content:center}.ap-fig img{display:block;width:100%;max-width:1000px;height:auto}'
-       '.ap-fig ul{list-style:none;margin:0;padding:20px 26px 22px;display:grid;gap:18px 26px}.ap-fig .n2{grid-template-columns:1fr 1fr}.ap-fig .n3{grid-template-columns:repeat(3,1fr)}'
-       '.ap-fig b,.ap-ph b,.ap-ic b{display:block;font-size:20px;line-height:1.4;color:#0A2A55}.ap-fig span,.ap-ph span,.ap-ic span{display:block;margin-top:4px;font-size:16.5px;line-height:1.6;color:var(--ink)}'
-       '.ap-row{display:grid;gap:24px;margin-top:34px}.ap-2{grid-template-columns:1fr 1fr}.ap-3{grid-template-columns:repeat(3,1fr)}.ap-4{grid-template-columns:repeat(4,1fr)}.ap-5{grid-template-columns:repeat(5,1fr)}'
-       '.ap-ph{margin:0;min-width:0}.ap-ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:14px;background:#EEF2F7}'
-       '.ap-ic>div{border-top:2px solid #1857A5;padding-top:18px}.ap-ic svg{display:block;width:38px;height:38px;color:#1857A5;margin-bottom:12px}'
-       '.ap-note{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-size:17px;line-height:1.75;color:var(--ink)}.ap-fine{margin:16px 0 0;font-size:14.5px;line-height:1.7;color:var(--sub)}'
-       '.ap-code{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:36px;align-items:start}.ap-code h3{margin:0 0 10px;font-size:18px;color:#0A2A55}.ap-code pre{margin:0;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:#fff;font:15px/1.7 Consolas,Menlo,monospace;color:#0A2A55;overflow-x:auto}.ap-code p{margin:16px 0 0;font-size:16px;line-height:1.75;color:var(--ink)}'
-       '.ap-num{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:2px solid #1857A5}.ap-num.n2{grid-template-columns:1fr 1fr}.ap-num div{padding:26px 24px 8px 0}.ap-num div+div{padding-left:28px;border-left:1px solid var(--line)}.ap-num b{display:block;font-size:56px;line-height:1.15;color:#1857A5}.ap-num small{font-size:22px;margin-left:4px}.ap-num span{display:block;margin-top:6px;font-size:17px;line-height:1.6;color:var(--ink)}'
-       '.dc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.sec.ap-s{padding-top:0}'
-       '@media (max-width:900px){.ap-4,.ap-5{grid-template-columns:1fr 1fr}.ap-code{grid-template-columns:1fr}.ap-num b{font-size:42px}}'
-       '@media (max-width:640px){.ap-lead{font-size:17px}.ap-2,.ap-3,.ap-num,.ap-num.n2{grid-template-columns:1fr}.ap-fig .n2,.ap-fig .n3{grid-template-columns:1fr;gap:12px}.ap-fig ul{padding:16px 18px 18px}.ap-ic{grid-template-columns:1fr!important;gap:18px}.ap-ic>div{display:grid;grid-template-columns:38px 1fr;column-gap:14px;padding-top:16px}.ap-ic svg{grid-row:1/3;margin:0}.ap-3 .ap-ph,.ap-4 .ap-ph{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center}.ap-3 .ap-ph img,.ap-4 .ap-ph img{margin:0}.ap-4:not(.ap-ic){grid-template-columns:1fr}.ap-fig b,.ap-ph b,.ap-ic b{font-size:18px}.ap-fig span,.ap-ph span,.ap-ic span{font-size:15.5px}.ap-num div,.ap-num div+div{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}}'
-       '</style>')
+CSS = ('<style>' + sp.style() + '.ap-code{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:20px;align-items:start}.ap-code>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px 22px}.ap-code h3{margin:0 0 12px;font-size:17px;color:#0A2A55}.ap-code pre{margin:0;padding:16px 18px;border-radius:8px;background:#F5F7FA;font:15px/1.7 Consolas,Menlo,monospace;color:#0A2A55;overflow-x:auto}.ap-code p{margin:14px 0 0;font-size:15.5px;line-height:1.7;color:var(--ink)}@media (max-width:900px){.ap-code{grid-template-columns:1fr}}</style>')
 
 
 # 문의 양식 안내 글(페이지 내용에 맞게): (빈칸 안내, 검토 내용)
@@ -263,25 +253,16 @@ FORM = {
 }
 
 
-def pic(src, alt, up):
-    from PIL import Image
-    w, h = Image.open(f'{ROOT}/{src}').size
-    return f'<img src="{up}{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy">'
-
-
 def block(b, lang, up):
-    k = b[0]
-    if k == 'fig':
-        _, src, alt, caps = b
-        return f'<figure class="ap-fig rv"><div class="im">{pic(src, alt, up)}</div><figcaption><ul class="n{len(caps)}">' + ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in caps) + '</ul></figcaption></figure>'
-    if k == 'cards':
-        _, items, fine = b
-        return f'<div class="ap-row ap-{len(items)} rv">' + ''.join(f'<figure class="ap-ph">{pic(s, a, up)}<figcaption><b>{t}</b><span>{d}</span></figcaption></figure>' for s, t, d, a in items) + f'</div>\n    <p class="ap-fine">{fine}</p>'
-    if k == 'icons':
-        svg = lambda n: f'<svg viewBox="0 0 24 24" aria-hidden="true">{IC[n]}</svg>'
-        return f'<div class="ap-row ap-ic ap-{len(b[1])} rv">' + ''.join(f'<div>{svg(i)}<b>{t}</b><span>{d}</span></div>' for i, t, d in b[1]) + '</div>'
-    if k == 'note': return f'<p class="ap-note rv">{b[1]}</p>'
-    if k == 'num': return f'<div class="ap-num n{len(b[1])} rv">' + ''.join(f'<div><b>{a}</b><span>{t}</span></div>' for a, t in b[1]) + '</div>'
+    k = b[0]; shot = f' ({sp.SHOT[lang]})'
+    if k == 'fig': return sp.exf(b[1], b[2], b[3], b[4], sp.NOTE[lang], up)
+    if k == 'rows': return sp.rows(b[1], b[2], sp.NOTE[lang], up)
+    if k == 'cards': return sp.ex3([(s, '', t, d, a) for s, t, d, a in b[1]], b[2], up)
+    if k == 'icons': return sp.proc([(i, '', t, d) for i, t, d in b[1]], IC)
+    if k == 'steps': return sp.proc(b[1], IC)
+    if k == 'photos': return sp.photos([(s, c + shot, a) for s, c, a in b[1]], up)
+    if k == 'note': return sp.note(b[1])
+    if k == 'num': return sp.why(b[1])
     if k == 'code':
         _, h, code, h2, topic, txt = b
         return f'<div class="ap-code rv"><div><h3>{h}</h3><pre>{code}</pre></div><div><h3>{h2}</h3><pre>{topic}</pre><p>{txt}</p></div></div>'
@@ -304,9 +285,8 @@ def body(X, lang, faq_html):
 </section>
 
 '''
-    for i, (k, h, lead, blocks) in enumerate(X['secs']):
-        o += (f'<section class="sec{" ap-s" if i else ""}">\n  <div class="wrap">\n    <div class="rv">\n      <div class="kicker">{k}</div>\n      <h2 class="h2">{h}</h2>'
-              + (f'\n      <p class="ap-lead">{lead}</p>' if lead else '') + '\n    </div>\n    ' + '\n    '.join(block(b, lang, up) for b in blocks) + '\n  </div>\n</section>\n\n')
+    for g, (k, h, lead, blocks) in zip(sp.grays(len(X['secs'])), X['secs']):
+        o += sp.sec(g, k, h, lead, '\n    '.join(block(b, lang, up) for b in blocks))
     fh = '자주 묻는 질문' if lang == 'ko' else 'Frequently asked questions'
     return o + (f'<section class="sec">\n  <div class="wrap">\n    <div class="rv">\n      <div class="kicker">FAQ</div>\n      <h2 class="h2">{fh}</h2>\n    </div>\n    <div class="faq rv">{faq_html}</div>\n    <div class="dc-links rv">'
                 + ''.join(f'<a href="{u}" class="btn btn-line">{t}</a>' for u, t in X['links']) + '</div>\n  </div>\n</section>')
