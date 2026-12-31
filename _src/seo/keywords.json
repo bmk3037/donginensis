@@ -139,10 +139,10 @@
    "스마트팩토리"
   ],
   "en_main": [
-   "DONG-IN ENSIS"
+   "press"
   ],
   "en_sub": [
-   "press",
+   "DONG-IN ENSIS",
    "control panel",
    "hydrogen"
   ]
@@ -401,10 +401,10 @@
  },
  "smart-control-panel.html": {
   "main": [
-   "지능형 제어반"
+   "지능형 제어반이란"
   ],
   "sub": [
-   "지능형 제어반이란",
+   "지능형 제어반",
    "일반 제어반",
    "PLC",
    "운전 데이터",
