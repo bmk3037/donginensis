@@ -287,14 +287,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/news.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/news.html"/>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/news.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/news.html"/>
     <priority>0.6</priority>
@@ -326,6 +326,20 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news-schneider-motion-solution.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/news-schneider-motion-solution.html"/>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://donginensis.com/news-youth-job-strong-business-2027.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news-youth-job-strong-business-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/news-youth-job-strong-business-2027.html"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://donginensis.com/en/news-youth-job-strong-business-2027.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/news-youth-job-strong-business-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/news-youth-job-strong-business-2027.html"/>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://donginensis.com/news-busan-strategic-leader-2027.html</loc>

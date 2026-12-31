@@ -57,6 +57,7 @@
 - [통합제어시스템(선박 하이브리드 추진 통합제어·감시시스템 — 충남병원선·경남청정호 2023 취항, LNG FGSS 제어, 수소추진선박 시스템 통합, 현대차 Metaplant 통합 제어시스템)](https://donginensis.com/integrated-control-system.html)
 - [수소 제어시스템(액화수소충전소 VFD·PLC·UPS 제어시스템 공급, 특허 등록 5건, 수소추진선박 통합제어)](https://donginensis.com/hydrogen-control-system.html)
 - [디지털트윈 시연](https://donginensis.com/digital-twin.html)
+- [보도자료: 2027년 청년일자리 강소기업 선정 — 고용노동부·중소벤처기업부 공동, 전국 185개사, 유효기간 2027~2029년(2026.12.31)](https://donginensis.com/news-youth-job-strong-business-2027.html)
 - [보도자료: PLC 연동·설비 데이터 수집 직접 수행(2026.12.17)](https://donginensis.com/news-plc-data-collection.html)
 - [보도자료: 산업용 AI 에너지 5% 절감 솔루션 실증 착수(2026.04.17)](https://donginensis.com/news-industrial-ai-energy-saving.html)
 - [보도자료: 비지도 학습 엣지 AI 자율 제어(2026.04.13)](https://donginensis.com/news-edge-ai-autonomous-control.html)
