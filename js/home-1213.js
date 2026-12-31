@@ -207,7 +207,17 @@ if(v && v.dataset.srcPc){
 // 홍보영상 분류 탭
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.vtabs button'));
-  if(!tabs.length) return;
+  if(!tabs.length){ // 탭 없이 다 보여 주는 경우: 좁은 화면에서는 두 편만 먼저 보이고 「영상 더 보기」
+    var g0=document.querySelector('.media-grid'), all=[].slice.call(document.querySelectorAll('.media-grid .vcard'));
+    if(g0&&all.length>2&&window.matchMedia&&matchMedia('(max-width:600px)').matches){
+      var tail=all.slice(2), btn=document.createElement('button'); btn.type='button'; btn.className='press-more';
+      btn.textContent=(document.documentElement.lang==='en'?'More videos':'영상 더 보기')+' ('+tail.length+')';
+      tail.forEach(function(c){ c.hidden=true; });
+      btn.addEventListener('click',function(){ tail.forEach(function(c){ c.hidden=false; c.classList.add('in'); }); btn.hidden=true; });
+      g0.parentNode.insertBefore(btn,g0.nextSibling);
+    }
+    return;
+  }
   var cards=[].slice.call(document.querySelectorAll('.media-grid .vcard[data-cat]'));
   var small=window.matchMedia&&matchMedia('(max-width:600px)').matches, en=document.documentElement.lang==='en';
   var grid=document.querySelector('.media-grid'), more=null, openAll=false;
