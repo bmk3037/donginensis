@@ -9,7 +9,8 @@ import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 V = 1
 # 그림만 다시 그렸을 때 올린다. 2026.12.30 검수: 제어반 두 문 모두 손잡이는 왼쪽·경첩은 오른쪽, 열린 문 안쪽에는 화면의 뒷면, 전선은 바닥에 놓고 전선 구멍으로, 로봇은 틀에 고정
-VER = {'checkup': 4, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 motion-3 pack panel proc-2 proc-3 record road-1 send-1 send-2 ship steps ups-1 ups-2 ways-1 ways-2 ways-3 where-2'.split(), 2)}
+# 2027.01.01: 그림 속 화면이 선 하나뿐이라 실제 같은 운전 화면으로 바꿈(제어반·PC·노트북·휴대폰). 만드는 도구와 바꾸기 전 원본은 홈페이지/그림교체후보_1230/화면도구_0101, 고침_화면바꾸기전_0101
+VER = {'checkup': 5, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 pack panel proc-3 record road-1 send-1 send-2 ship steps ups-2 ways-1 ways-2 ways-3 where-2'.split(), 3), **dict.fromkeys('base-3 know-1 learn motion-3 platform proc-1 proc-2 proc-4 road-3 ups-1 where-1'.split(), 2)}
 def v(n): return VER.get(n, V)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
