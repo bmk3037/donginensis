@@ -10,7 +10,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 V = 1
 # 그림만 다시 그렸을 때 올린다. 2026.12.30 검수: 제어반 두 문 모두 손잡이는 왼쪽·경첩은 오른쪽, 열린 문 안쪽에는 화면의 뒷면, 전선은 바닥에 놓고 전선 구멍으로, 로봇은 틀에 고정
 # 2027.01.01: 그림 속 화면이 선 하나뿐이라 실제 같은 운전 화면으로 바꿈(제어반·PC·노트북·휴대폰). 만드는 도구와 바꾸기 전 원본은 홈페이지/그림교체후보_1230/화면도구_0101, 고침_화면바꾸기전_0101
-VER = {'checkup': 5, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 pack panel proc-3 record road-1 send-1 send-2 ship steps ups-2 ways-1 ways-2 ways-3 where-2'.split(), 3), **dict.fromkeys('base-3 know-1 learn motion-3 platform proc-1 proc-2 proc-4 road-3 ups-1 where-1'.split(), 2)}
+# 2027.01.01: 바닥·장비 사이 파란 전선을 20장에서 지움(대표: 전선은 안 보이게). 뜻이 있는 선은 남김(fan 엉킨 선, where-1 클라우드, 뽑힌 플러그, 정전 전력선, 배·충전소 단면). 도구는 홈페이지/그림교체후보_1230/전선지우기도구_0101
+VER = {**dict.fromkeys('checkup'.split(), 5), **dict.fromkeys('aiwhy-1 base-2 dcwhy-1 dcwhy-3 gain-1 gain-2 gain-3 gate know-3 pack panel proc-3 record road-1 send-1 ups-2 ways-3 where-2'.split(), 4), **dict.fromkeys('aiwhy-2 base-1 bridge dcwhy-2 direct-1 direct-2 fan-1 fan-2 h2-1 h2-2 know-2 proc-4 send-2 ship steps ways-1 ways-2'.split(), 3), **dict.fromkeys('base-3 know-1 learn motion-3 platform proc-1 proc-2 road-3 road-4 ups-1 where-1'.split(), 2)}
 def v(n): return VER.get(n, V)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
@@ -61,10 +62,10 @@ SWAPS = {
     'ways': dict(page='cloudlink.html', old=['<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['ways-1', 'ways-2', 'ways-3'], me=True,
         ko=[('OPC UA로 수집', '각자 와서 묻습니다', [('데이터 흐름', '수집 프로그램이 접속해 읽음'), ('중간 장비', '외부 서버로 보낼 때 수집 PC를 두는 경우가 많음'), ('받을 시스템이 늘 때', '시스템마다 PLC에 접속'), ('데이터 형식', 'OPC UA 규격'), ('이럴 때 맞음', '사내 SCADA가 여러 장비를 같은 규격으로 읽을 때')], '여러 사람이 줄을 서서 제어반에 차례로 묻는 모습'),
             ('게이트웨이·엣지 PC', '심부름꾼이 전해 줍니다', [('데이터 흐름', '게이트웨이가 읽어서 전달'), ('중간 장비', '게이트웨이 또는 산업용 PC'), ('받을 시스템이 늘 때', '게이트웨이가 나눠 줌'), ('데이터 형식', '제품마다 다름'), ('이럴 때 맞음', '기존 PLC 여러 대를 그대로 두고 모을 때')], '한 사람이 제어반에서 상자를 받아 사람들에게 전하는 모습'),
-            ('클라우드링크', '한 번 말하면 모두 듣습니다', [('데이터 흐름', 'PLC가 직접 전송'), ('중간 장비', '없음'), ('받을 시스템이 늘 때', 'PLC는 한 번만 보내고 브로커가 나눠 줌(MQTT)'), ('데이터 형식', 'JSON · XML'), ('이럴 때 맞음', '제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때')], '제어반에 이어진 확성기 소리를 여러 사람이 함께 듣는 모습')],
+            ('클라우드링크', '한 번 말하면 모두 듣습니다', [('데이터 흐름', 'PLC가 직접 전송'), ('중간 장비', '없음'), ('받을 시스템이 늘 때', 'PLC는 한 번만 보내고 브로커가 나눠 줌(MQTT)'), ('데이터 형식', 'JSON · XML'), ('이럴 때 맞음', '제어반을 새로 만들거나 바꾸고, 서버로 바로 보낼 때')], '제어반 옆 확성기 소리를 여러 사람이 함께 듣는 모습')],
         en=[('Collecting over OPC UA', 'Everyone comes and asks', [('Data flow', 'A collection program connects and reads'), ('Device in between', 'Often a collection PC when sending to an external server'), ('When systems are added', 'Each system connects to the PLC'), ('Data format', 'OPC UA specification'), ('Best for', 'In-house SCADA reading many devices in one standard')], 'People queue to ask the control panel one by one'),
             ('Gateway or edge PC', 'A messenger passes it on', [('Data flow', 'The gateway reads and forwards'), ('Device in between', 'Gateway or industrial PC'), ('When systems are added', 'The gateway passes data on'), ('Data format', 'Varies by product'), ('Best for', 'Collecting from several existing PLCs left as they are')], 'One person carries a box from the panel to others'),
-            ('CloudLink', 'Said once, everyone hears', [('Data flow', 'The PLC sends directly'), ('Device in between', 'None'), ('When systems are added', 'The PLC sends once and a broker passes it on (MQTT)'), ('Data format', 'JSON or XML'), ('Best for', 'New or replacement panels sending straight to a server')], 'Several people listen together to a megaphone wired to the panel')]),
+            ('CloudLink', 'Said once, everyone hears', [('Data flow', 'The PLC sends directly'), ('Device in between', 'None'), ('When systems are added', 'The PLC sends once and a broker passes it on (MQTT)'), ('Data format', 'JSON or XML'), ('Best for', 'New or replacement panels sending straight to a server')], 'Several people listen together to a megaphone beside the panel')]),
     'know': dict(page='equipment-data-collection.html', old=['<div class="sfig rv" id="dcflow">', '<div class="dc-cmp rv"', '<ul class="dc-cmp-m rv"'], cards=['know-1', 'know-2', 'know-3'], me=True,
         ko=[('① 센서를 따로 붙여 수집', '겉에서 재기만 합니다', [('아는 것', '센서 값만'), ('보내는 방식', '센서가 수신기로 보냄'), ('추가 장비', '센서·수신기'), ('불편', '값이 대부분 업체 플랫폼에 따로 쌓여 MES로 다시 옮겨야 함<br>지령을 몰라 이상인지 부하 탓인지 구분 어려움'), ('이럴 때 맞음', '몇 대만 빨리 시험할 때')], '작업자가 모터 겉에 측정기를 대고 고개를 갸웃하는 모습'),
             ('② Edge 게이트웨이', '전해 듣습니다', [('아는 것', '읽어 온 값만'), ('보내는 방식', '게이트웨이가 읽어 감(대부분)'), ('추가 장비', '게이트웨이 PC'), ('불편', '남이 짠 PLC 주소를 찾아 하나씩 연결<br>읽는 주기 사이 짧은 알람은 놓칠 수 있음<br>게이트웨이 PC 장애·보안 관리'), ('이럴 때 맞음', '기존 제어반을 그대로 둘 때')], '동료가 전화로 불러 주는 값을 받아 적는 모습'),
@@ -106,29 +107,29 @@ SWAPS = {
             ('Same integrated control for', [('LNG fuel gas', 'FGSS · BOG compressor'), ('Hydrogen vessels', 'Fuel cell · H2 tank'), ('Industrial plants', 'Whole lines')]))),
     # ---- 2차 4곳(대표 요청 2026.12.30 「4곳 만들어줘」). 글은 있던 칸 그대로 ----
     'gain': dict(page='manufacturing.html', old=['<div class="aiw">'], cards=['gain-1', 'gain-2', 'gain-3'],
-        ko=[('01 · RECORD', '설비 상태가 24시간 기록됩니다', '모터 온도·전류·진동·회전속도를 자동으로 기록합니다.', '모터와 펌프에 이어진 제어반에서 낮밤 없이 기록지가 이어져 나오는 그림'),
+        ko=[('01 · RECORD', '설비 상태가 24시간 기록됩니다', '모터 온도·전류·진동·회전속도를 자동으로 기록합니다.', '모터와 펌프 옆 제어반에서 낮밤 없이 기록지가 이어져 나오는 그림'),
             ('02 · ALARM', '이상 징후를 먼저 알려드립니다', '기준을 벗어나면 알람으로 알려, 고장&nbsp;전에 대응합니다.', '제어반의 빨간 종이 울리고, 작업자가 휴대폰 알림을 보고 공구함을 들고 오는 그림'),
-            ('03 · ONE PANEL', '제어반 교체와 데이터 구축을 한 번에', '별도 수집장비 없이 제어반 1면으로 제어와 수집을 함께 합니다.', '제어반 하나가 왼쪽 펌프와 오른쪽 화면에 함께 이어진 그림')],
-        en=[('01 · RECORD', 'Equipment condition recorded 24/7', 'Motor temperature, current, vibration and speed are logged automatically.', 'A control panel wired to a motor-pump prints a record day and night'),
+            ('03 · ONE PANEL', '제어반 교체와 데이터 구축을 한 번에', '별도 수집장비 없이 제어반 1면으로 제어와 수집을 함께 합니다.', '제어반 하나가 왼쪽 펌프와 오른쪽 화면을 함께 맡는 그림')],
+        en=[('01 · RECORD', 'Equipment condition recorded 24/7', 'Motor temperature, current, vibration and speed are logged automatically.', 'A control panel beside a motor-pump prints a record day and night'),
             ('02 · ALARM', 'Early warning of anomalies', 'Alarms fire when values leave your limits, so you act before a failure.', 'A red bell on the panel rings and a worker with a toolbox checks the alert on a phone'),
-            ('03 · ONE PANEL', 'Panel replacement and data in one step', 'One panel handles control and data, with no extra collection hardware.', 'One control panel wired to both a pump and a screen')]),
+            ('03 · ONE PANEL', 'Panel replacement and data in one step', 'One panel handles control and data, with no extra collection hardware.', 'One control panel serving both a pump and a screen')]),
     'dcwhy': dict(page='equipment-data-collection.html', old=['<div class="aiw">'], cards=['dcwhy-1', 'dcwhy-2', 'dcwhy-3'],
-        ko=[('01 · ANY SIGNAL', '설비가 달라도 하나로', '수집 방식 5종(Modbus·EtherNet/IP·EtherCAT·하드와이어·Socket)으로 설비마다 다른 신호를 지능형 제어반 하나가 받습니다.', '서로 다른 설비 다섯 대가 제어반 하나에 이어진 그림'),
+        ko=[('01 · ANY SIGNAL', '설비가 달라도 하나로', '수집 방식 5종(Modbus·EtherNet/IP·EtherCAT·하드와이어·Socket)으로 설비마다 다른 신호를 지능형 제어반 하나가 받습니다.', '서로 다른 설비 다섯 대를 제어반 하나가 맡는 그림'),
             ('02 · NO GAPS', '끊겨도 빠지지 않는 기록', '통신이 끊긴 동안의 측정값은 제어반에 보관했다가, 연결이 돌아오면 자동으로 다시 보냅니다.', '다리가 들려 길이 끊긴 동안 데이터 상자가 제어반 쪽에 줄지어 기다리는 그림'),
-            ('03 · SECURE', '암호화해서 MES까지', 'MQTT·HTTPS를 TLS로 암호화해 DataHub에 표준 구조로 저장하고, API로 MES·ERP·AI에 전달합니다.', '자물쇠로 잠근 상자가 서버로 가서 가지런히 쌓이고 화면 세 대로 이어진 그림')],
-        en=[('01 · ANY SIGNAL', 'Different machines, one panel', 'Five collection methods (Modbus, EtherNet/IP, EtherCAT, hard-wired, Socket) let one Intelligent Control Panel read signals from different machines.', 'Five different machines wired to one control panel'),
+            ('03 · SECURE', '암호화해서 MES까지', 'MQTT·HTTPS를 TLS로 암호화해 DataHub에 표준 구조로 저장하고, API로 MES·ERP·AI에 전달합니다.', '자물쇠로 잠근 상자가 서버로 가서 가지런히 쌓이고 옆 책상의 화면 세 대로 보는 그림')],
+        en=[('01 · ANY SIGNAL', 'Different machines, one panel', 'Five collection methods (Modbus, EtherNet/IP, EtherCAT, hard-wired, Socket) let one Intelligent Control Panel read signals from different machines.', 'Five different machines served by one control panel'),
             ('02 · NO GAPS', 'Records without gaps', 'Readings taken while the link is down are stored in the panel and resent automatically when the connection returns.', 'Data boxes wait in line at the panel while a drawbridge is up'),
             ('03 · SECURE', 'Encrypted all the way to MES', 'MQTT and HTTPS with TLS encryption deliver data to the DataHub in a standard structure, then to MES, ERP and AI through an API.', 'Padlocked boxes travel to a server, are stored in order and reach three screens')]),
     'where': dict(page='manufacturing.html', old=['<div class="opt-where rv">'], pair=['where-1', 'where-2'],
         ko=('또는', [('클라우드형', '동인엔시스 클라우드에 연결', ['서버 없이 바로 시작', '웹·모바일로 확인', '여러 공장 한 화면'], '공장 두 곳의 데이터가 자물쇠 달린 구름으로 모이고 노트북과 휴대폰으로 보는 그림'),
-                     ('온프레미스형', '고객사 서버·사내망에 설치', ['외부 인터넷 없이 운영', '보유 서버 활용 가능', '보안 정책이 엄격한 현장'], '공장 안에서 제어반, 서버, PC가 이어지고 바깥 인터넷 선은 뽑혀 있는 그림')]),
+                     ('온프레미스형', '고객사 서버·사내망에 설치', ['외부 인터넷 없이 운영', '보유 서버 활용 가능', '보안 정책이 엄격한 현장'], '공장 안에 제어반, 서버, PC가 함께 있고 바깥 인터넷 선은 뽑혀 있는 그림')]),
         en=('or', [('Cloud', 'Connect to DONG-IN ENSIS cloud', ['No server to install', 'Web and mobile access', 'All plants on one screen'], 'Data from two factories goes to one padlocked cloud and is viewed on a laptop and phone'),
-                   ('On-premise', 'Install on your own server', ['No external internet', 'Use your own server', 'Strict security sites'], 'Panel, server and PC are connected inside the factory while the internet cable outside is unplugged')])),
+                   ('On-premise', 'Install on your own server', ['No external internet', 'Use your own server', 'Strict security sites'], 'Panel, server and PC stand together inside the factory while the internet cable outside is unplugged')])),
     'road': dict(page='ai-predictive-maintenance.html', old=['<div class="proc-grid rv"'], five=['road-1', 'road-2', 'road-3', 'road-4', 'road-5'], solo=True,   # solo: 단계와 상관없던 송풍기실 연출 사진을 뺀다
-        ko=[('STEP 1 · 사용 중', '데이터 수집', '지능형 제어반으로 운전 데이터 24시간 기록', '펌프와 이어진 제어반'), ('STEP 2 · 사용 중', '기준값 알람', '기준을 벗어나면 대시보드로 <span style="white-space:nowrap">경고·알람</span>', '기준선을 넘은 눈금 기둥과 빨간 종'),
+        ko=[('STEP 1 · 사용 중', '데이터 수집', '지능형 제어반으로 운전 데이터 24시간 기록', '펌프 옆에 놓인 제어반'), ('STEP 2 · 사용 중', '기준값 알람', '기준을 벗어나면 대시보드로 <span style="white-space:nowrap">경고·알람</span>', '기준선을 넘은 눈금 기둥과 빨간 종'),
             ('STEP 3 · 실증 중', 'AI 이상 탐지', '비지도 학습으로 정상 패턴과 다른 이상 찾기', '두뇌와 돋보기가 기록에서 빨간 물결 하나를 찾은 모습'), ('STEP 4 · 실증 중', '엣지 AI 판단', '학습한 결과를 현장 컨트롤러로 보내 즉시 판단', '모터 옆 컨트롤러 위에 놓인 작은 두뇌'),
             ('STEP 5 · 실증 중', '에너지 절감 제어', '최적 운전값을 PLC로 되돌려 전력 5% 이상 절감 목표', '모터 옆에서 점점 작아지는 번개 모양 셋')],
-        en=[('STEP 1 · In use', 'Data collection', 'Operating data recorded 24/7 by the Intelligent Control Panel', 'A control panel wired to a pump'), ('STEP 2 · In use', 'Threshold alarms', 'Warnings and alarms on the dashboard', 'A gauge past its limit line and a red bell'),
+        en=[('STEP 1 · In use', 'Data collection', 'Operating data recorded 24/7 by the Intelligent Control Panel', 'A control panel beside a pump'), ('STEP 2 · In use', 'Threshold alarms', 'Warnings and alarms on the dashboard', 'A gauge past its limit line and a red bell'),
             ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal', 'A brain and a magnifying glass find one red wave in a record'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to site controllers for instant decisions', 'A small brain on a controller beside a motor'),
             ('STEP 5 · Pilot', 'Energy&#8209;saving control', 'Optimized setpoints back to the PLC, aiming for 5%+ power saving', 'Three lightning bolts getting smaller beside a motor')]),
     # ---- 3차 8곳(대표 요청 2026.12.30 「8곳 모두와 아이콘」). 새로 끼우는 것(before)과 도식을 갈음하는 것(old). 나머지는 아래 INTO ----
@@ -160,8 +161,8 @@ INTO = {
         ko=['공장에서 제어반을 배선하고 검사하는 작업자들', '수소충전소와 선박 앞에 놓인 제어반', '모터 시험 장치와 배 모형 앞에서 데이터를 보는 연구원들'],
         en=['Workers wiring and testing control panels in a workshop', 'A control panel in front of a hydrogen station and a ship', 'Researchers studying data beside a motor test rig and a ship model']),
     'aiwhy': dict(page='ai-predictive-maintenance.html', after='하는 AI</span>', after_en='that builds the panel</span>', grid='<div class="aiw">', kind='pt', img=['aiwhy-1', 'aiwhy-2', 'aiwhy-3'],
-        ko=['모터에 붙인 센서 셋이 제어반으로 이어지고 데이터 상자가 쌓이는 그림', 'AI를 뜻하는 두뇌가 제어반에 알려 주고, 제어반이 펌프를 움직이는 그림', '서랍 넷 가운데 빨간 불이 켜진 하나만 빼서 바꾸는 작업자'],
-        en=['Three sensors on a motor wired to the panel, with data boxes stacking up', 'A brain for AI advises the control panel, and the panel runs the pump', 'A technician swaps the one drawer module with a red lamp while the others stay in'],
+        ko=['모터에 붙인 센서 셋과 제어반 옆으로 데이터 상자가 쌓이는 그림', 'AI를 뜻하는 두뇌가 제어반에 알려 주고, 제어반이 펌프를 움직이는 그림', '서랍 넷 가운데 빨간 불이 켜진 하나만 빼서 바꾸는 작업자'],
+        en=['Three sensors on a motor, a control panel, and data boxes stacking up beside it', 'A brain for AI advises the control panel, and the panel runs the pump', 'A technician swaps the one drawer module with a red lamp while the others stay in'],
         more=dict(ko=['모터의 온도·진동·전류 → 제어반 PLC → 운전&nbsp;데이터 24시간&nbsp;기록', 'AI 분석(최적 운전값 찾기) → 현장 PLC → 설비·모터 → 데이터는 다시&nbsp;AI로', 'VFD 네 대 중 한 대에 고장 징후 → 해당 모듈만 교체, 나머지는 계속&nbsp;운전'],
                   en=['Motor temperature, vibration, current → panel PLC → data logged 24/7', 'AI analytics (optimal setpoints) → site PLC → equipment → data back to&nbsp;AI', 'Fault sign on one of four VFDs → swap this module only, the rest keep&nbsp;running'])),
     'motion': dict(page='plc-schneider-motion.html', after='Line-up</div>', grid='<div class="mo-line rv">', kind='mo', img=['motion-1', 'motion-2', 'motion-3'],
@@ -170,8 +171,8 @@ INTO = {
         ko=['제어반 옆 안테나가 방송하듯 보내고 라디오 세 대가 함께 받는 그림', '창구에서 자물쇠 달린 봉투 하나를 내고 접수증을 받는 그림'],
         en=['A mast beside the panel broadcasts and three radios receive it together', 'One locked envelope handed over at a counter, with a receipt given back']),
     'proc': dict(page='index.html', after='Process</div>', grid='<div class="proc-grid', kind='proc', img=['proc-1', 'proc-2', 'proc-3', 'proc-4'],
-        ko=['태블릿을 들고 펌프를 살펴보는 기술자', '제어반 안을 배선하는 기술자', '서버와 화면을 이은 모습', '제어반 단추를 눌러 펌프를 돌려 보는 기술자'],
-        en=['An engineer with a tablet inspects a pump', 'A technician wires a control panel', 'A server connected to a screen', 'An engineer starts the pump from the control panel']),
+        ko=['태블릿을 들고 펌프를 살펴보는 기술자', '제어반 안을 배선하는 기술자', '서버와 운전 현황 화면이 나란히 놓인 모습', '제어반 단추를 눌러 펌프를 돌려 보는 기술자'],
+        en=['An engineer with a tablet inspects a pump', 'A technician wires a control panel', 'A server beside a screen showing the operating status', 'An engineer starts the pump from the control panel']),
 }
 INTO['dcproc'] = dict(INTO['proc'], page='equipment-data-collection.html')
 # 옛 도식 안에 있던 글(기존 장비 3종, 암호화, 외부 연결 없음 등)은 설명 아래 한 줄로 남긴다
