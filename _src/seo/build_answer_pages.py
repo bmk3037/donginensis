@@ -106,7 +106,7 @@ JSON_KO = '{\n  "equipment_id": "PUMP-01",\n  "timestamp": "2026-10-07T09:30:00+
 PAGES['plc-mqtt.html'] = dict(
     og='img/plc/og_plc.jpg',
     ko=dict(
-        title='PLC 데이터를 MQTT로 서버에 보내는 방법 | 게이트웨이 없이 | 동인엔시스',
+        title='PLC 데이터를 MQTT로 보내는 방법 | 게이트웨이 없이 | 동인엔시스',
         desc='MQTT를 지원하는 PLC는 게이트웨이 없이 브로커에 직접 접속해 운전 데이터를 서버로 보낼 수 있습니다. PLC 확인부터 JSON 구성, TLS 설정, 시운전까지 네 단계로 설명합니다.',
         keywords='PLC MQTT, PLC 데이터 MQTT 전송, PLC 서버 전송, 게이트웨이 없이, MQTT 브로커, PLC JSON, TLS, OPC UA, 클라우드링크, 동인엔시스',
         name='PLC MQTT 데이터 전송', kick='PLC → MQTT → Server', h1='PLC 데이터를 MQTT로<br><span class="rl">서버에 바로 보내는 방법</span>',
