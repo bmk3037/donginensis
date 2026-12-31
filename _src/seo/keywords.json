@@ -176,10 +176,10 @@
  },
  "control-panel-manufacturing.html": {
   "main": [
-   "제어반 제작"
+   "제어반 제작",
+   "자동제어반"
   ],
   "sub": [
-   "자동제어반",
    "PLC 제어반",
    "인버터 제어반",
    "공장검사",
@@ -188,7 +188,8 @@
    "펌프 제어반",
    "송풍기 제어반",
    "양산 제어반",
-   "자동제어판넬"
+   "자동제어판넬",
+   "계장제어반"
   ],
   "en_main": [
    "control panel manufacturer"
@@ -446,10 +447,10 @@
  },
  "ups-replacement.html": {
   "main": [
-   "UPS 교체"
+   "UPS 교체",
+   "이튼 UPS"
   ],
   "sub": [
-   "이튼 UPS",
    "UPS 배터리",
    "설치·시운전",
    "슈나이더"
@@ -484,6 +485,28 @@
    "control panel",
    "PLC",
    "sensor"
+  ]
+ },
+ "smart-factory-supplier.html": {
+  "main": [
+   "스마트공장 공급기업"
+  ],
+  "sub": [
+   "스마트공장 공급기업이란",
+   "도입기업",
+   "스마트공장 지원사업",
+   "PLC 연동",
+   "설비 데이터 수집",
+   "컨소시엄"
+  ],
+  "en_main": [
+   "smart factory supplier"
+  ],
+  "en_sub": [
+   "adopting company",
+   "PLC integration",
+   "equipment data collection",
+   "Korea"
   ]
  }
 }

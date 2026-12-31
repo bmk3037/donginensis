@@ -241,6 +241,87 @@ PAGES['ups-replacement.html'] = dict(
         links=[('inverter.html#ups', 'Inverter, PLC and UPS supply →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('hydrogen-control-system.html', 'Liquid hydrogen station project →')]),
 )
 
+G = 'img/guide/'
+PAGES['smart-factory-supplier.html'] = dict(
+    og='img/news/news-smart-factory-supplier_og.jpg',
+    ko=dict(
+        title='스마트공장 공급기업이란? 하는 일과 고르는 법 | 동인엔시스',
+        desc='스마트공장 공급기업은 정부 스마트공장 지원사업에서 제조기업의 공장에 솔루션과 장비를 공급하고 구축을 맡는 등록 기업입니다. 맡는 구간과 고르기 전에 물어볼 여섯 가지를 설명합니다.',
+        keywords='스마트공장 공급기업, 스마트공장 공급기업이란, 도입기업, 스마트공장 지원사업, 스마트공장 구축, PLC 연동, 설비 데이터 수집, 부산, 동인엔시스',
+        name='스마트공장 공급기업 안내', kick='Smart Factory Supplier', h1='스마트공장 공급기업,<br><span class="rl">무슨 일을 하나요</span>',
+        key=('정부 지원사업에서 공장의 스마트공장 구축을 맡는 등록 기업입니다.', '동인엔시스는 PLC 연동·설비 데이터 수집·제어반을 맡습니다.'),
+        cta='지원사업 상담하기 →', opt='스마트공장 지원사업 활용', ft='스마트공장 지원사업<br><span class="b">상담</span>',
+        fl='연결할 설비와 지금 쓰는 생산관리 시스템을 알려 주세요. 준비 중인 지원사업이 있으면 사업 이름도 함께 적어 주세요.',
+        secs=[
+            ('What', '도입기업과 함께 계획하고,<br><span class="b">공급기업이 구축합니다</span>',
+             '<b>스마트공장 공급기업은 정부 스마트공장 지원사업에서 제조기업(도입기업)의 공장에 솔루션과 자동화 장비를 공급하고 구축을 맡는 회사입니다. 스마트공장 사업관리시스템(smart-factory.kr)에 공급기업으로 등록돼 있어야 지원사업 과제에 참여할 수 있습니다.</b> 사업 계획은 도입기업과 공급기업이 함께 세웁니다.',
+             [('icons', [('building-factory-2', '도입기업', '시스템을 들이는 제조기업입니다. 구축이 끝나면 직접 운영합니다'), ('tool', '공급기업', '솔루션과 장비를 공급하고 구축을 맡습니다. 사업관리시스템에 등록돼 있어야 합니다'), ('file-description', '사업 계획', '두 회사가 컨소시엄을 이뤄 함께 세웁니다. 풀려는 문제와 구축 범위를 적습니다')])]),
+            ('Scope', '공급기업마다<br><span class="b">맡는 구간이 다릅니다</span>',
+             '이름은 같은 공급기업이어도 잘하는 구간이 다릅니다. 우리 공장에 지금 필요한 일이 어느 구간인지 먼저 정하면 만날 회사가 줄어듭니다.',
+             [('fig', '공급기업이 맡는 세 구간', 'img/explain/pack.webp', '계단 세 칸에 제어반과 펌프, 서버와 화면, AI 분석이 차례로 놓인 그림',
+               [('현장 구간', '제어반·PLC·센서를 연결하고 설비 데이터를 꺼냅니다'), ('관리 구간', 'MES처럼 생산 계획·실적·품질을 관리하는 소프트웨어를 만듭니다'), ('분석 구간', '모인 데이터로 불량이나 이상을 찾는 AI를 만듭니다')]),
+              ('note', '<b>생산 실적을 아직 손으로 입력하고 있다면 현장 구간이 먼저입니다.</b> 설비에서 값이 저절로 올라와야 그 위에 얹는 관리 소프트웨어와 AI가 쓸 데이터가 생깁니다.')]),
+            ('Checklist', '고르기 전에<br><span class="b">물어볼 여섯 가지</span>', '',
+             [('icons', [('search', '1. 등록 여부', '사업관리시스템(smart-factory.kr)의 「공급기업검색」에서 등록돼 있는지 확인합니다'), ('engine', '2. 비슷한 설비 경험', '업종 이름보다 설비 종류가 중요합니다. 펌프와 포장기는 다른 일입니다'), ('plug-connected', '3. 우리 PLC 연결', 'PLC 제조사와 기종을 알려 주고, 값을 꺼내는 방법을 들어 봅니다')]),
+              ('icons', [('clock', '4. 설비 정지 시간', '구축 기간보다 설비를 세우는 시간이 더 큰 비용일 때가 많습니다'), ('list-details', '5. 직접 하는 범위', '직접 하는 일과 다른 회사에 맡기는 일을 나눠서 묻습니다'), ('settings', '6. 구축 뒤 관리', '프로그램을 고치거나 센서가 고장 났을 때 연락할 곳을 정합니다')]),
+              ('note', '<b>선정을 장담하거나 기업 부담금을 대신 내 주겠다는 제안은 받아들이지 않습니다.</b> 선정은 평가로 정해지고, 부담금을 대신 내 주는 일은 지원사업에서 금지하는 부정행위입니다.')]),
+            ('DONG-IN ENSIS', '동인엔시스가<br><span class="b">맡는 구간</span>',
+             '동인엔시스는 스마트공장 공급기업으로 등록돼 있고, 세 구간 가운데 현장 구간을 맡습니다. IT·AI 연계가 필요하면 그 분야 전문기업과 컨소시엄으로 진행합니다.',
+             [('cards', [(G + 'plc-lan.jpg', 'PLC 연동', '기존 PLC·인버터에서 운전 값을 읽습니다. 운전 로직은 바꾸지 않습니다', '제어반 안의 PLC에 랜선이 꽂혀 있는 모습'), (G + 'office-dashboard.jpg', '설비 데이터 수집', 'PLC가 모은 값을 서버로 보내고 사무실 화면으로 봅니다', '사무실 모니터에 설비 운전 값 그래프가 떠 있는 모습'), (G + 'panel-wiring.jpg', '제어반 제작', '필요하면 제어반을 새로 만들거나 바꿉니다', '작업장에서 제어반을 배선하는 모습')], SHOT['ko'])]),
+        ],
+        faq=[
+            ('스마트공장 공급기업이란 무엇인가요?', '스마트공장 공급기업은 정부 스마트공장 지원사업에서 도입기업(제조기업)의 공장에 솔루션과 자동화 장비를 공급하고 구축을 맡는 회사입니다. 스마트공장 사업관리시스템(smart-factory.kr)에 공급기업으로 등록돼 있어야 지원사업 과제에 참여할 수 있습니다.'),
+            ('도입기업과 공급기업은 무엇이 다른가요?', '도입기업은 자기 공장에 스마트공장 시스템을 들이는 제조기업이고, 공급기업은 그 시스템을 공급하고 구축하는 회사입니다. 지원사업을 신청할 때는 두 회사가 컨소시엄을 이뤄 사업 계획을 함께 세우고, 구축이 끝나면 도입기업이 운영합니다.'),
+            ('등록된 스마트공장 공급기업은 어디서 찾나요?', '스마트공장 사업관리시스템(smart-factory.kr) 첫 화면의 「공급기업검색」에서 찾아볼 수 있습니다. 상담하려는 회사가 공급기업으로 등록돼 있는지도 여기서 확인합니다.'),
+            ('스마트공장 공급기업은 어떻게 고르나요?', '먼저 우리 공장에 필요한 일이 현장(설비 연결), 관리(MES), 분석(AI) 가운데 어느 구간인지 정합니다. 그 구간을 직접 해 본 공급기업을 두세 곳 만나 같은 설비 목록을 건네고, 돌아온 구성도와 일정표를 비교합니다. 등록 여부, 비슷한 설비 경험, PLC 연결 방법, 설비 정지 시간, 직접 하는 범위, 구축 뒤 관리를 묻습니다.'),
+            ('MES부터 들여야 하나요, 설비 데이터부터 모아야 하나요?', '생산 실적을 사람이 손으로 입력하고 있다면 설비 데이터 수집이 먼저입니다. 그대로 MES를 얹으면 입력하는 수고가 남습니다. 설비 값은 이미 모이는데 부서마다 엑셀이 따로 돌고 있다면 관리 소프트웨어가 먼저일 수 있습니다. 제조 AI는 학습할 운전 기록이 쌓여 있는지부터 확인합니다.'),
+            ('공급기업을 만나기 전에 무엇을 준비하나요?', '네 가지를 적어 두면 상담이 빨라집니다. 대상 설비 목록(이름·대수·모터 용량), PLC 제조사와 기종(모르면 제어반 안쪽 사진), 지금 쓰는 점검일지나 생산일지 양식, 그리고 가장 풀고 싶은 문제 한 문장입니다.'),
+            ('동인엔시스는 스마트공장 공급기업으로 등록돼 있나요?', '네. 동인엔시스는 중소벤처기업부 스마트공장 공급기업으로 등록돼 있고(2026년 10월 보도자료), 등록에 이어 공급기업 역량진단도 신청했습니다. <a href="news-smart-factory-supplier.html">스마트공장 공급기업 등록 보도자료 →</a>'),
+            ('동인엔시스는 어느 구간을 맡나요?', '현장 구간을 맡습니다. PLC 연동과 설비 데이터 수집, 제어반 제작만 필요하면 설계부터 시운전까지 직접 합니다. IT·AI 연계가 필요하면 그 분야 전문기업과 컨소시엄으로 진행하며, 사업 참여 방식은 해당 공고의 기준을 따릅니다.'),
+            ('2027년 스마트공장 지원사업 신청 마감은 언제인가요?', '2027년 공고 기준으로 정부일반형·제조AI특화 스마트공장은 2027년 1월 6일 17시, 자동화공정 구축은 2027년 1월 21일 17시가 신청 마감입니다. 지원 비율·한도와 자격은 사업별 공고 기준을 따릅니다. <a href="smart-factory.html#support-2027">지원사업 유형 보기 →</a>'),
+            ('지원사업에 선정되지 않으면 구축할 수 없나요?', '아닙니다. 지원사업 없이도 구축할 수 있습니다. 정지 손실이 크거나 고장이 잦은 설비 한두 대부터 시작해 범위를 넓히는 방법도 있습니다.'),
+        ],
+        links=[('smart-factory.html', '스마트공장 구축 →'), ('process-automation.html', '공정자동화 지원사업 →'), ('equipment-data-collection.html', '설비 데이터 수집 →')]),
+    en=dict(
+        title='Smart Factory Suppliers in Korea: What They Do | DONG-IN ENSIS',
+        desc='A registered smart factory supplier in Korea provides the solution and builds it in the manufacturer’s plant. What suppliers do, and six questions to ask.',
+        keywords='smart factory supplier, Korea smart factory program, adopting company, PLC integration, equipment data collection, Busan, Korea, DONG-IN ENSIS',
+        name='Smart factory supplier guide', kick='Smart Factory Supplier', h1='Smart factory supplier:<br><span class="rl">what does it do?</span>',
+        key=('A registered company that builds the smart factory in government-supported projects.', 'We handle PLC integration, equipment data collection and control panels.'),
+        cta='Ask about support programs →', opt='Smart factory support programs', ft='Support program<br><span class="b">consultation</span>',
+        fl='Tell us which equipment to connect and which production system you use. If you are preparing for a support program, add its name.',
+        secs=[
+            ('What', 'Planned together,<br><span class="b">built by the supplier</span>',
+             '<b>In Korea’s government smart factory programs, a smart factory supplier provides the solution and automation equipment and builds the system in the manufacturer’s plant. A supplier must be registered in the Smart Factory project management system (smart-factory.kr) to take part in a supported project.</b> The manufacturer and the supplier draw up the project plan together.',
+             [('icons', [('building-factory-2', 'Adopting company', 'The manufacturer that introduces the system and operates it after the build'), ('tool', 'Supplier', 'Provides the solution and equipment and builds it. Must be registered in the management system'), ('file-description', 'Project plan', 'Written together as a consortium: the problem to solve and the scope of the build')])]),
+            ('Scope', 'Each supplier covers<br><span class="b">a different layer</span>',
+             'Suppliers share a name but differ in what they do best. Decide which layer your plant needs now and the list of companies to meet gets shorter.',
+             [('fig', 'Three layers a supplier may cover', 'img/explain/pack.webp', 'Three steps showing a control panel and pump, a server with screens, and AI analysis',
+               [('Shop-floor layer', 'Connects control panels, PLCs and sensors and brings out equipment data'), ('Management layer', 'Builds software such as MES for production plans, results and quality'), ('Analysis layer', 'Builds AI that finds defects or anomalies in the collected data')]),
+              ('note', '<b>If production results are still typed in by hand, start with the shop-floor layer.</b> Values must come up from the equipment by themselves before management software and AI have data to use.')]),
+            ('Checklist', 'Six questions to ask<br><span class="b">before you choose</span>', '',
+             [('icons', [('search', '1. Registration', 'Check in the supplier search on smart-factory.kr that the company is registered'), ('engine', '2. Similar equipment', 'The type of equipment matters more than the industry. A pump and a packing machine are different jobs'), ('plug-connected', '3. Your PLC', 'Give the PLC maker and model and ask how the values will be read')]),
+              ('icons', [('clock', '4. Downtime', 'Stopping equipment often costs more than the length of the project'), ('list-details', '5. In-house scope', 'Ask separately what they do themselves and what they subcontract'), ('settings', '6. After the build', 'Agree whom to call when a program needs changing or a sensor fails')]),
+              ('note', '<b>Turn down anyone who guarantees selection or offers to pay your share of the cost.</b> Selection is decided by evaluation, and paying the company’s share for it is a prohibited practice in these programs.')]),
+            ('DONG-IN ENSIS', 'The layer<br><span class="b">we cover</span>',
+             'DONG-IN ENSIS is a registered smart factory supplier and covers the shop-floor layer. When IT or AI is needed, we work in a consortium with specialists in that field.',
+             [('cards', [(G + 'plc-lan.jpg', 'PLC integration', 'Reads operating values from existing PLCs and drives without changing the control logic', 'A network cable plugged into a PLC inside a control panel'), (G + 'office-dashboard.jpg', 'Equipment data collection', 'The PLC sends the values to a server and they appear on an office screen', 'An office monitor showing trends of equipment values'), (G + 'panel-wiring.jpg', 'Control panels', 'We build or replace control panels where needed', 'Wiring a control panel in the workshop')], SHOT['en'])]),
+        ],
+        faq=[
+            ('What is a smart factory supplier in Korea?', 'In Korea’s government smart factory programs, a smart factory supplier provides the solution and automation equipment and builds the system in the plant of the adopting manufacturer. A supplier must be registered in the Smart Factory project management system (smart-factory.kr) to take part in a supported project.'),
+            ('How is the adopting company different from the supplier?', 'The adopting company is the manufacturer that introduces a smart factory system in its own plant. The supplier provides and builds that system. When applying for a program they form a consortium and draw up the project plan together, and the adopting company operates the system after the build.'),
+            ('Where can we find registered smart factory suppliers?', 'Use the supplier search on the front page of the Smart Factory project management system (smart-factory.kr). You can also check there whether a company you are talking to is registered.'),
+            ('How do we choose a smart factory supplier?', 'First decide which layer your plant needs: shop floor (equipment connection), management (MES) or analysis (AI). Meet two or three suppliers with direct experience in that layer, give each the same equipment list, and compare the diagrams and schedules they return. Ask about registration, similar equipment, how your PLC will be read, downtime, in-house scope and support after the build.'),
+            ('MES first, or equipment data first?', 'If production results are typed in by hand, collect equipment data first; adding an MES on top leaves the typing in place. If equipment values are already collected but each department keeps its own spreadsheets, management software may come first. For manufacturing AI, check that enough operating history has been recorded.'),
+            ('What should we prepare before meeting a supplier?', 'Four things speed up the first meeting: a list of the equipment (name, quantity, motor rating), the PLC maker and model (or a photo inside the panel), the inspection or production log form you use today, and one sentence on the problem you most want to solve.'),
+            ('Is DONG-IN ENSIS a registered smart factory supplier?', 'Yes. DONG-IN ENSIS is registered as a smart factory supplier with Korea’s Ministry of SMEs and Startups (press release, October 2026) and has applied for the supplier capability assessment. <a href="news-smart-factory-supplier.html">Read the press release →</a>'),
+            ('Which layer does DONG-IN ENSIS cover?', 'The shop-floor layer. When only PLC integration, equipment data collection and control panels are needed, we do everything from design to commissioning. When IT or AI is needed, we work in a consortium with specialists; how companies take part follows the rules of each program notice.'),
+            ('When is the deadline for the 2027 programs?', 'Under the 2027 notices, applications for the general and manufacturing-AI smart factory programs close at 17:00 on January 6, 2027, and for the automated process program at 17:00 on January 21, 2027. Support rates, limits and eligibility follow each notice. <a href="smart-factory.html">See our smart factory services →</a>'),
+            ('Can we build without being selected for a program?', 'Yes. A system can be built without a support program. One way is to start with one or two machines that fail often or are costly to stop, then widen the scope.'),
+        ],
+        links=[('smart-factory.html', 'Smart factory →'), ('process-automation.html', 'Process automation program →'), ('equipment-data-collection.html', 'Equipment data collection →')]),
+)
+
 CSS = ('<style>' + sp.style() + '.ap-code{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:20px;align-items:start}.ap-code>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px 22px}.ap-code h3{margin:0 0 12px;font-size:17px;color:#0A2A55}.ap-code pre{margin:0;padding:16px 18px;border-radius:8px;background:#F5F7FA;font:15px/1.7 Consolas,Menlo,monospace;color:#0A2A55;overflow-x:auto}.ap-code p{margin:14px 0 0;font-size:15.5px;line-height:1.7;color:var(--ink)}@media (max-width:900px){.ap-code{grid-template-columns:1fr}}</style>')
 
 
@@ -250,6 +331,8 @@ FORM = {
     ('plc-mqtt.html', 'en'): ('PLC model, values to send, where they should go (in-house server, cloud, MES), preferred schedule, etc.', 'PLC support, sending method, expected schedule'),
     ('ups-replacement.html', 'ko'): ('기존 UPS 모델명, 연결된 장비, 버텨야 하는 시간, 지금 증상, 희망 일정 등을 자유롭게 적어 주십시오.', '배터리·본체 교체 범위, 필요한 용량, 예상 일정'),
     ('ups-replacement.html', 'en'): ('Existing UPS model, connected devices, backup time needed, current symptoms, preferred schedule, etc.', 'Battery or unit replacement, required capacity, expected schedule'),
+    ('smart-factory-supplier.html', 'ko'): ('연결할 설비, PLC 기종, 지금 쓰는 생산관리 시스템, 준비 중인 지원사업 이름 등을 자유롭게 적어 주십시오.', '맡을 수 있는 구간, 권장 구성, 예상 일정'),
+    ('smart-factory-supplier.html', 'en'): ('Equipment to connect, PLC model, current production system, the support program you are preparing for, etc.', 'Layer we can cover, recommended configuration, expected schedule'),
 }
 
 

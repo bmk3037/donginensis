@@ -86,7 +86,7 @@ TX = {
         pr=[(P + 'line-overview.jpg', '설비 전체', '멀리서 한 장', '컨베이어와 프레스 라인 전체 모습'), ('img/plc/plc-rack-inverter.jpg', '제어반 안쪽', '전기 담당자가 안전을 확인하고', '제어반 안의 PLC와 인버터'), (P + 'manual.jpg', '지금 작업 모습', '사람이 하는 일이 보이게', '작업자가 손으로 부품을 옮기는 모습')],
         pr_f='제어반을 직접 열거나 만지지 마세요. 전기 담당자가 찍기 어려우면 이 사진 없이 상담하셔도 됩니다. 사진은 상담 뒤에 이메일 dongin@donginmne.com으로 보내 주시면 됩니다.',
         faq_h='공정자동화 지원사업<br><span class="b">자주 묻는 질문</span>',
-        links=[('smart-factory.html', '스마트공장 구축 →'), ('control-panel-manufacturing.html', '제어반 제작 →'), ('equipment-data-collection.html', '설비 데이터 수집 →'), ('plc-schneider-motion.html', '서보·모션 제어 →')],
+        links=[('smart-factory.html', '스마트공장 구축 →'), ('control-panel-manufacturing.html', '제어반 제작 →'), ('equipment-data-collection.html', '설비 데이터 수집 →'), ('smart-factory-supplier.html', '스마트공장 공급기업이란? →')],
         opt='공정자동화 지원사업'),
     'en': dict(
         kick='2027 Process Automation Program', h1='Automate the equipment you have<br><span class="rl">and collect its data.</span>',
@@ -110,7 +110,7 @@ TX = {
         pr=[(P + 'line-overview.jpg', 'The whole machine', 'One shot from a distance', 'A whole conveyor and press line'), ('img/plc/plc-rack-inverter.jpg', 'Inside the panel', 'Taken by a qualified electrician', 'PLC and drives inside a control panel'), (P + 'manual.jpg', 'The work today', 'Show what people do by hand', 'Workers moving parts by hand')],
         pr_f='Do not open the panel or touch anything inside yourself. If a qualified electrician cannot take the photo safely, we can start without it. After we talk, email the photos to dongin@donginmne.com.',
         faq_h='Process automation<br><span class="b">FAQ</span>',
-        links=[('smart-factory.html', 'Smart factory →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('plc-programming.html', 'PLC programming →')],
+        links=[('smart-factory.html', 'Smart factory →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('smart-factory-supplier.html', 'What is a smart factory supplier? →')],
         opt='Process automation program'),
 }
 
