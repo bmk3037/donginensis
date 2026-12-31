@@ -261,7 +261,7 @@ def prep_icons():
 
 if __name__ == '__main__':
     for L, faq in ((KO, FAQ_KO), (EN, FAQ_EN)):
-        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og='img/news/news-plc-data-collection_og.jpg?v=20261231p')
+        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og='img/news/news-plc-data-collection_og.jpg?v=20261231u')
         page = top + body(L['lang'], faq_html, prep_icons()).rstrip() + '\n' + bottom
         # 문의 양식 관심 분야 맨 앞에 클라우드링크 항목(공통 양식은 smart-factory.html에서 가져오므로 여기서만 더함)
         opt = ('클라우드링크 (MQTT·HTTPS 서버 연동)' if L['lang'] == 'ko' else 'CloudLink (MQTT / HTTPS to server)')
