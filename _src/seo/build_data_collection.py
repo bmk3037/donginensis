@@ -117,7 +117,7 @@ BODY_KO = '''<section class="sub-hero">
       </ul>
     </div>
     <figure class="prod-img rv">
-      <img src="img/apps/mfg-vibration.jpg" width="%%W1%%" height="%%H1%%" alt="설비 데이터 수집 – 펌프 옆에서 태블릿으로 운전 데이터를 확인하는 작업자와 지능형 제어반" loading="lazy" style="height:auto">
+      <img src="img/apps/mfg-vibration.jpg?v=20261231p" width="%%W1%%" height="%%H1%%" alt="설비 데이터 수집 – 펌프 옆에서 태블릿으로 운전 데이터를 확인하는 작업자와 지능형 제어반" loading="lazy" style="height:auto">
       <figcaption>펌프 운전 데이터를 현장에서 바로 확인합니다(이해를 돕기 위한 연출 이미지)</figcaption>
     </figure>
   </div>
@@ -224,7 +224,7 @@ BODY_EN = '''<section class="sub-hero">
       </ul>
     </div>
     <figure class="prod-img rv">
-      <img src="../img/apps/mfg-vibration.jpg" width="%%W1%%" height="%%H1%%" alt="Equipment data collection: a worker checking pump operating data on a tablet next to an Intelligent Control Panel" loading="lazy" style="height:auto">
+      <img src="../img/apps/mfg-vibration.jpg?v=20261231p" width="%%W1%%" height="%%H1%%" alt="Equipment data collection: a worker checking pump operating data on a tablet next to an Intelligent Control Panel" loading="lazy" style="height:auto">
       <figcaption>Checking pump operating data on site (staged image for illustration)</figcaption>
     </figure>
   </div>
@@ -358,7 +358,7 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '</style>')   # 첫 화면 사진은 css/visual-03.css
 
 
-def shell(L, faq, page=PAGE, css=None, og='img/news/scene-edge-controller.jpg'):
+def shell(L, faq, page=PAGE, css=None, og='img/news/scene-edge-controller.jpg?v=20261231p'):
     """본문만 빼고 나머지(머리말·메뉴·문의 양식·바닥글·구조화 데이터)를 만든다. 다른 전용 페이지(build_cloudlink.py)도 같이 쓴다."""
     css = CSS if css is None else css
     url_ko, url_en = f'https://donginensis.com/{page}', f'https://donginensis.com/en/{page}'

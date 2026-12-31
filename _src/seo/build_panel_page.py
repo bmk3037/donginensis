@@ -11,9 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plc_page import build  # noqa: E402
 
 NAME = 'control-panel-manufacturing.html'
-IMGS = {'main': ('img/panel/panel-workshop-wiring.jpg', 1280, 720), 'side': ('img/panel/panel-wire-marking.jpg', 1280, 720),
-        'wide': ('img/panel/panel-factory-test.jpg', 1280, 720)}
-OG = 'https://donginensis.com/img/panel/og_panel.jpg'
+IMGS = {'main': ('img/panel/panel-workshop-wiring.jpg?v=20261231p', 1280, 720), 'side': ('img/panel/panel-wire-marking.jpg?v=20261231p', 1280, 720),
+        'wide': ('img/panel/panel-factory-test.jpg?v=20261231p', 1280, 720)}
+OG = 'https://donginensis.com/img/panel/og_panel.jpg?v=20261231p'
 FAT_KO = '외관·명판, 외함·보호등급, 공간·연면거리, 기계적 동작, 보호기기 설정값, 절연저항, 내전압, 보호접지, 전원·상순, I/O·통신, 인터록·비상정지, 인버터·PLC, 알람·보호'
 FAT_EN = ('appearance and nameplate, enclosure and IP rating, clearance and creepage, mechanical operation, protective device settings, '
           'insulation resistance, dielectric withstand, protective earth, power and phase sequence, I/O and communication, '
