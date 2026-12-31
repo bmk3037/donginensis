@@ -9,7 +9,7 @@ import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 V = 1
 # 그림만 다시 그렸을 때 올린다. 2026.12.30 검수: 제어반 두 문 모두 손잡이는 왼쪽·경첩은 오른쪽, 열린 문 안쪽에는 화면의 뒷면, 전선은 바닥에 놓고 전선 구멍으로, 로봇은 틀에 고정
-VER = {'checkup': 3, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 motion-3 pack panel proc-2 proc-3 record road-1 send-1 send-2 ship steps ups-1 ups-2 ways-1 ways-2 ways-3 where-2'.split(), 2)}
+VER = {'checkup': 4, **dict.fromkeys('aiwhy-1 aiwhy-2 base-1 base-2 bridge dcwhy-1 dcwhy-2 dcwhy-3 direct-1 direct-2 fan-1 fan-2 gain-1 gain-2 gain-3 gate h2-1 h2-2 know-2 know-3 motion-3 pack panel proc-2 proc-3 record road-1 send-1 send-2 ship steps ups-1 ups-2 ways-1 ways-2 ways-3 where-2'.split(), 2)}
 def v(n): return VER.get(n, V)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
@@ -26,8 +26,8 @@ FIGS = {
         en=('Sent straight to the server', '', [('With a collection PC', 'It comes at set times. Alarms in between can be missed.'), ('With CloudLink', 'Sent right away.')],
             ['A person carries boxes on a cart while one red box is left beside the control panel', 'Boxes run without a break on a blue track from the control panel to the server'])),
     'checkup': dict(page='manufacturing.html', kicker='Benefits', before='<div class="aiw">', cols='1.05fr .9fr 1.05fr', img=[('checkup', '6/motor-checkup.png', 165, 985)],
-        ko=('모터도 건강검진이 필요합니다', '모터에 청진기를 대고, 심전도 같은 기록과 제어반이 이어진 그림', [('측정', '온도·전류·진동을 잽니다'), ('비교', '평소와 같은지 봅니다'), ('기록', '24시간 남깁니다')]),
-        en=('Motors need check-ups too', 'A stethoscope on a motor, a heartbeat-like record and a control panel connected to it', [('Measure', 'Temperature, current, vibration'), ('Compare', 'With normal'), ('Record', '24 hours a day')])),
+        ko=('모터도 건강검진이 필요합니다', '모터에 청진기를 대고, 평소와 달라진 운전 기록 화면과 제어반이 나란히 있는 그림', [('측정', '온도·전류·진동을 잽니다'), ('비교', '평소와 같은지 봅니다'), ('기록', '24시간 남깁니다')]),
+        en=('Motors need check-ups too', 'A stethoscope on a motor, a screen showing a change in its operating record, and a control panel', [('Measure', 'Temperature, current, vibration'), ('Compare', 'With normal'), ('Record', '24 hours a day')])),
     'learn': dict(page='ai-predictive-maintenance.html', kicker='Data', before='</section>', cols='2.2fr 1fr', img=[('learn', '2/one-of-many.png', 300, 800)],
         ko=('평소와 다른 하나를 찾습니다', '모터에서 나온 똑같은 파란 기록 카드들 사이에서 돋보기가 빨간 기록 한 장을 찾은 그림', [('평소 기록', 'AI가 먼저 배웁니다'), ('다른 기록 <em>실증 중</em>', 'AI가 찾아냅니다')]),
         en=('Find the one that is different', 'Among identical blue record cards from a motor, a magnifying glass finds one red record', [('Normal records', 'AI learns these first'), ('Different <em>In pilot</em>', 'AI finds it')])),
