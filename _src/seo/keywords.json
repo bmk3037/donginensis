@@ -398,5 +398,69 @@
    "on-premises",
    "firewall"
   ]
+ },
+ "smart-control-panel.html": {
+  "main": [
+   "지능형 제어반"
+  ],
+  "sub": [
+   "지능형 제어반이란",
+   "일반 제어반",
+   "PLC",
+   "운전 데이터",
+   "분전반"
+  ],
+  "en_main": [
+   "Intelligent Control Panel"
+  ],
+  "en_sub": [
+   "conventional",
+   "PLC",
+   "operating data"
+  ]
+ },
+ "plc-mqtt.html": {
+  "main": [
+   "PLC",
+   "MQTT"
+  ],
+  "sub": [
+   "게이트웨이 없이",
+   "브로커",
+   "JSON",
+   "TLS",
+   "OPC UA",
+   "클라우드링크"
+  ],
+  "en_main": [
+   "PLC",
+   "MQTT"
+  ],
+  "en_sub": [
+   "gateway",
+   "broker",
+   "JSON",
+   "TLS",
+   "OPC UA"
+  ]
+ },
+ "ups-replacement.html": {
+  "main": [
+   "UPS 교체"
+  ],
+  "sub": [
+   "이튼 UPS",
+   "UPS 배터리",
+   "설치·시운전",
+   "슈나이더"
+  ],
+  "en_main": [
+   "UPS replacement"
+  ],
+  "en_sub": [
+   "Eaton UPS",
+   "battery",
+   "commission"
+  ]
  }
 }

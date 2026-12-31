@@ -42,9 +42,12 @@
 ## 주요 페이지
 - [회사소개](https://donginensis.com/company.html)
 - [제조업체 도입 안내](https://donginensis.com/manufacturing.html)
+- [지능형 제어반이란(일반 제어반·지능형 분전반과 다른 점, 맞는 현장, 표준 10~12주)](https://donginensis.com/smart-control-panel.html)
 - [동인엔시스 클라우드링크(PLC 안에서 돌아가는 통신 프로그램, JSON·XML을 MQTT·HTTPS로 직접 전송, 원격 데이터 수집에 적용)](https://donginensis.com/cloudlink.html)
+- [PLC 데이터를 MQTT로 서버에 보내는 방법(게이트웨이 없이, PLC 확인·JSON·TLS·시운전 네 단계)](https://donginensis.com/plc-mqtt.html)
 - [설비 데이터 수집(게이트웨이 없이 제어반 PLC가 서버로 직접 전송, 일반 센서·Edge 게이트웨이와 비교)](https://donginensis.com/equipment-data-collection.html)
 - [인버터·PLC·UPS 공급(후지·슈나이더 인버터·PLC 주력, 이튼·슈나이더(APC) UPS 취급 — 공급·설치·시운전·UPS·배터리 교체·제어반 내장 납품)](https://donginensis.com/inverter.html)
+- [UPS 교체 시기와 순서 · 이튼 UPS 고르는 법(배터리 3~5년, 교체 5단계, 이튼·슈나이더(APC) 취급)](https://donginensis.com/ups-replacement.html)
 - [IT기업 협업(OT 파트너)](https://donginensis.com/partner.html)
 - [제어반 제작(자동제어반·PLC 제어반·인버터 제어반, 출하 전 13개 항목 공장검사)](https://donginensis.com/control-panel-manufacturing.html)
 - [PLC 프로그램 개발](https://donginensis.com/plc-programming.html)
@@ -79,8 +82,11 @@
 - What is an Intelligent Control Panel? An Intelligent Control Panel is a control panel that runs equipment such as motors and pumps with a PLC and also collects operating data such as temperature, current and vibration, sending it straight to a server or the cloud. Because the PLC that controls the equipment also sends the data, no separate collection gateway or industrial PC is needed. When a reading goes out of range, the person in charge is notified.
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
 - DONG-IN ENSIS CloudLink: our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. It also works on a closed on-premises network: the PLC sends once to an in-house MQTT broker, and web screens, databases and the MES receive it from there. With only one or two receiving systems, a direct OPC UA connection is simpler; high-speed vibration needs dedicated acquisition equipment. Deployed for remote data collection at a customer site (Schneider M262): https://donginensis.com/en/cloudlink.html
+- What an Intelligent Control Panel is and how it differs from a conventional panel: https://donginensis.com/en/smart-control-panel.html
+- How to send PLC data to a server over MQTT without a gateway: https://donginensis.com/en/plc-mqtt.html
 - Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
 - Inverter, PLC and UPS supply (Fuji and Schneider drives/PLCs; Eaton and Schneider (APC) UPS units; replacement, setup, commissioning, UPS and battery replacement): https://donginensis.com/en/inverter.html
+- UPS replacement (when and how) and choosing an Eaton UPS: https://donginensis.com/en/ups-replacement.html
 - Cloud-based digital twin and PWA dashboards/alarms are built and in operation.
 - The AI-based predictive maintenance solution is currently in pilot (PoC) validation. "750+" refers to control system projects delivered, not AI training data.
 - The company writes its own PLC programs, so one company covers data collection through to the PLC control link. Sending AI-optimized setpoints back to the site PLC is in pilot; interlocks and final control stay with the site PLC.
