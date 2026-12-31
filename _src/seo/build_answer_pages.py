@@ -6,6 +6,8 @@
 - 내용은 홈페이지에 이미 있는 사실만 쓴다. AI 이상 탐지는 「실증 중」, 이튼·APC UPS는 「취급」(공식 파트너 아님), 「UPS 수리」는 쓰지 않는다.
   M262 적용 사례의 고객사 이름은 적지 않는다. M262 밖의 지원 PLC 기종도 적지 않는다.
 - 첫 문단은 질문의 답부터 쓰고, 뜻을 설명하는 문장에 회사 이름을 넣는다(AI가 문장을 가져갈 때 이름이 함께 나오게).
+- 검색어 나누기(2026.12.31): 「지능형 제어반」 1순위는 메인(index.html)이 맡고, smart-control-panel.html은 「지능형 제어반이란」(뜻을 묻는 검색)을 맡는다.
+  그래서 이 페이지로 오는 링크 글자는 「지능형 제어반이란?」으로, 이 페이지에서 메인 제품 칸으로 가는 링크 글자는 「동인엔시스 지능형 제어반」으로 쓴다.
 - 머리말·메뉴·문의 양식·바닥글은 build_data_collection.py의 shell()이 만든다. 메뉴에는 넣지 않고 관련 페이지에서 연결한다.
 """
 import json, os, re, subprocess, sys
@@ -28,9 +30,9 @@ PAGES['smart-control-panel.html'] = dict(
     og='img/panel/og_panel.jpg',
     ko=dict(
         title='지능형 제어반이란? 일반 제어반과 다른 점 | 동인엔시스',
-        desc='동인엔시스의 지능형 제어반은 PLC로 모터·펌프를 제어하면서 온도·전류·진동 같은 운전 데이터까지 모아 서버나 클라우드로 보내는 제어반입니다. 일반 제어반과 다른 점을 그림으로 설명합니다.',
-        keywords='지능형 제어반, 지능형 제어반이란, 스마트 제어반, 일반 제어반, 제어반 데이터 수집, PLC 제어반, 설비 모니터링, 예지보전, 부산, 동인엔시스',
-        name='지능형 제어반', kick='Intelligent Control Panel', h1='지능형 제어반이란?<br><span class="rl">움직이고, 기록합니다.</span>',
+        desc='지능형 제어반이란? 동인엔시스의 지능형 제어반은 PLC로 모터·펌프를 제어하면서 운전 데이터까지 모아 서버나 클라우드로 보내는 제어반입니다. 일반 제어반과 다른 점을 그림으로 설명합니다.',
+        keywords='지능형 제어반이란, 지능형 제어반, 스마트 제어반, 일반 제어반, 제어반 데이터 수집, PLC 제어반, 설비 모니터링, 예지보전, 부산, 동인엔시스',
+        name='지능형 제어반', crumb='지능형 제어반이란', kick='Intelligent Control Panel', h1='지능형 제어반이란?<br><span class="rl">움직이고, 기록합니다.</span>',
         key=('동인엔시스의 지능형 제어반은 PLC로 설비를 제어하면서 운전 데이터까지 모아 보냅니다.', '설비가 멈춘 뒤에도 멈추기 전을 볼 수 있습니다.'),
         cta='우리 설비에 맞는지 묻기 →', opt='지능형 제어반', ft='지능형 제어반<br><span class="b">문의</span>',
         fl='어떤 설비를 제어하는지, 지금 무엇이 불편한지 알려 주세요. 지능형 제어반이 맞는지, 일반 제어반으로 충분한지 함께 봅니다.',
@@ -58,12 +60,12 @@ PAGES['smart-control-panel.html'] = dict(
             ('AI가 고장을 미리 알려 주나요?', '운전 기록과 기준값 알림은 도입하면 바로 쓸 수 있습니다. 정상 운전 패턴을 배워 이상을 찾는 AI는 현장에서 실증 중입니다. <a href="ai-predictive-maintenance.html">AI 예지보전 현황 보기 →</a>'),
             ('서버나 통신이 끊기면 설비도 멈추나요?', '아닙니다. 서버는 설비를 직접 제어하지 않습니다. 통신이 끊겨도 현장 PLC가 설비를 계속 움직입니다. 그동안의 값은 정해 둔 저장 용량 안에서 제어반에 보관했다가, 연결되면 다시 보냅니다.'),
         ],
-        links=[('manufacturing.html', '제조기업 도입 안내 →'), ('control-panel-manufacturing.html', '제어반 제작 →'), ('equipment-data-collection.html', '설비 데이터 수집 →'), ('plc-mqtt.html', 'PLC MQTT 전송 방법 →')]),
+        links=[('index.html#product', '동인엔시스 지능형 제어반 →'), ('manufacturing.html', '제조기업 도입 안내 →'), ('control-panel-manufacturing.html', '제어반 제작 →'), ('equipment-data-collection.html', '설비 데이터 수집 →'), ('plc-mqtt.html', 'PLC MQTT 전송 방법 →')]),
     en=dict(
         title='What Is an Intelligent Control Panel? | DONG-IN ENSIS',
         desc='An Intelligent Control Panel runs motors and pumps with a PLC and sends operating data to a server or the cloud. See how it differs from a conventional panel.',
         keywords='intelligent control panel, smart control panel, conventional control panel, PLC control panel, equipment data, equipment monitoring, predictive maintenance, Busan, DONG-IN ENSIS',
-        name='Intelligent Control Panel', kick='Intelligent Control Panel', h1='What is an Intelligent<br>Control Panel? <span class="rl">It runs and records.</span>',
+        name='Intelligent Control Panel', crumb='What is an Intelligent Control Panel?', kick='Intelligent Control Panel', h1='What is an Intelligent<br>Control Panel? <span class="rl">It runs and records.</span>',
         key=('The DONG-IN ENSIS Intelligent Control Panel controls equipment with a PLC and also collects and sends its operating data.', 'After a stop, you can see what happened before it.'),
         cta='Ask if it fits your equipment →', opt='Intelligent Control Panel', ft='Intelligent Control Panel<br><span class="b">inquiry</span>',
         fl='Tell us which equipment you run and what is inconvenient today. We will check whether you need an intelligent panel or whether a conventional one is enough.',
@@ -91,7 +93,7 @@ PAGES['smart-control-panel.html'] = dict(
             ('Does AI predict failures?', 'Records and threshold alerts work from the start. AI that learns normal operation and finds anomalies is in a field pilot. <a href="ai-predictive-maintenance.html">See AI predictive maintenance →</a>'),
             ('Does equipment stop if the server or network goes down?', 'No. The server does not control the equipment. The site PLC keeps running it. Values are stored in the panel within its set capacity and sent again once the connection returns.'),
         ],
-        links=[('manufacturing.html', 'For manufacturers →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('plc-mqtt.html', 'PLC data over MQTT →')]),
+        links=[('index.html#product', 'Our Intelligent Control Panel →'), ('manufacturing.html', 'For manufacturers →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('plc-mqtt.html', 'PLC data over MQTT →')]),
 )
 
 # ───────────────────────── 2. PLC 데이터를 MQTT로 보내는 방법
@@ -163,7 +165,7 @@ PAGES['plc-mqtt.html'] = dict(
             ('Does communication slow down equipment control?', 'We separate control and communication in the design. Control logic runs as a high-priority task and data transfer as a lower one. Cycle time is checked during commissioning.'),
             ('Is there data that does not suit MQTT?', 'Vibration waveforms sampled thousands of times per second, or video, are hard for a PLC to collect. It is better to collect and process them on dedicated equipment and send only the summary values over MQTT.'),
         ],
-        links=[('cloudlink.html', 'DONG-IN ENSIS CloudLink →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('smart-control-panel.html', 'Intelligent Control Panel →'), ('plc-programming.html', 'PLC programming →')]),
+        links=[('cloudlink.html', 'DONG-IN ENSIS CloudLink →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('smart-control-panel.html', 'What is an Intelligent Control Panel? →'), ('plc-programming.html', 'PLC programming →')]),
 )
 
 # ───────────────────────── 3. UPS 교체 · 이튼 UPS
@@ -315,7 +317,7 @@ def make(page, P, lang):
     url = BASE + ('en/' if en else '') + page
     L = dict(lang=lang, src=('en/' if en else '') + 'smart-factory.html', out=('en/' if en else '') + page, title=X['title'], desc=X['desc'], keywords=X['keywords'],
              og_locale='en_US' if en else 'ko_KR', site='DONG-IN ENSIS' if en else '동인엔시스', svc_name=X['name'], area='South Korea' if en else '대한민국',
-             crumb=[('Home', BASE + 'en/') if en else ('홈', BASE), (X['name'], url)], form_type=X['opt'], form_title=X['ft'], form_lead=X['fl'])
+             crumb=[('Home', BASE + 'en/') if en else ('홈', BASE), (X.get('crumb', X['name']), url)], form_type=X['opt'], form_title=X['ft'], form_lead=X['fl'])
     art = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': X['title'].split(' | ')[0], 'description': X['desc'], 'inLanguage': lang, 'mainEntityOfPage': url,
            'image': BASE + P['og'], 'datePublished': DAY, 'dateModified': DAY, 'author': {'@type': 'Organization', 'name': L['site'], 'url': BASE}, 'publisher': {'@id': BASE + '#organization'}}
     css = CSS + f'\n<script type="application/ld+json">{json.dumps(art, ensure_ascii=False, separators=(",", ":"))}</script>'

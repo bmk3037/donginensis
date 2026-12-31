@@ -60,6 +60,7 @@
 
 ## 검색 최적화(SEO)
 - **「설비 데이터 수집」 관련 검색은 1위를 목표로 한다(대표 지시 2026.12.16).** 이 검색어는 전용 페이지 `equipment-data-collection.html`(영문 `en/` 같은 이름)이 맡는다 — 다른 페이지의 1순위로 두지 않고, 관련 페이지 본문에서 이 페이지로 링크한다. 페이지는 `python3 _src/seo/build_data_collection.py`로 만든다(머리말·바닥글·문의 양식은 smart-factory.html에서 가져옴). 「국내 1위·유일·최초」 같은 말은 페이지에 쓰지 않는다.
+- **한 검색어는 한 페이지가 맡는다.** 「지능형 제어반」 1순위는 메인(`index.html`), 뜻을 묻는 「지능형 제어반이란」은 `smart-control-panel.html`이 맡는다(대표 요청 2026.12.31). 이 페이지로 가는 링크 글자는 「지능형 제어반이란?」, 거기서 메인 제품 칸으로 가는 링크 글자는 「동인엔시스 지능형 제어반」으로 쓴다. 새 페이지의 1순위 검색어가 다른 페이지와 겹치지 않는지 `_src/seo/keywords.json`에서 확인한다.
 - 페이지 제목·설명·본문을 바꿀 때는 `python3 _src/seo/check_seo.py`(국문)·`… en`(영문)으로 목표 검색어(`_src/seo/keywords.json`)가 빠지지 않았는지 확인한다. 절차는 `.claude/skills/seo/SKILL.md`.
 
 - 새 페이지를 만들거나 첫 화면 사진·sitemap 날짜를 바꾸면 `python3 _src/seo/head_extras.py`를 돌린다(휴대폰용 사진·수정일). 예전 홈페이지 주소(`sub/`·`shop/`·`index.php/` 폴더)는 새 페이지로 넘기는 연결이므로 지우지 않는다 — 더 찾으면 `_src/seo/old_urls.py`의 MAP에 더한다.
