@@ -145,7 +145,7 @@ def cover(v, to):
 
 
 def glance():
-    return page('At a Glance', '1991년부터, 제어반을<br><b>직접 설계하고 직접 만들어 왔습니다</b>',
+    return page('At a Glance', '35년 산업제어 경험으로, 제어반을<br><b>직접 설계하고 직접 만듭니다</b>',
         '<p class="lead">선박 기관실 보기 설비부터 해외 생산라인, 수소충전소 전원설비까지. 동인엔시스는 전기 설계 · 판넬 제작 · PLC 프로그램 · 공장검사 · 현장 시운전을 한 회사에서 수행합니다.</p>'
         '<div class="row">' + stat('35<sup>+</sup>', 'Years', '1991년 설립 · 제어기기 공급에서<br>제어시스템 설계·제작으로') + stat('750<sup>+</sup>', 'Projects', '선박 · 에너지 · 플랜트<br>제어시스템 프로젝트 수행')
         + stat('3<sup>개</sup>', 'Factories', '양산 1공장 · 양산 2공장<br>기장공장') + stat('40<sup>+</sup>', 'CE · UL', 'CE · UL 인증<br>프로젝트', True) + '</div>'
