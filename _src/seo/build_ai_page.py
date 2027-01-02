@@ -5,7 +5,7 @@
 
 사실 확인된 내용만 쓴다. AI 이상 탐지·엣지 AI·에너지 절감은 「실증(PoC) 중」으로만 쓰고 상용 기능처럼 쓰지 않는다(llms.txt 「AI 예지보전 현황」).
 - 지금 쓸 수 있는 것(수집 항목·기준값 알람·통신 끊김 보관·제어 권한): 제조기업 도입 페이지(manufacturing.html) 본문·FAQ
-- 실증 내용(DAQ kHz 파형, 비지도 학습, 폐루프 5% 절감 목표, 모듈러 인출식 VFD 판넬, 엣지 컨트롤러 검토): 보도자료
+- 실증 내용(DAQ kHz 파형, 비지도 학습, 폐루프 5% 절감 목표, 모듈러 인출식 VFD 판넬, 엣지 컨트롤러 검토): 보도자료. 2027-01-02 대표: 엣지 컨트롤러는 두지 않고 M262L이 제어·수집·전송·판단을 맡는다
   news-industrial-ai-energy-saving.html(2026.04.17) · news-edge-ai-autonomous-control.html(2026.04.13)
 - 디지털트윈: digital-twin.html 실제 화면 캡처(img/ai/twin-screen*.jpg, 시연용 모의 데이터)
 """
@@ -43,13 +43,13 @@ KO = dict(
     scope=[('01', '설비 데이터 24시간 수집 · 사용 중', '지능형 제어반이 설비를 제어하면서 모터 권선·베어링 온도, 전류·전력, 진동, 회전속도를 별도 수집장비 없이 기록합니다.'),
            ('02', '기준값 알람 · 디지털트윈 · 사용 중', '설정한 기준을 벗어나면 웹·모바일 대시보드로 알립니다. 클라우드 서버 기반 디지털트윈과 대시보드를 구축해 운영하고 있습니다.'),
            ('03', '비지도 학습 AI 이상 탐지 · 실증 중', '고장 데이터 없이 정상 운전 패턴을 스스로 학습해 미세한 설비 이상을 탐지합니다. 데이터가 적은 신규 현장이나 특수 설비에도 적용할 수 있도록 실증하고 있습니다.'),
-           ('04', '엣지 AI · 에너지 절감 제어 · 실증 중', '학습은 클라우드에서, 판단은 현장 엣지 컨트롤러에서 합니다. AI가 찾은 최적 운전값을 PLC로 되돌려 모터 전력을 5% 이상 줄이는 것을 목표로 실증하고 있습니다.')],
+           ('04', '엣지 AI · 에너지 절감 제어 · 실증 중', '학습은 클라우드에서 하고, 판단은 설비를 제어하는 PLC(M262L)가 현장에서 합니다. AI가 찾은 최적 운전값을 M262L에 반영해 모터 전력을 5% 이상 줄이는 것을 목표로 실증하고 있습니다.')],
     brand_k='Data', brand_h='AI가 배우는<br><span class="b">설비 데이터</span>',
     brands=['모터 권선온도 U·V·W', '베어링 온도', '회전속도', '전압·전류·전력량', '진동', '대기 온습도', '운전 상태신호'],
     brand_note='AI 예지보전은 좋은 데이터에서 시작합니다. 지능형 제어반이 위 항목을 24시간 기록하고, 실증에서는 고정밀 데이터 수집 장치(DAQ)로 kHz 단위 전기 파형까지 수집해 분석합니다.',
     proc_k='Roadmap', proc_h='AI 예지보전 단계',
     proc=[('STEP 1 · 사용 중', '데이터 수집', '지능형 제어반으로 운전 데이터 24시간 기록'), ('STEP 2 · 사용 중', '기준값 알람', '기준을 벗어나면 대시보드로 경고·알람'),
-          ('STEP 3 · 실증 중', 'AI 이상 탐지', '비지도 학습으로 정상 패턴과 다른 이상 찾기'), ('STEP 4 · 실증 중', '엣지 AI 판단', '학습한 결과를 현장 컨트롤러로 보내 즉시 판단'),
+          ('STEP 3 · 실증 중', 'AI 이상 탐지', '비지도 학습으로 정상 패턴과 다른 이상 찾기'), ('STEP 4 · 실증 중', '엣지 AI 판단', '학습한 결과를 PLC(M262L)로 보내 현장에서 즉시 판단'),
           ('STEP 5 · 실증 중', '에너지 절감 제어', '최적 운전값을 PLC로 되돌려 전력 5% 이상 절감 목표')],
     why_k='Why DONG-IN ENSIS', why_h='제어반을 만드는 회사가<br><span class="b">하는 AI</span>',
     why=[('35<sup>+</sup>', '업력(년) · 1991년 설립'), ('750<sup>+</sup>', '제어시스템 프로젝트'), ('5<sup>%</sup>', '모터 전력 절감 목표(실증)')],
@@ -67,7 +67,7 @@ KO = dict(
     faq_k='FAQ', faq_h='자주 묻는 질문',
     faq=[('AI 예지보전을 지금 바로 쓸 수 있나요?', '설비 데이터 수집과 기준값 알람, 대시보드는 도입 직후부터 사용할 수 있습니다. 정상 운전 데이터를 학습하는 AI 이상 탐지는 현재 실증(PoC) 단계에서 고도화하고 있으며, 상용화가 끝난 기능으로 소개하지 않습니다. 실증에 관심 있는 현장은 문의해 주시면 함께 검토합니다.'),
          ('고장 데이터가 없어도 AI 예지보전이 되나요?', '실증 중인 AI는 비지도 학습 방식이라 고장 데이터를 사람이 일일이 분류할 필요 없이 정상 운전 패턴을 스스로 학습해 이상을 찾습니다. 그래서 데이터가 적은 신규 현장이나 특수 설비에도 적용할 수 있도록 실증하고 있습니다.'),
-         ('엣지 AI는 무엇인가요?', '무거운 AI 학습은 클라우드에서 하고, 학습해 얻은 파라미터만 현장 엣지 컨트롤러로 보내는 구조입니다. 네트워크가 끊겨도 현장에서 바로 판단할 수 있습니다. 엣지 장치로 ABB AC500, 피닉스컨택트 AXC F 2152 등을 검토하고 있습니다.'),
+         ('엣지 AI는 무엇인가요?', '무거운 AI 학습은 클라우드에서 하고, 학습해 얻은 파라미터만 제어반의 PLC로 보내 현장에서 판단하는 구조입니다. 동인엔시스는 설비를 제어하고 데이터를 모아 보내는 슈나이더 M262L이 이 판단까지 맡도록 실증하고 있습니다. 엣지 컨트롤러를 따로 두지 않으며, 네트워크가 끊겨도 현장에서 바로 판단하는 것이 목표입니다.'),
          ('에너지는 얼마나 줄일 수 있나요?', 'AI가 찾은 최적 운전값을 현장 PLC로 되돌려 보내는 폐루프 제어로 산업용 모터 시스템의 전력 소비를 5% 이상 줄이는 것을 목표로 실증하고 있습니다. 확정된 절감률이 아니며, 실증으로 검증한 결과를 공개할 예정입니다.'),
          ('어떤 데이터를 수집하나요?', '모터 권선온도(U·V·W), 베어링 온도, 회전속도, 전압·전류·전력량, 진동, 대기 온습도, 운전 상태신호를 24시간 기록합니다. 실증에서는 고정밀 데이터 수집 장치(DAQ)로 kHz 단위 전기 파형도 수집합니다.'),
          ('AI 분석만 하는 솔루션과 무엇이 다른가요?', 'AI가 이상이나 더 나은 운전값을 찾아도, 설비가 실제로 바뀌려면 PLC 프로그램이 그 값을 받아 제어해야 합니다. 동인엔시스는 제어반과 PLC 프로그램을 직접 만드는 회사라서 데이터 수집부터 PLC 제어 연동까지 한 회사에서 잇습니다. AI 운전값을 PLC로 되돌리는 제어는 현재 실증 중입니다.'),
@@ -107,13 +107,13 @@ EN = dict(
     scope=[('01', 'Equipment data 24/7 · in use', 'The Intelligent Control Panel controls the equipment and records motor winding and bearing temperature, current and power, vibration and speed, with no extra gateway.'),
            ('02', 'Threshold alarms · digital twin · in use', 'When a value leaves its set range, the web and mobile dashboard raises an alert. A cloud-based digital twin and dashboard are built and in operation.'),
            ('03', 'Unsupervised AI anomaly detection · in pilot', 'Learns normal operating patterns without failure data to find subtle anomalies. We are validating it for new sites and special equipment with little data.'),
-           ('04', 'Edge AI · energy-saving control · in pilot', 'Training happens in the cloud and decisions at the edge controller on site. The pilot aims to cut motor power use by 5% or more by sending AI-optimized setpoints back to the PLC.')],
+           ('04', 'Edge AI · energy-saving control · in pilot', 'Training happens in the cloud, and the PLC that controls the equipment (M262L) makes the decisions on site. The pilot aims to cut motor power use by 5% or more by applying AI-optimized setpoints in the M262L.')],
     brand_k='Data', brand_h='Equipment data<br><span class="b">the AI learns from</span>',
     brands=['Motor winding temp. U·V·W', 'Bearing temperature', 'Speed', 'Voltage · current · energy', 'Vibration', 'Ambient temp. & humidity', 'Run-status signals'],
     brand_note='AI predictive maintenance starts with good data. The Intelligent Control Panel records these items 24/7, and in the pilot a high-precision data acquisition (DAQ) unit also captures electrical waveforms at kHz rates for analysis.',
     proc_k='Roadmap', proc_h='Steps to AI predictive maintenance',
     proc=[('STEP 1 · In use', 'Data collection', 'Operating data recorded 24/7 by the Intelligent Control Panel'), ('STEP 2 · In use', 'Threshold alarms', 'Warnings and alarms on the dashboard'),
-          ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to site controllers for instant decisions'),
+          ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to the PLC (M262L) for instant decisions on site'),
           ('STEP 5 · Pilot', 'Energy-saving control', 'Optimized setpoints back to the PLC, aiming for 5%+ power saving')],
     why_k='Why DONG-IN ENSIS', why_h='AI from the company<br><span class="b">that builds the panel</span>',
     why=[('35<sup>+</sup>', 'Years · since 1991'), ('750<sup>+</sup>', 'Control system projects'), ('5<sup>%</sup>', 'Motor power saving target (pilot)')],
@@ -131,7 +131,7 @@ EN = dict(
     faq_k='FAQ', faq_h='Frequently asked questions',
     faq=[('Can we use AI predictive maintenance right away?', 'Equipment data collection, threshold alarms and the dashboard work from day one. AI anomaly detection that learns from normal operating data is being advanced at the pilot (PoC) stage and is not presented as a finished commercial feature. If your site is interested in the pilot, contact us and we will review it together.'),
          ('Does AI predictive maintenance work without failure data?', 'The AI in pilot uses unsupervised learning: it learns normal operating patterns by itself, without people labeling failure data, and finds anomalies. That is why we are validating it for new sites and special equipment with little data.'),
-         ('What is edge AI?', 'Heavy AI training runs in the cloud, and only the trained parameters are sent to the edge controller on site, so decisions can be made on site even if the network drops. We are evaluating controllers such as ABB AC500 and Phoenix Contact AXC F 2152 as edge devices.'),
+         ('What is edge AI?', 'Heavy AI training runs in the cloud, and only the trained parameters are sent to the PLC in the control panel, which makes the decisions on site. In our pilot, the Schneider M262L that already controls the equipment and collects and sends its data takes on this role too. There is no separate edge controller, and the goal is for decisions to continue on site even if the network drops.'),
          ('How much energy can be saved?', 'The pilot aims to cut the power use of industrial motor systems by 5% or more through closed-loop control that sends AI-optimized setpoints back to the site PLC. This is a target, not a confirmed figure; verified pilot results will be published.'),
          ('What data is collected?', 'Motor winding temperature (U·V·W), bearing temperature, speed, voltage, current and energy, vibration, ambient temperature and humidity, and run-status signals, recorded 24/7. In the pilot, a high-precision DAQ unit also captures electrical waveforms at kHz rates.'),
          ('How is this different from an AI analytics-only solution?', 'Even when AI finds an anomaly or a better setpoint, equipment only changes when a PLC program receives that value and controls with it. We build the panel and write the PLC program ourselves, so one company connects data collection through to the PLC control link. Sending AI setpoints back to the PLC is currently in pilot.'),
