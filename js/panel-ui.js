@@ -1,6 +1,6 @@
 // 제어반·APM 시뮬레이션 화면. 계산은 panel-core.js, 3D 는 panel-3d.js(보일 때만 불러온다), 도면·구성도는 panel-draw.js.
-import { panel, apm, clean, cleanApm, encode, decode, encodeApm, decodeApm, DEF, APM_DEF, APM, KW, MAX, bom, bomKey, basis, size, fmt, LOAD, ENV, MODE, COOL } from './panel-core.js?v=4';
-import { drawing, diagram } from './panel-draw.js?v=4';
+import { panel, apm, clean, cleanApm, encode, decode, encodeApm, decodeApm, DEF, APM_DEF, APM, KW, MAX, bom, bomKey, basis, size, fmt, LOAD, ENV, MODE, COOL } from './panel-core.js?v=6';
+import { drawing, diagram } from './panel-draw.js?v=6';
 const root = document.getElementById('ps');
 if (root) start();
 function start() {
@@ -55,7 +55,7 @@ function start() {
   }
   async function load3d() {
     if (loading || !near) return; loading = true; const el = $('.ps-3d'), w = $('.ps-wait');
-    try { const { Panel3D } = await import('./panel-3d.js?v=4'); v3 = new Panel3D(el, { en, phone: matchMedia('(max-width:900px)').matches, onPick: pick, onState: door }); v3.names = true; await v3.set(L); w.remove(); window.__ps3d = v3; }
+    try { const { Panel3D } = await import('./panel-3d.js?v=6'); v3 = new Panel3D(el, { en, phone: matchMedia('(max-width:900px)').matches, onPick: pick, onState: door }); v3.names = true; await v3.set(L); w.remove(); window.__ps3d = v3; }
     catch (e) { console.warn('3D', e); v3 = null; w.textContent = t('이 기기에서는 3D를 열 수 없어 도면으로 보여 드립니다.', '3D is not available on this device, so the drawing is shown instead.'); tab = 'draw'; paint(); }
   }
   let near = false; const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { near = true; io.disconnect(); if (tab === '3d' && L && !L.fail) load3d(); } }, { rootMargin: '500px' }); io.observe(root);

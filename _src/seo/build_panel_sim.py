@@ -2,7 +2,7 @@
 # 화면·계산·3D 는 js/panel-ui.js, panel-core.js, panel-3d.js, panel-draw.js / 모양은 css/panel-sim.css
 import os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-V = '20270102d'
+V = '20270102q'
 MAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>'
 T = {
  'ko': dict(f='control-panel-manufacturing.html', up='', kick='3D Panel Simulator', h='사양을 고르면<br><span class="b">제어반이 3D로 조립됩니다</span>',

@@ -1,6 +1,6 @@
 // 도면(정면·내부·옆면)과 구성도. 부품 기호는 우리 CAD 도면의 선(panel-cad.js), 숫자는 panel-core.js 결과 그대로.
 import { CAD } from './panel-cad.js?v=4';
-import { bom, bomKey, size, fmt, rate, mccb, LOAD, MODE } from './panel-core.js?v=4';
+import { bom, bomKey, size, fmt, rate, mccb, LOAD, MODE } from './panel-core.js?v=6';
 const F = 'Pretendard Variable,Pretendard,Malgun Gothic,Apple SD Gothic Neo,Noto Sans KR,sans-serif', INK = '#1B2B42', DIM = '#1857A5';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), r1 = v => Math.round(v * 100) / 100;
 const SYM = { m262: 'm262', smps: 'smps', nf: 'nf', rb: 'rb', ry: 'ry', mccb: 'mccb', mcb: 'mcb' }, TM = { TM3DI16: 'tm3di8', TM3DQ16R: 'tm3dq' };

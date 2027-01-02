@@ -2,7 +2,7 @@
 // 배치 규칙은 동인엔시스 외형도 016-260824-001(600×400×1,700, 1:20)에서 읽었다: 덕트 40, 기구 줄 160, 차단기 줄 220, 단자 줄 120, 취부판 안쪽 여백 55.
 // 인버터 크기·띄움 거리·발열량·필요 풍량: 슈나이더 EAV64301 설치 설명서 98~101쪽. 입력 전류: ATV600 카탈로그(2017-09) 18~19쪽. APM 용량·너비: 산업 자동화 제품 가이드 74~76쪽.
 // 높이 기준: EN 60204-1:2018 5.3.4(차단기 손잡이 0.6~1.9 m)·10.1.2(조작 기기 0.6 m 이상)·11.2.1(기기 0.4~2.0 m, 단자 0.2 m 이상). 열: 리탈 기술 자료 3-5·3-6쪽(k 5.5 W/m²K, 풍량 = 3.1 × 열 ÷ 온도차).
-export const DUCT = 40, ROW = 160, TERM = 120, EDGE_F = 55, EDGE_W = 30, BASE = 100;
+export const DUCT = 40, ROW = 160, TERM = 120, TR_ROW = 190, EDGE_F = 55, EDGE_W = 30, BASE = 100;
 
 /* ---------- 인버터(ATV630·930, 3상 380~480 V 벽부형) ---------- */
 export const FRAMES = [
@@ -77,25 +77,35 @@ export function decode(s) {
 /* ---------- 한 칸(문 하나 뒤의 취부판)에 줄을 쌓기 ---------- */
 // group: { it: [부품…], h: 줄 높이, zone: 인버터처럼 덕트 없이 넓게 쓰는 칸 }
 function stack(groups, W, H, edge, { topDuct = true } = {}) {
-  const pw = W - edge * 2, in0 = edge + DUCT, iw = pw - DUCT * 2, out = [], ducts = [], rails = []; let y = edge;
+  const cut0 = Math.min(40, edge - 10);      // 맨 위 칸은 함 가장자리도 빈 공간으로 친다. 인버터 위는 언제나 100 mm 이상
+  const pw = W - edge * 2, in0 = edge + DUCT, iw = pw - DUCT * 2, out = [], ducts = [], rails = [], srail = []; let y = edge;
   for (const g of groups) {
+    /* 인버터 옆 빈자리에 차단기·전원을 쌓는 칸. ATV600 설명서 96쪽: 크기 1~3은 옆 간격 제한 없음(여기서는 40 mm), 4~6은 110 mm */
+    if (g.side) {
+      const wd = l => l.reduce((q, i, k) => q + i.w + (k ? i.gap ?? 0 : 0), 0), sw = Math.max(...g.side.map(wd)), tw = wd(g.it.map(i => ({ ...i, gap: i.gap ?? 0 }))), lx = in0 + 15 + sw + (g.it.some(i => i.f >= 4) ? 110 : 40), up = Math.max(...g.it.map(i => i.up)), dn = Math.max(...g.it.map(i => i.dn)), mh = Math.max(...g.it.map(i => i.h));
+      if (lx + tw > W - edge - 20) return null;
+      const sh = g.side.map(l => Math.max(...l.map(i => i.h)) + 30), need = sh.reduce((a, b) => a + b, 0) + DUCT * (sh.length - 1), h = Math.max(up + mh + dn - cut0, need + 10), air = Math.min(60, (h - need) / 2);
+      let sy = y + air; g.side.forEach((l, k) => { if (k) { ducts.push({ x: in0, y: sy, w: sw + 30, h: DUCT, s: 1 }); sy += DUCT; } let px = in0 + 15; for (const [q, i] of l.entries()) { px += q ? i.gap ?? 0 : 0; out.push({ ...i, x: px, y: sy + sh[k] / 2 - i.h / 2 }); px += i.w; } srail.push({ x: in0, y: sy + sh[k] / 2 - 17.5, w: sw + 30, h: 35 }); sy += sh[k]; });
+      let px = lx + (W - edge - lx - tw) / 2; for (const [q, i] of g.it.entries()) { px += q ? i.gap ?? 0 : 0; out.push({ ...i, x: px, y: y + up - cut0 + (mh - i.h) / 2 }); px += i.w; }
+      const dx = in0 + sw + 30, mid = lx + (W - edge - lx - tw) / 2 - dx >= DUCT + (g.it.some(i => i.f >= 4) ? 110 : 10); ducts.push({ x: edge, y, w: DUCT, h, v: 1, z: 1 }); if (mid) ducts.push({ x: dx, y, w: DUCT, h, v: 1, z: 1 }); y += h; out.zone = y; ducts.push({ x: edge, y, w: pw, h: DUCT }); y += DUCT; continue;
+    }
     const lim = g.zone ? pw : iw, x0 = g.zone ? edge : in0;
     // 너비가 넘치면 줄을 나눈다
     const lines = [[]]; let x = 0;
     for (const it of g.it) { const gap = lines.at(-1).length ? (it.gap ?? g.gap ?? 0) : 0; if (x + gap + it.w > lim - (g.zone ? 20 : 30) && lines.at(-1).length) { lines.push([]); x = 0; } if (it.w > lim - (g.zone ? 20 : 30)) return null; x += (lines.at(-1).length ? gap : 0) + it.w; lines.at(-1).push(it); }
     for (const ln of lines) {
-      const up = g.zone ? Math.max(...ln.map(i => i.up)) : 0, dn = g.zone ? Math.max(...ln.map(i => i.dn)) : 0, mh = Math.max(...ln.map(i => i.h)), h = g.zone ? up + mh + dn - (y === edge ? 40 : 0) : Math.max(g.h, mh + 30);
+      const up = g.zone ? Math.max(...ln.map(i => i.up)) : 0, dn = g.zone ? Math.max(...ln.map(i => i.dn)) : 0, mh = Math.max(...ln.map(i => i.h)), h = g.zone ? up + mh + dn - (y === edge ? cut0 : 0) : Math.max(g.h, mh + 30);
       if (!g.zone && topDuct && !ducts.some(d => Math.abs(d.y + DUCT - y) < 1)) { ducts.push({ x: edge, y, w: pw, h: DUCT }); y += DUCT; }
       const gaps = ln.reduce((s, it, i) => s + (i ? (it.gap ?? g.gap ?? 0) : 0), 0), tw = ln.reduce((s, it) => s + it.w, 0) + gaps;
       let px = g.zone ? x0 + (lim - tw) / 2 : x0 + (g.it.length === 1 && g.mid ? (lim - tw) / 2 : 15), cy = y + h / 2;
-      ln.forEach((it, i) => { px += i ? (it.gap ?? g.gap ?? 0) : 0; if (it.end && i === ln.length - 1) px = Math.max(px, x0 + lim - it.w - 15); out.push({ ...it, x: px, y: g.zone ? y + (y === edge ? up - 40 : up) + (mh - it.h) / 2 : cy - it.h / 2 }); px += it.w; });
+      ln.forEach((it, i) => { px += i ? (it.gap ?? g.gap ?? 0) : 0; if (it.end && i === ln.length - 1) px = Math.max(px, x0 + lim - it.w - 15); out.push({ ...it, x: px, y: g.zone ? y + (y === edge ? up - cut0 : up) + (mh - it.h) / 2 : cy - it.h / 2 }); px += it.w; });
       if (!g.zone) rails.push({ x: in0, y: cy - 17.5, w: iw, h: 35 });
       y += h; ducts.push({ x: edge, y, w: pw, h: DUCT }); y += DUCT;
     }
   }
   const first = rails.length ? Math.max(...ducts.filter(d => d.y + DUCT <= rails[0].y + 1).map(d => d.y)) : y, last = y;
   const side = rails.length ? [{ x: edge, y: first + DUCT, w: DUCT, h: last - DUCT - first - DUCT, v: 1 }, { x: W - edge - DUCT, y: first + DUCT, w: DUCT, h: last - DUCT - first - DUCT, v: 1 }] : [];
-  return { items: out, ducts: [...ducts, ...side], rails, used: y - edge, room: H - edge * 2 };
+  return { items: out, ducts: [...ducts, ...side], rails: [...rails, ...srail], used: y - edge, room: H - edge * 2, zone: out.zone };
 }
 const push = (o, k) => { for (const a of ['items', 'ducts', 'rails']) for (const i of o[a]) i[k.ax || 'x'] += k.v; return o; };
 
@@ -132,8 +142,8 @@ export function parts(c) {
   P.other = Math.round((plc ? 30 + P.mod.length * 2 : 0) + (c.hmi ? HMI[c.hmi][3] : 0) + (sw ? 5 : 0) + c.dq * 0.25 + P.w24 * 0.12 + P.va * 0.06 + loss);
   P.pow.push({ k: 'nf', w: 39, h: 85.5, d: 60, tag: 'NF' }, { k: 'smps', w: ps[2], h: 125.3, d: 112, tag: 'SMPS' });
   if (sw) P.pow.push({ k: 'sw', w: 40, h: 130, d: 100, tag: 'HUB' });
-  const rb = Math.ceil(c.dq / 4); for (let i = 0; i < rb; i++) P.rel.push({ k: 'rb', w: 31.3, h: 88, d: 69, tag: 'CR', gap: 0 }); P.rel.push({ k: 'ry', w: 30.5, h: 70.3, d: 69, tag: 'RY', gap: 10 });
-  if (P.drives.length) P.rel.push({ k: 'sr', w: 22.5, h: 99, d: 114, tag: 'SR', gap: 10 });             // 비상정지 → 인버터 STO
+  const rb = Math.ceil(c.dq / 4); for (let i = 0; i < rb; i++) P.rel.push({ k: 'rb', w: 31.3, h: 88, d: 69, tag: 'CR', gap: 0 }); P.rel.push({ k: 'ry', w: 30.5, h: 70.3, d: 69, tag: 'RY', gap: 4 });
+  if (P.drives.length) P.rel.push({ k: 'sr', w: 22.5, h: 99, d: 114, tag: 'SR', gap: 4 });             // 비상정지 → 인버터 STO
   const mcb = gap => ({ k: 'mcb', w: 35.6, h: 90.6, d: 66, tag: 'MCB', gap }), one = c.mode === 'plc' && c.volt === 220;
   P.mcb = [{ k: 'spd', w: one ? 36 : 72, h: 90, d: 66, tag: 'SPD', gap: 24 }, mcb(10), mcb(0)]; P.tr = { k: 'tr', w: P.trva > 1000 ? 190 : 160, h: P.trva > 1000 ? 170 : 150, d: P.trva > 1000 ? 170 : 150, tag: 'TR', gap: 20, end: 1 };
   if (shut && hot) P.mcb.push(mcb(0));
@@ -149,13 +159,42 @@ function strip(poles, lv) { const r = []; for (let left = Math.ceil(poles / lv),
  */
 function rows(P, drives, W, edge) {
   const lim = W - edge * 2 - DUCT * 2 - 30, wide = g => g.reduce((q, i, k) => q + i.w + (k ? i.gap || 0 : 0), 0), out = [], cb = drives.map(d => d.cb && { ...d.cb, gap: 24 }).filter(Boolean), head = [P.main, ...cb].filter(Boolean);
-  const cut = g => { const r = [[]]; for (const i of g) { if (r.at(-1).length && wide([...r.at(-1), i]) > lim) r.push([]); r.at(-1).push(i); } return r; }, flow = gs => { const r = []; for (const g of gs) { if (!g.length) continue; const j = g.map((i, k) => k ? i : { ...i, gap: 22 }), l = r.at(-1); if (l && wide([...l, ...j]) <= lim && !(drives.length && r.length === 1 && plc.includes(g))) l.push(...j); else r.push(j); } return r.map(l => ({ it: l, h: ROW })); };
+  const cut = g => { const r = [[]]; for (const i of g) { if (r.at(-1).length && wide([...r.at(-1), i]) > lim) r.push([]); r.at(-1).push(i); } return r; }, flow = (gs, mix = 0) => { const r = []; for (const g of gs) { if (!g.length) continue; const l = r.at(-1), near = plc.includes(g) || l && ['m262', 'tm3'].includes(l.at(-1).k), j = g.map((i, k) => k ? i : { ...i, gap: near ? 40 : 22 }); if (l && wide([...l, ...j]) <= (near ? lim - 25 : lim) && (mix || !(drives.length && r.length === 1 && plc.includes(g)))) l.push(...j); else r.push(j); } return r.map(l => ({ it: l, h: ROW })); };
   const pow = P.pow.map(i => ({ ...i, gap: i.gap ?? 14 })), rel = cut(P.rel), plc = P.plc.map(l => l.map(i => ({ ...i, gap: 0 }))), top = drives.length ? [{ it: drives, zone: 1 }] : [], end = [{ it: wide(P.term) <= lim ? P.term : strip(P.poles, 2), h: TERM, gap: 12 }];
+  /* 인버터가 있으면 먼저: 주 차단기는 인버터 바로 아래 전원 줄에(전선이 짧고 손잡이가 높다), 열나고 무거운 변압기는 맨 아래 단자대 왼쪽에. PLC는 오른쪽, 변압기는 왼쪽이라 PLC 밑에 열나는 것이 없다 */
+  const k00 = l => l.map((i, k) => k ? i : { ...i, gap: 0 });
+  if (drives.length && P.tr && P.main) { const pw = [...head, ...pow.map((i, k) => k ? i : { ...i, gap: 24 })], tm = wide(P.term) + P.tr.w + 24 <= lim ? P.term : strip(P.poles, 2), low = [{ ...P.tr, end: 0 }, ...tm.map((i, k) => k ? i : { ...i, gap: 24 })];
+    if (wide(pw) <= lim && wide(low) <= lim) for (const g of [[[...pw, ...P.mcb], ...rel, ...plc], [pw, P.mcb, ...rel, ...plc], [[...pw, ...P.mcb], ...plc, ...rel]]) { const f = flow(g); f[0].h = 220; out.push([...top, ...f, { it: low, h: TR_ROW, gap: 12 }]); }
+    if (cb.length && wide(head) <= lim && wide(low) <= lim) for (const h of [220, 200]) for (const g of [[[...k00(pow), ...P.mcb], ...rel, ...plc], [k00(pow), ...rel, P.mcb, ...plc]]) out.push([...top, { it: head.map((i, k) => k ? { ...i, gap: 24 } : i), h, gap: 24 }, ...flow(g), { it: low, h: TR_ROW, gap: 12 }]);
+    /* 인버터 옆이 비면 주 차단기·전원을 그 자리에 세워 한 줄을 줄인다. 여러 대면 가지 차단기는 인버터 바로 아래 */
+    const k0 = l => l.map((i, k) => k ? i : { ...i, gap: 0 }), nf = pow.filter(i => i.k === 'nf'), ps = pow.filter(i => i.k !== 'nf');
+    if (wide(low) <= lim && wide(cb) <= lim) for (const [side, rest] of [[[[P.main, ...nf.map(i => ({ ...i, gap: 14 }))], k0(ps), k0(P.mcb)], []], [[[P.main, ...nf.map(i => ({ ...i, gap: 14 }))], k0(ps)], P.mcb], [[[P.main, ...nf.map(i => ({ ...i, gap: 14 }))], k0(P.mcb)], ps], [[[P.main, ...nf.map(i => ({ ...i, gap: 14 }))]], [...ps, ...P.mcb]]])
+      for (const g of [[cb, rest, ...rel, ...plc], [cb, ...rel, rest, ...plc], [cb, ...rel, ...plc, rest]]) for (const mix of cb.length ? [0] : [0, 1]) { const f = flow(g, mix); if (cb.length) f[0].h = 220; out.push([{ it: drives, side }, ...f, { it: low, h: TR_ROW, gap: 12 }]); } }
   for (const tr of P.tr ? [0, 1] : [0]) for (const k of [0, 1, 2]) {
     const pw = tr ? [...pow, { ...P.tr, gap: 20, end: 0 }] : pow, g = drives.length ? [[pw, P.mcb, ...rel, ...plc], [pw, ...rel, P.mcb, ...plc], [pw, P.mcb, ...plc, ...rel]][k] : [[...plc, ...rel, pw, P.mcb], [...plc, pw, P.mcb, ...rel], [...plc, pw, ...rel, P.mcb]][k];
-    out.push([...top, ...flow(g), { it: [...head, ...(P.tr && !tr ? [P.tr] : [])], h: edge === EDGE_W ? 190 : 220, gap: 24 }, ...end].filter(q => q.it.length));
+    /* 변압기는 오른쪽 끝, 또는 PLC 밑을 피해 왼쪽 끝 */
+    for (const lt of drives.length && P.tr && !tr ? [0, 1] : [0]) out.push([...top, ...flow(g), { it: lt ? [{ ...P.tr, end: 0 }, ...head.map(i => ({ ...i, gap: 24 }))] : [...head, ...(P.tr && !tr ? [P.tr] : [])], h: edge === EDGE_W ? 190 : 220, gap: 24 }, ...end].filter(q => q.it.length));
   }
   return out;
+}
+/**
+ * PLC를 동력선 길(왼쪽 세로 덕트)에서 떼어 신호선 길(오른쪽)에 붙인다. M262 설명서(EIO0000003659) 67쪽: 옆 40 mm, 위아래 25 mm.
+ * 돌려주는 값은 어긴 정도: 같은 크기에 들어가는 배치가 여럿이면 덜 어긴 것을 쓴다.
+ * 덕트 사이 200 mm 는 ATV600 설명서(EAV64301) 169쪽 권장, 열나는 것 위에 PLC를 두지 않기는 M262 설명서 66쪽.
+ */
+function apart(t, W, edge) {
+  const lo = edge + DUCT, hi = W - edge - DUCT, own = i => i.k === 'm262' || i.k === 'tm3', cpu = t.items.find(i => i.k === 'm262'), tr = t.items.find(i => i.k === 'tr');
+  for (const y of new Set(t.items.filter(own).map(i => Math.round(i.y + i.h / 2)))) { const l = t.items.filter(i => Math.abs(i.y + i.h / 2 - y) < 1.5), m = l.filter(own), x1 = Math.max(...m.map(i => i.x + i.w)), sh = hi - 40 - x1; if (sh > 0 && !l.some(i => !own(i) && i.x > m[0].x)) m.forEach(i => { i.x += sh; }); }
+  const end = Math.max(...t.items.filter(i => own(i) && Math.abs(i.y - cpu.y) < 3).map(i => i.x + i.w)), under = tr && tr.y > cpu.y ? Math.min(tr.x + tr.w, end) - Math.max(tr.x, cpu.x) : 0;
+  const mc = t.items.find(i => i.tag === 'MCCB');
+  return (mc && mc.y > cpu.y ? 0.5 : 0) + (cpu.x - lo < 200 ? 1 : 0) + (under > 5 ? 1 : 0) + (hi - end < 39.9 ? 2 : 0);
+}
+/* 인버터가 오른쪽 위에 있으면 아랫부분은 좌우를 바꾼다: 전원·모터선은 인버터 밑 오른쪽으로 바로 내리고, PLC와 신호선은 왼쪽에 둔다.
+   PLC와 확장 모듈처럼 이어 붙인 것은 순서를 그대로 두고 덩어리째 옮긴다. */
+function swap(items, W) {
+  const kind = i => i.k === 'm262' || i.k === 'tm3' ? 'plc' : ['rb', 'ry', 'sr'].includes(i.k) ? 'rel' : i.k, blk = new Map();
+  for (const i of items) { const k = kind(i) + Math.round(i.y + i.h / 2); blk.set(k, [...(blk.get(k) || []), i]); }
+  for (const l of blk.values()) { const a = Math.min(...l.map(i => i.x)), b = Math.max(...l.map(i => i.x + i.w)), dx = W - b - a; l.forEach(i => { i.x += dx; }); }
 }
 const pick = (list, v) => list.find(x => x >= v) || list[list.length - 1];
 
@@ -166,7 +205,10 @@ export function panel(input) {
   const maxd = l => Math.max(0, ...l.map(i => i.d + (i.zone || i.k === 'atv' ? 0 : 12)));
   // 아래에 비워 두는 높이: 접지 바 45 + 증설용 기구 한 줄(160) 또는 케이블 꺾는 자리
   const keep = edge => edge === EDGE_W ? (c.spare ? 110 : 40) : c.spare ? ROW + 45 : 140;
-  const try1 = (W, H, edge, list) => { let r = null; for (const g of rows(P, list, W, edge)) { const t = stack(g, W, H, edge); if (t && t.used + keep(edge) <= t.room && (!r || t.used < r.used)) r = t; } return r; };
+  const try1 = (W, H, edge, list) => { let r = null; for (const g of rows(P, list, W, edge)) { const t = stack(g, W, H, edge); if (!t || t.used + keep(edge) > t.room) continue; t.bad = list.length && P.cpu ? apart(t, W, edge) : 0; if (!r || t.bad < r.bad || t.bad === r.bad && t.used < r.used) r = t; }
+    /* 인버터 옆을 쓴 배치는 PLC가 바로 아랫줄이라, 남는 높이로 60 mm 더 내려 모터 케이블에서 200 mm 띄운다 */
+    if (r?.zone) { const sl = Math.max(0, Math.min(60, r.room - r.used - keep(edge))), z = r.zone - 0.5; for (const a of ['items', 'ducts', 'rails']) for (const i of r[a]) if (i.y >= z) i.y += sl; for (const d of r.ducts) if (d.z) d.h += sl; r.used += sl; swap(r.items.filter(i => i.y >= z), W); r.flip = 1; }
+    return r; };
   /** 칸 하나의 열·바람·문: 팬이 문에 들어가지 않으면 null */
   const air = (b, i, n, H, D0, wall, own, sun) => {
     const heat = own.reduce((q, d) => q + d.heat, 0) + (i ? 0 : P.other) + sun, A = surf(b.w, H, D0, i, n) * 1, nat = K * A * (TIN - TAMB), free = own.filter(d => !d.duct), kit = doorkit(c, P, b, i === 0, H, wall, base), o = { heat, A, nat, rise: heat / (K * A), flow: 0, kit };
@@ -180,7 +222,7 @@ export function panel(input) {
   const sheet = (W, H, d) => 2 * (W * H + W * d + H * d) / 1e6;
   // 1) 벽걸이 함
   if (!big.length && D.reduce((q, d) => q + d.kw, 0) <= 15 && D.length <= 2 && (!P.main || P.main.af <= 125) && !D.some(d => d.flush))
-    for (const [w, h] of [[400, 600], [500, 600], [500, 700], [600, 700], [600, 800], [600, 900], [600, 1000], [700, 800], [700, 900], [700, 1000], [800, 900], [800, 1000], [800, 1200]]) { const q = try1(w, h, EDGE_W, small); if (!q) continue; const b = { x: 0, w, s: q }, a = air(b, 0, 1, h, 250, true, D, sunny(w, h)); if (!a) continue; const v = sheet(w, h, 250); if (!best || v < best.v) best = { v, H: h, wall: true, bays: [{ w, s: q }] }; }
+    for (const [w, h] of [[400, 600], [500, 600], [500, 700], [600, 700], [600, 800], [600, 900], [600, 1000], [700, 800], [700, 900], [700, 1000], [600, 1200], [700, 1200], [800, 900], [800, 1000], [800, 1200]]) { const q = try1(w, h, EDGE_W, small); if (!q) continue; const b = { x: 0, w, s: q }, a = air(b, 0, 1, h, 250, true, D, sunny(w, h)); if (!a) continue; const v = sheet(w, h, 250); if (!best || v < best.v) best = { v, H: h, wall: true, bays: [{ w, s: q }] }; }
   // 2) 세우는 함: 들어가는 표준 크기를 모두 놓아 보고 철판이 가장 적게 드는 것을 고른다
   const sizes = []; for (const h of [1400, 1600, 1800, 2000]) for (const w of [600, 700, 800, 1000, 1200, 1400]) sizes.push([w, h]);
   const minH = big.some(d => d.f >= 6) ? 2000 : big.length ? 1800 : 1400;
@@ -217,7 +259,7 @@ export function panel(input) {
   if (shut) { const chill = D.length > 0 || heat > K * airs.reduce((q, a) => q + a.A, 0) * (TIN - TAMB) && c.env === 'dust'; if (chill) { for (const n of [1, 2]) { th.ac = CHILL.find(q => q * n >= heat) || 0; th.acs = n; if (th.ac) break; } if (!th.ac) return { c, P, fail: 'heat', heat }; } cool = c.env === 'dust' ? (chill ? 'ac' : 'seal') : chill ? 'acroof' : th.fans.length ? 'roofan' : 'roof'; }
   const mid = k => { const i = items.find(k); return i ? TH - i.y - i.h / 2 : 0; }, zb = Math.max(0, ...items.filter(i => i.k === 'atv' && i.x < bays[0].w).map(i => i.y + i.h)), pt = Math.min(...items.filter(i => i.k === 'm262').map(i => i.y)), scr = airs[0].kit.find(e => e.k === 'hmi');
   const ht = { term: Math.min(...items.filter(i => i.k === 'term').map(i => TH - i.y - i.h)), main: mid(i => i.tag === 'MCCB'), hmi: scr ? TH - scr.y - scr.h / 2 : 0, gap: zb && Number.isFinite(pt) ? Math.round(pt - zb) : 0 }, s0 = bays[0].s, fill = Math.round(100 * (s0.used + 45) / s0.room);
-  return { kind: 'panel', c, P, W, H, D: depth, base: wall ? 0 : base, wall, edge, bays: bays.map(b => ({ x: b.x, w: b.w, free: b.free, end: b.end, drive: b.drive })), items, ducts, rails, door: airs.flatMap(a => a.kit), cool, th, ht, fill, over: !!P.main?.over, vent: !wall && cool === 'fan' || th.duct && c.env === 'dust' };
+  return { kind: 'panel', c, P, W, H, D: depth, base: wall ? 0 : base, wall, edge, bays: bays.map(b => ({ x: b.x, w: b.w, free: b.free, end: b.end, drive: b.drive })), items, ducts, rails, door: airs.flatMap(a => a.kit), cool, th, ht, fill, flip: !!s0.flip, over: !!P.main?.over, vent: !wall && cool === 'fan' || th.duct && c.env === 'dust' };
 }
 /** 문 앞면(팬 빼고): 외형도 자리(명판 60, 화면 130, 램프 줄, 손잡이)를 함 크기에 맞춰 옮긴다. 화면 한가운데는 바닥에서 1.55 m 를 넘지 않게 */
 function doorkit(c, P, b, first, H, wall, base) {
