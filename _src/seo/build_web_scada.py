@@ -5,7 +5,7 @@
 - 부품은 build_answer_pages.py(make·block)와 site_parts.py를 그대로 쓴다. 여기서는 시연 화면 칸(demo)과 휴대폰용 그림이 따로 있는 칸(fig2)만 더한다.
 - 가상 공장 3D는 js/factory-ui.js(틀·글) · js/factory.js(3D) · js/factory-sim.js(흐름 계산). 제어반·모터 모형은 files/twin/testbench_01.glb.
 - 시연 화면은 js/web-scada.js · css/web-scada.css. 모의 데이터이고 실제 설비와 연결하지 않는다. 고치면 아래 V를 올린다.
-- 단계 표시: 웹 감시 화면 = 제공 중, 웹 운전 화면 = 시연 중, 디지털트윈 = 시연 중, AI 이상 탐지 = 실증 중, 3D 시뮬레이션 = 시연 중(가상 공장).
+- 단계 표시: 웹 감시 화면 = 도입 가능, 웹 운전 화면 = 시연 중, 디지털트윈 = 시연 중, AI 이상 탐지 = 실증 중, 3D 시뮬레이션 = 시연 중(가상 공장).
   고객사에서 쓰기 시작하면 대표 확인 후 표시를 바꾼다. 고객사·협력사 이름과 금액은 적지 않는다.
 - 사무실·휴대폰 화면은 보기 전용으로 설명한다(서버가 설비를 직접 제어하지 않는다는 다른 페이지 설명과 같게).
 """
@@ -40,7 +40,7 @@ P = dict(
              [('demo',), ('note', '실제 화면은 현장 설비와 하시는 일에 맞춰 새로 만듭니다. 설비 종류와 대수만 알려 주셔도 검토를 시작합니다.'), ('cta', '우리 설비 화면 상담하기 →')]),
             ('Two Screens', '보는 화면과 조작하는 화면을<br><span class="b">나눠서 만듭니다</span>',
              '사무실과 휴대폰에서는 보기만 하고, 조작은 현장 판넬 PC에서 합니다. 설비를 보호하는 인터록과 최종 제어 권한은 언제나 현장 PLC에 있습니다.',
-             [('cards', [(G + 'web-office.jpg', '감시 화면 · SCADA가 하던 일 <small class="ws-st">제공 중</small>', '공정도, 추세, 알람, 보고서를 웹으로 보고 기록을 내려받습니다', '사무실에서 담당자가 큰 모니터로 공장 전체 화면을 보는 모습'),
+             [('cards', [(G + 'web-office.jpg', '감시 화면 · SCADA가 하던 일 <small class="ws-st">도입 가능</small>', '공정도, 추세, 알람, 보고서를 웹으로 보고 기록을 내려받습니다', '사무실에서 담당자가 큰 모니터로 공장 전체 화면을 보는 모습'),
                          (G + 'web-hmi.jpg', '운전 화면 · HMI가 하던 일 <small class="ws-st">시연 중</small>', '제어반 문에 단 판넬 PC에 웹 화면을 띄워 현장에서 조작합니다', '제어반 문에 달린 판넬 PC의 운전 단추를 손가락으로 누르는 모습')], sp.SHOT['ko'])]),
             ('Server', '화면 뒤에서 일하는<br><span class="b">서버까지 만듭니다</span>',
              '서버는 제어반이 보낸 값을 받아 쌓고, 화면에 보여 주고, 다른 시스템에 넘겨줍니다.',
@@ -51,7 +51,7 @@ P = dict(
             ('Next Layer', '같은 데이터 위에<br><span class="b">3D와 AI를 얹습니다</span>',
              '데이터가 서버에 쌓이면 화면은 계속 늘릴 수 있습니다. 어디까지 와 있는지 단계마다 적었습니다.',
              [('fig2', '감시 화면에서 3D 시뮬레이션까지', E + 'web-next', '받침대 네 개에 감시 화면, 제어반과 펌프의 3D 모형, 그 위에 파란 두뇌가 뜬 모형, 반투명한 예측 모형이 차례로 놓인 그림',
-               [('웹 감시 화면 <em>제공 중</em>', '지금 상태와 지난 기록을 봅니다'), ('디지털트윈 <em>시연 중</em>', '3D 모형에서 이상한 설비를 바로 찾습니다'), ('AI 이상 탐지 <em>실증 중</em>', '평소와 다른 움직임을 먼저 알아챕니다'), ('3D 시뮬레이션 <em>시연 중</em>', '조건을 바꾸면 어떻게 될지 미리 봅니다')]),
+               [('웹 감시 화면 <em>도입 가능</em>', '지금 상태와 지난 기록을 봅니다'), ('디지털트윈 <em>시연 중</em>', '3D 모형에서 이상한 설비를 바로 찾습니다'), ('AI 이상 탐지 <em>실증 중</em>', '평소와 다른 움직임을 먼저 알아챕니다'), ('3D 시뮬레이션 <em>시연 중</em>', '조건을 바꾸면 어떻게 될지 미리 봅니다')]),
               ('links', [('ai-predictive-maintenance.html', 'AI 예지보전 안내 →')])]),
             ('Virtual Factory', '가상 공장을 돌려 보고<br><span class="b">조건도 바꿔 보세요</span>',
              '포장, 비전 검사, 로봇 적재, 자동창고가 이어진 공장을 3D로 옮겼습니다. 이상이 생기면 어느 설비인지 바로 보이고, 속도를 바꾸면 어디가 막히는지 미리 알 수 있습니다.',
@@ -100,7 +100,7 @@ P = dict(
             ('Next Layer', '3D and AI are added<br><span class="b">on the same data</span>',
              'Once the data is on the server, more screens can follow. Each step below shows how far we are today.',
              [('fig2', 'From monitoring screen to 3D simulation', E + 'web-next', 'Four pedestals: a monitoring screen, a 3D model of a panel and pump, the same model with a blue brain above it, and a model with a translucent preview behind it',
-               [('Web monitoring <em>Available</em>', 'See the current status and past records'), ('Digital twin <em>In demo</em>', 'Spot the machine in trouble on a 3D model'), ('AI anomaly detection <em>In field trial</em>', 'Spots unusual behavior early'), ('3D simulation <em>In demo</em>', 'Preview what happens when conditions change')]),
+               [('Web monitoring <em>Available</em>', 'See the current status and past records'), ('Digital twin <em>In demo</em>', 'Spot the machine in trouble on a 3D model'), ('AI anomaly detection <em>In pilot</em>', 'Spots unusual behavior early'), ('3D simulation <em>In demo</em>', 'Preview what happens when conditions change')]),
               ('links', [('ai-predictive-maintenance.html', 'AI predictive maintenance →')])]),
             ('Virtual Factory', 'Run a virtual factory<br><span class="b">and change the conditions</span>',
              'Packing, vision inspection, robot palletizing and an automated warehouse, connected in 3D. When something goes wrong you see which machine it is. Change the speed and you see where boxes will back up.',
