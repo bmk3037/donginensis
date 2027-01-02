@@ -32,7 +32,7 @@ P = dict(
         fl='감시할 설비와 지금 쓰는 화면을 알려 주세요. 화면과 서버를 어떻게 나눌지 함께 봅니다.',
         secs=[
             ('What Changes', '그 PC 앞에 가지 않아도<br><span class="b">설비가 보입니다</span>',
-             '<b>웹 SCADA는 설비 감시 화면을 전용 프로그램 대신 웹 브라우저로 여는 방식입니다.</b> 동인엔시스는 제어반이 보낸 운전 데이터를 서버에 쌓고, 권한을 받은 사람이 있는 자리에서 같은 화면을 보게 만듭니다.',
+             '<b>웹 SCADA는 설비 감시 화면을 전용 프로그램 대신 웹 브라우저로 여는 방식입니다. 웹 HMI는 현장에서 설비를 조작하는 화면을 같은 방식으로 만든 것입니다.</b> 동인엔시스는 제어반이 보낸 운전 데이터를 서버에 쌓고, 권한을 받은 사람이 있는 자리에서 같은 화면을 보게 만듭니다.',
              [('cards', [(E + 'web-pc.webp', '화면이 PC 한 대에만 있으면', '상태를 보려면 그 자리로 가야 합니다', '작업자 세 명이 모니터 한 대 앞에 모여 들여다보는 모습'),
                          (E + 'web-any.webp', '웹 화면이면', '제어반 앞, 사무실, 휴대폰에서 같은 화면을 봅니다', '제어반 화면, 사무실 모니터, 휴대폰에 같은 감시 화면이 떠 있는 모습')], sp.NOTE['ko'])]),
             ('Live Demo', '펌프실 감시 화면을<br><span class="b">직접 눌러 보세요</span>',
@@ -81,7 +81,7 @@ P = dict(
         fl='Tell us which equipment you want to monitor and which screens you use today. We will look at how to divide the screens and the server.',
         secs=[
             ('What Changes', 'See your equipment<br><span class="b">without walking to one PC</span>',
-             '<b>Web SCADA opens plant monitoring screens in a web browser instead of a dedicated program.</b> DONG-IN ENSIS stores the operating data sent by the control panel on a server, and people with access see the same screen wherever they are.',
+             '<b>Web SCADA opens plant monitoring screens in a web browser instead of a dedicated program. Web HMI does the same for the screen operators use to run equipment on site.</b> DONG-IN ENSIS stores the operating data sent by the control panel on a server, and people with access see the same screen wherever they are.',
              [('cards', [(E + 'web-pc.webp', 'When the screen lives on one PC', 'You have to go there to check the status', 'Three workers crowd around a single monitor'),
                          (E + 'web-any.webp', 'With a web screen', 'The same screen at the panel, in the office and on a phone', 'The same monitoring screen on a control panel, an office monitor and a phone')], sp.NOTE['en'])]),
             ('Live Demo', 'A pump room screen<br><span class="b">you can try yourself</span>',
