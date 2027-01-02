@@ -17,7 +17,7 @@ START, END = '/* HERO-M:START 휴대폰용 첫 화면 사진 (_src/seo/head_extr
 def photos():
     s = open(CSS, encoding='utf-8').read()
     base = re.sub(re.escape(START) + '.*?' + re.escape(END), '', s, flags=re.S)
-    m = dict(re.findall(r'^\[data-scene="([^"]+)"\] \.sub-hero\{--photo:url\("\.\./([^"]+)"\)\}', base, re.M))   # 사진을 바꾸면 주소 뒤에 ?v=2처럼 번호를 붙인다
+    m = dict(re.findall(r'^\[data-scene="([^"]+)"\] \.sub-hero\{(?:--[\w-]+:[^;}]+;)*--photo:url\("\.\./([^"]+)"\)\}', base, re.M))   # 사진을 바꾸면 주소 뒤에 ?v=2처럼 번호를 붙인다
     os.makedirs(ROOT + '/img/hero-m', exist_ok=True)
     rules = []
     for scene, src in m.items():
@@ -31,7 +31,7 @@ def photos():
         rules.append(f' [data-scene="{scene}"] .sub-hero{{--photo:url("../img/hero-m/{name}{"?" + ver if ver else ""}")}}')
     block = START + '\n@media(max-width:767px){\n' + '\n'.join(rules) + '\n}\n' + END
     # 원래 사진 규칙 바로 뒤에 두어야 휴대폰에서 이 규칙이 이긴다
-    last = list(re.finditer(r'^\[data-scene="[^"]+"\] \.sub-hero\{--photo:.*$', base, re.M))[-1].end()
+    last = list(re.finditer(r'^\[data-scene="[^"]+"\] \.sub-hero\{(?:--[\w-]+:[^;}]+;)*--photo:.*$', base, re.M))[-1].end()
     new = base[:last] + '\n' + block + re.sub(r'^\n+', '\n', base[last:])
     if new != s: open(CSS, 'w', encoding='utf-8').write(new)
 

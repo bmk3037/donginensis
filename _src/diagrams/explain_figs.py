@@ -12,13 +12,15 @@ V = 1
 # 2027.01.01: 그림 속 화면이 선 하나뿐이라 실제 같은 운전 화면으로 바꿈(제어반·PC·노트북·휴대폰). 만드는 도구와 바꾸기 전 원본은 홈페이지/그림교체후보_1230/화면도구_0101, 고침_화면바꾸기전_0101
 # 2027.01.01: 바닥·장비 사이 파란 전선을 20장에서 지움(대표: 전선은 안 보이게). 뜻이 있는 선은 남김(fan 엉킨 선, where-1 클라우드, 뽑힌 플러그, 정전 전력선, 배·충전소 단면). 도구는 홈페이지/그림교체후보_1230/전선지우기도구_0101
 VER = {**dict.fromkeys('checkup'.split(), 5), **dict.fromkeys('aiwhy-1 base-2 dcwhy-1 dcwhy-3 gain-1 gain-2 gain-3 gate know-3 pack panel proc-3 record road-1 send-1 ups-2 ways-3 where-2'.split(), 4), **dict.fromkeys('aiwhy-2 base-1 bridge dcwhy-2 direct-1 direct-2 fan-1 fan-2 h2-1 h2-2 know-2 proc-4 send-2 ship steps ways-1 ways-2'.split(), 3), **dict.fromkeys('base-3 know-1 learn motion-3 platform proc-1 proc-2 road-3 road-4 ups-1 where-1'.split(), 2)}
+# 2027.01.02: 네 장은 인버터·PLC를 슈나이더 실제 모습(ATV930·M262L)으로, panel은 떼어 놓은 눈·팔 대신 사람으로 다시 그림(대표). 완성본이 img/explain에 바로 있으므로 --img로 다시 만들지 않는다. 원본: 그림교체후보_1230/인버터PLC_0102/새그림/ex
+DONE = ('panel', 'platform', 'proc-2', 'road-4'); VER.update(dict.fromkeys(DONE, '20270102n'))
 def v(n): return VER.get(n, V)
 NOTE = dict(ko='이해를 돕기 위한 그림입니다.', en='Illustration for explanation.')
 # 이름: 페이지, 소제목(kicker), 넣을 자리, 칸 비율, 그림 [(파일, 원본, 위, 아래)], 국문·영문 (제목, 그림 설명, [(이름, 설명)])
 FIGS = {
     'panel': dict(page='control-panel-manufacturing.html', kicker='Panel Types', before='<div class="ptype rv">', cols='1fr 1fr 1fr', img=[('panel', '1/panel-brain.png', 70, 940)],
-        ko=('제어반은 설비의 두뇌입니다', '센서는 눈, 제어반은 두뇌, 모터와 펌프는 근육에 빗댄 그림', [('눈 · 센서', '상태를 봅니다'), ('두뇌 · 제어반', '판단합니다'), ('근육 · 모터', '움직입니다')]),
-        en=('The control panel is the brain', 'Sensors shown as an eye, the control panel as a brain, the motor and pump as muscle', [('Eye · sensors', 'See'), ('Brain · control panel', 'Decides'), ('Muscle · motor', 'Moves')])),
+        ko=('제어반은 설비의 두뇌입니다', '센서 앞에서 돋보기로 살피는 사람, 두뇌가 놓인 제어반, 펌프 밸브를 돌리는 사람 그림', [('눈 · 센서', '상태를 봅니다'), ('두뇌 · 제어반', '판단합니다'), ('근육 · 모터', '움직입니다')]),
+        en=('The control panel is the brain', 'A person inspecting a sensor with a magnifier, a control panel with a brain above it, and a person turning a pump valve', [('Eye · sensors', 'See'), ('Brain · control panel', 'Decides'), ('Muscle · motor', 'Moves')])),
     'record': dict(page='equipment-data-collection.html', kicker='What', before='</section>', cols='1fr 1.18fr', img=[('record', '5/data-before-after.png', 215, 870)],
         ko=('손으로 적던 일을 제어반이 합니다', '왼쪽은 작업자가 펌프를 돌며 점검표에 적는 모습, 오른쪽은 제어반이 자동으로 기록해 자리에서 보는 모습', [('손으로 기록', '돌아다니며 적습니다'), ('자동으로 기록', '자리에서 봅니다')]),
         en=('The panel writes it down for you', 'Left: a worker writes pump readings on a check sheet. Right: the control panel records them and they are viewed at a desk', [('By hand', 'Walk around and write'), ('Automatic', 'See it at your desk')])),
@@ -127,10 +129,10 @@ SWAPS = {
                    ('On-premise', 'Install on your own server', ['No external internet', 'Use your own server', 'Strict security sites'], 'Panel, server and PC stand together inside the factory while the internet cable outside is unplugged')])),
     'road': dict(page='ai-predictive-maintenance.html', old=['<div class="proc-grid rv"'], five=['road-1', 'road-2', 'road-3', 'road-4', 'road-5'], solo=True,   # solo: 단계와 상관없던 송풍기실 연출 사진을 뺀다
         ko=[('STEP 1 · 사용 중', '데이터 수집', '지능형 제어반으로 운전 데이터 24시간 기록', '펌프 옆에 놓인 제어반'), ('STEP 2 · 사용 중', '기준값 알람', '기준을 벗어나면 대시보드로 <span style="white-space:nowrap">경고·알람</span>', '기준선을 넘은 눈금 기둥과 빨간 종'),
-            ('STEP 3 · 실증 중', 'AI 이상 탐지', '비지도 학습으로 정상 패턴과 다른 이상 찾기', '두뇌와 돋보기가 기록에서 빨간 물결 하나를 찾은 모습'), ('STEP 4 · 실증 중', '엣지 AI 판단', '학습한 결과를 현장 컨트롤러로 보내 즉시 판단', '모터 옆 컨트롤러 위에 놓인 작은 두뇌'),
+            ('STEP 3 · 실증 중', 'AI 이상 탐지', '비지도 학습으로 정상 패턴과 다른 이상 찾기', '두뇌와 돋보기가 기록에서 빨간 물결 하나를 찾은 모습'), ('STEP 4 · 실증 중', '엣지 AI 판단', '학습한 결과를 PLC(M262L)로 보내 현장에서 즉시 판단', '모터 옆 PLC(M262L) 위에 놓인 작은 두뇌'),
             ('STEP 5 · 실증 중', '에너지 절감 제어', '최적 운전값을 PLC로 되돌려 전력 5% 이상 절감 목표', '모터 옆에서 점점 작아지는 번개 모양 셋')],
         en=[('STEP 1 · In use', 'Data collection', 'Operating data recorded 24/7 by the Intelligent Control Panel', 'A control panel beside a pump'), ('STEP 2 · In use', 'Threshold alarms', 'Warnings and alarms on the dashboard', 'A gauge past its limit line and a red bell'),
-            ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal', 'A brain and a magnifying glass find one red wave in a record'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to site controllers for instant decisions', 'A small brain on a controller beside a motor'),
+            ('STEP 3 · Pilot', 'AI anomaly detection', 'Unsupervised learning finds departures from normal', 'A brain and a magnifying glass find one red wave in a record'), ('STEP 4 · Pilot', 'Edge AI decisions', 'Trained results sent to the PLC (M262L) for instant decisions on site', 'A small brain on a PLC (M262L) beside a motor'),
             ('STEP 5 · Pilot', 'Energy&#8209;saving control', 'Optimized setpoints back to the PLC, aiming for 5%+ power saving', 'Three lightning bolts getting smaller beside a motor')]),
     # ---- 3차 8곳(대표 요청 2026.12.30 「8곳 모두와 아이콘」). 새로 끼우는 것(before)과 도식을 갈음하는 것(old). 나머지는 아래 INTO ----
     'ups': dict(page='inverter.html', before='<ul class="feat"', after='id="ups"', cards=['ups-1', 'ups-2'], norv=True,
@@ -150,9 +152,9 @@ SWAPS = {
         en=[('Each system connects to the PLC', 'More systems mean more PLC connections', [('PLC links', '<strong>4</strong>one more system makes 5'), ('Path', 'PLC → web screens, database, MES or ERP, analytics')], 'Four thick cables tangle into one control panel while a worker brings a fifth device to plug in'),
             ('CloudLink with an MQTT broker', 'The PLC sends only once', [('PLC links', '<strong>1</strong>one more system, still 1'), ('Path', 'PLC (CloudLink) → broker (in&#8209;house&nbsp;server) → web screens, database, MES or ERP, analytics')], 'One blue cable leaves the panel for a blue distribution box, which feeds five devices in order')]),
     'platform': dict(page='index.html', before='<div class="pf-two">', stack='platform',
-        ko=('모양이 다른 부품들 위에 파란 판 하나가 놓이고, 그 위 화면 셋이 모두 같은 그래프를 보여 주는 그림',
+        ko=('PLC와 인버터 등 모양이 다른 기기들 위에 파란 판 하나가 놓이고, 그 위 화면 셋이 운전 상태를 보여 주는 그림',
             [('같은 화면 <em>시연 중</em>', '현장 · 사무실 · 휴대폰'), ('윗단 · 표준 플랫폼', '데이터와 화면을 같은 방식으로'), ('아랫단 · 멀티 벤더 부품', '고객이 원하는 브랜드로')]),
-        en=('Different components below, one blue platform on top, and three screens showing the same graph',
+        en=('A PLC, a drive and other devices below, one blue platform on top, and three screens showing operating status',
             [('Same screen <em>in demo</em>', 'On site · office · phone'), ('Top layer · standard platform', 'Data and screens managed the same way'), ('Base layer · multi-vendor', 'The brands you choose')])),
 }
 # 글은 그대로 두고 그 칸의 도식·아이콘 자리에 그림만 넣는 곳. after: 이 말 뒤에서 찾는다 · grid: 칸 묶음 · more: 도식 안에 있던 글 한 줄
@@ -370,6 +372,7 @@ def images(src):
     for f in (FIGS.values() if old else [dict(img=[(n, p, 0, 1024)]) for n, p in CARDS.items()] + [x for x in SWAPS.values() if 'img' in x] + [dict(img=[('platform', 'N/platform.png', *STACK)])]):
         for n, file, a, b in f['img']:
             if '--only' in sys.argv and not n.startswith(tuple(sys.argv[sys.argv.index('--only') + 1].split(','))): continue
+            if n in DONE: continue
             fix = os.path.join(src, '고침', n + '.png')   # 원본을 고친 판이 있으면 그것을 쓴다(손잡이 옮기기: 그림교체후보_1230/move_handle.py)
             x = np.asarray(Image.open(fix if os.path.exists(fix) else os.path.join(src, file)).convert('RGB')).astype(float)
             bg = np.median(np.concatenate([x[:60].reshape(-1, 3), x[-40:].reshape(-1, 3)]), 0)
