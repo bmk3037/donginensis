@@ -15,9 +15,9 @@
 [data-scene="plc-programming"] .sub-hero{--photo:url("../img/plc/plc-programming-engineer.jpg?v=20270102b")}
 [data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/motion/mo-servo-axis.jpg?v=20270102q")}
 [data-scene="partner"] .sub-hero{--photo:url("../img/guide/it-ot-collab.jpg?v=20261231u")}
-[data-scene="inverter"] .sub-hero{--focus:center 9%;--mobile-focus:96% 50%;--photo:url("../img/plc/plc-rack-inverter.jpg?v=20270102q")}
+[data-scene="inverter"] .sub-hero{--focus:center 9%;--mobile-focus:96% 50%;--photo:url("../img/plc/plc-rack-inverter.jpg?v=20270102r")}
 [data-scene="applications"] .sub-hero{--photo:url("../img/apps/mfg-auto-parts.jpg?v=20261231u")}
-[data-scene="privacy"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg?v=20270102q")}
+[data-scene="privacy"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg?v=20270102r")}
 [data-scene="news"] .sub-hero{--photo:url("../img/news/scene-robot-cell-panel.jpg?v=20261231u")}
 [data-scene="resources"] .sub-hero{--photo:url("../img/guide/brochure-desk.jpg")}
 [data-scene="news-schneider-motion-solution"] .sub-hero{--photo:url("../img/news/motion-panel-engineer.jpg?v=20261231u")}
@@ -28,7 +28,7 @@
 [data-scene="news-flyasia-2026"] .sub-hero{--photo:url("../img/news/scene-expo-booth.jpg?v=20270102b")}
 [data-scene="news-innovation-premier-1000"] .sub-hero{--photo:url("../img/control-panel.jpg?v=20270102b")}
 [data-scene="news-industrial-ai-energy-saving"] .sub-hero{--photo:url("../img/news/scene-current-measure.jpg?v=20270102b")}
-[data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg?v=20270102q")}
+[data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/news/scene-edge-controller.jpg?v=20270102r")}
 [data-scene="news-hybrid-fishing-vessel"] .sub-hero{--photo:url("../img/news/scene-hybrid-fishing-room.jpg?v=20270102b")}
 [data-scene="news-hydrogen-patents-5"] .sub-hero{--photo:url("../img/news/scene-rnd-lab.jpg?v=20270102b")}
 [data-scene="news-pre-hydrogen-company"] .sub-hero{--photo:url("../img/news/scene-h2-pump-skid.jpg?v=20270102b")}
@@ -56,9 +56,9 @@
  [data-scene="plc-programming"] .sub-hero{--photo:url("../img/hero-m/plc-programming-engineer.webp?v=20270102b")}
  [data-scene="plc-schneider-motion"] .sub-hero{--photo:url("../img/hero-m/mo-servo-axis.webp?v=20270102q")}
  [data-scene="partner"] .sub-hero{--photo:url("../img/hero-m/it-ot-collab.webp?v=20261231u")}
- [data-scene="inverter"] .sub-hero{--photo:url("../img/hero-m/plc-rack-inverter.webp?v=20270102q")}
+ [data-scene="inverter"] .sub-hero{--photo:url("../img/hero-m/plc-rack-inverter.webp?v=20270102r")}
  [data-scene="applications"] .sub-hero{--photo:url("../img/hero-m/mfg-auto-parts.webp?v=20261231u")}
- [data-scene="privacy"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp?v=20270102q")}
+ [data-scene="privacy"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp?v=20270102r")}
  [data-scene="news"] .sub-hero{--photo:url("../img/hero-m/scene-robot-cell-panel.webp?v=20261231u")}
  [data-scene="resources"] .sub-hero{--photo:url("../img/hero-m/brochure-desk.webp")}
  [data-scene="news-schneider-motion-solution"] .sub-hero{--photo:url("../img/hero-m/motion-panel-engineer.webp?v=20261231u")}
@@ -69,7 +69,7 @@
  [data-scene="news-flyasia-2026"] .sub-hero{--photo:url("../img/hero-m/scene-expo-booth.webp?v=20270102b")}
  [data-scene="news-innovation-premier-1000"] .sub-hero{--photo:url("../img/hero-m/control-panel.webp?v=20270102b")}
  [data-scene="news-industrial-ai-energy-saving"] .sub-hero{--photo:url("../img/hero-m/scene-current-measure.webp?v=20270102b")}
- [data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp?v=20270102q")}
+ [data-scene="news-edge-ai-autonomous-control"] .sub-hero{--photo:url("../img/hero-m/scene-edge-controller.webp?v=20270102r")}
  [data-scene="news-hybrid-fishing-vessel"] .sub-hero{--photo:url("../img/hero-m/scene-hybrid-fishing-room.webp?v=20270102b")}
  [data-scene="news-hydrogen-patents-5"] .sub-hero{--photo:url("../img/hero-m/scene-rnd-lab.webp?v=20270102b")}
  [data-scene="news-pre-hydrogen-company"] .sub-hero{--photo:url("../img/hero-m/scene-h2-pump-skid.webp?v=20270102b")}

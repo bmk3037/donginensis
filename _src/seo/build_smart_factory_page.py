@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plc_page import build  # noqa: E402
 
 NAME = 'smart-factory.html'
-IMGS = {'main': ('img/guide/plan-talk.jpg', 1600, 900), 'side': ('img/news/scene-edge-controller.jpg?v=20270102q', 1670, 941),
+IMGS = {'main': ('img/guide/plan-talk.jpg', 1600, 900), 'side': ('img/news/scene-edge-controller.jpg?v=20270102r', 1670, 941),
         'wide': ('img/ai/virtual-robot.jpg', 1600, 900)}  # 영문은 virtual-robot-en.jpg
 OG = 'https://donginensis.com/img/news/news-smart-factory-supplier_og.jpg'
 

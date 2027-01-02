@@ -360,7 +360,7 @@ CSS = ('<style>.dc-cmp{margin-top:28px;overflow-x:auto;-webkit-overflow-scrollin
        '</style>')   # 첫 화면 사진은 css/visual-03.css
 
 
-def shell(L, faq, page=PAGE, css=None, og='img/news/scene-edge-controller.jpg?v=20270102q'):
+def shell(L, faq, page=PAGE, css=None, og='img/news/scene-edge-controller.jpg?v=20270102r'):
     """본문만 빼고 나머지(머리말·메뉴·문의 양식·바닥글·구조화 데이터)를 만든다. 다른 전용 페이지(build_cloudlink.py)도 같이 쓴다."""
     css = CSS if css is None else css
     url_ko, url_en = f'https://donginensis.com/{page}', f'https://donginensis.com/en/{page}'
