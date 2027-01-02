@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const PI = Math.PI, V3 = THREE.Vector3, SKY = 0xE9F0F9, IMG = new URL('../img/panel/sim/', import.meta.url).href, VER = '?v=4';
+const PI = Math.PI, V3 = THREE.Vector3, SKY = 0xE9F0F9, IMG = new URL('../img/panel/sim/', import.meta.url).href, VER = '?v=5';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = k => { k = clamp(k); return 1 - (1 - k) ** 3; }, io = k => { k = clamp(k); return k * k * (3 - 2 * k); };
 const FONT = '"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif';
 const std = (color, roughness = 0.6, metalness = 0, more) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });

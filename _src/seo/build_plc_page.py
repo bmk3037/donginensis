@@ -9,8 +9,8 @@ import html, json, os, re, sys
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 NAME = 'plc-programming.html'
 # 본문 그림 3장(경로, 가로, 세로) — 다른 페이지 생성기(build_panel_page.py)는 L['imgs']로 바꿔 쓴다
-IMGS = {'main': ('img/plc/plc-programming-engineer.jpg?v=20270102b', 1600, 900), 'side': ('img/plc/plc-desk.jpg', 1600, 900),
-        'wide': ('img/plc/plc-commissioning.jpg?v=20270102n', 1600, 900)}
+IMGS = {'main': ('img/plc/plc-programming-engineer.jpg?v=20270102s', 1600, 900), 'side': ('img/plc/plc-desk.jpg', 1600, 900),
+        'wide': ('img/plc/plc-commissioning.jpg?v=20270102s', 1600, 900)}
 
 KO = dict(
     lang='ko', src='manufacturing.html', out=NAME, form_lang='KO', root='',

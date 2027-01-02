@@ -80,7 +80,7 @@ const ICON = {
   out: IC('<path d="M6 20v18l14-9 14 9V20l-14 9z" fill="#EAF1FA"/><path d="M20 29V17M12 17h16M14 11h12v6H14z"/><path d="M41 12v-4M35 15l-2-2M47 15l2-2M37 19a4 4 0 1 1 8 0v4h-8z"/>'),
   io: IC('<circle cx="16" cy="17" r="11" fill="#EAF1FA"/><path d="m16 17 5-6M16 28v6M10 34h12v7H10zM9 17h1M22 17h1M33 10v9M28 19h10v22H28zM33 25v5M33 36h.1"/>'), web: IC('<rect x="5" y="8" width="28" height="20" rx="2" fill="#EAF1FA"/><path d="M14 35h10M19 28v7M9 22l6-6 5 4 8-8"/><rect x="33" y="19" width="11" height="21" rx="2" fill="#fff"/><path d="M37 36h3"/>'), hmi: '',
 };
-const img = (base, n, c = '') => `<img src="${base}img/panel/sim/${n}.webp?v=4" alt="" loading="lazy" class="${c}">`;
+const img = (base, n, c = '') => `<img src="${base}img/panel/sim/${n}.webp?v=5" alt="" loading="lazy" class="${c}">`;
 /** HTML 구성도: 왼쪽 전기가 흐르는 길, 오른쪽 신호가 오가는 길 */
 export function diagram(L, { en = false, base = '' } = {}) {
   const t = (k, e) => en ? e : k, c = L.c, lang = en ? 'en' : 'ko', n = (pic, b, s = '', cls = '') => `<div class="ps-n ${cls}"><span>${pic}</span><b>${esc(b)}</b>${s ? `<small>${esc(s).replace(/ (?=(kW|V|AF|in)\b)/g, '\u00a0')}</small>` : ''}</div>`, ar = '<i class="ps-ar" aria-hidden="true"></i>', x = q => t(`${q}대`, `× ${q}`);

@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plc_page import build  # noqa: E402
 
 NAME = 'ai-predictive-maintenance.html'
-OG = 'https://donginensis.com/img/ai/og_ai.jpg'
+OG = 'https://donginensis.com/img/ai/og_ai.jpg?v=20270102s'
 IMGS_KO = {'main': ('img/ai/twin-screen.jpg', 1600, 900), 'side': ('img/ai/ai-office-trend.jpg?v=20261231u', 1672, 941),
            'wide': ('img/ai/ai-fan-room.jpg', 1672, 941)}
 IMGS_EN = dict(IMGS_KO, main=('img/ai/twin-screen-en.jpg', 1600, 900))

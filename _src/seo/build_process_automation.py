@@ -83,7 +83,7 @@ TX = {
         st=[('search', 'STEP 1', '현장 확인', '대상 설비와 잴 값을 확인합니다'), ('tool', 'STEP 2', '설계·제작', '맞는 제어반을 만듭니다'), ('circle-play', 'STEP 3', '설치·시운전', '현장에서 제대로 도는지 확인합니다'), ('school', 'STEP 4', '교육·유지보수', '운전 교육과 협의한 범위의 유지보수')],
         st_p=[('img/guide/bench-crimp.jpg', 'STEP 2 제작 — 작업장에서 배선하고 시험합니다', '작업대에서 단자대와 PLC가 달린 판에 배선하는 기술자'), ('img/plc/conveyor-start.jpg', 'STEP 3 시운전 — 현장에서 돌려 보며 확인합니다', '컨베이어 옆에서 노트북을 펴고 감지기를 확인하는 엔지니어')],
         pr_k='Prepare', pr_h='사진 세 장이면<br><span class="b">상담을 시작합니다</span>',
-        pr=[(P + 'line-overview.jpg', '설비 전체', '멀리서 한 장', '컨베이어와 프레스 라인 전체 모습'), ('img/plc/panel-inside.jpg', '제어반 안쪽', '전기 담당자가 안전을 확인하고', '제어반 안의 PLC와 인버터'), (P + 'manual.jpg', '지금 작업 모습', '사람이 하는 일이 보이게', '작업자가 손으로 부품을 옮기는 모습')],
+        pr=[(P + 'line-overview.jpg?v=20270102s', '설비 전체', '멀리서 한 장', '컨베이어와 프레스 라인 전체 모습'), ('img/plc/panel-inside.jpg', '제어반 안쪽', '전기 담당자가 안전을 확인하고', '제어반 안의 PLC와 인버터'), (P + 'manual.jpg?v=20270102s', '지금 작업 모습', '사람이 하는 일이 보이게', '작업자가 손으로 부품을 옮기는 모습')],
         pr_f='제어반을 직접 열거나 만지지 마세요. 전기 담당자가 찍기 어려우면 이 사진 없이 상담하셔도 됩니다. 사진은 상담 뒤에 이메일 dongin@donginmne.com으로 보내 주시면 됩니다.',
         faq_h='공정자동화 지원사업<br><span class="b">자주 묻는 질문</span>',
         links=[('smart-factory.html', '스마트공장 구축 →'), ('control-panel-manufacturing.html', '제어반 제작 →'), ('equipment-data-collection.html', '설비 데이터 수집 →'), ('smart-factory-supplier.html', '스마트공장 공급기업이란? →')],
@@ -107,7 +107,7 @@ TX = {
         st=[('search', 'STEP 1', 'Site check', 'Assess the equipment and what to measure'), ('tool', 'STEP 2', 'Design and build', 'We build the panel to fit'), ('circle-play', 'STEP 3', 'Install and commission', 'Install it and verify that it works on site'), ('school', 'STEP 4', 'Training and maintenance', 'Operator training and agreed maintenance')],
         st_p=[('img/guide/bench-crimp.jpg', 'STEP 2 Build — wired and tested in our workshop', 'A technician wiring a mounting plate with terminals and a PLC at the bench'), ('img/plc/conveyor-start.jpg', 'STEP 3 Commissioning — checked while running on site', 'An engineer with a laptop checking a sensor beside a conveyor')],
         pr_k='Prepare', pr_h='Three photos<br><span class="b">are enough to start</span>',
-        pr=[(P + 'line-overview.jpg', 'The whole machine', 'One shot from a distance', 'A whole conveyor and press line'), ('img/plc/panel-inside.jpg', 'Inside the panel', 'Taken by a qualified electrician', 'PLC and drives inside a control panel'), (P + 'manual.jpg', 'The work today', 'Show what people do by hand', 'Workers moving parts by hand')],
+        pr=[(P + 'line-overview.jpg?v=20270102s', 'The whole machine', 'One shot from a distance', 'A whole conveyor and press line'), ('img/plc/panel-inside.jpg', 'Inside the panel', 'Taken by a qualified electrician', 'PLC and drives inside a control panel'), (P + 'manual.jpg?v=20270102s', 'The work today', 'Show what people do by hand', 'Workers moving parts by hand')],
         pr_f='Do not open the panel or touch anything inside yourself. If a qualified electrician cannot take the photo safely, we can start without it. After we talk, email the photos to dongin@donginmne.com.',
         faq_h='Process automation<br><span class="b">FAQ</span>',
         links=[('smart-factory.html', 'Smart factory →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →'), ('equipment-data-collection.html', 'Equipment data collection →'), ('smart-factory-supplier.html', 'What is a smart factory supplier? →')],
@@ -124,7 +124,7 @@ def body(lang, faq_html):
     nums = ''.join(f'<div class="why-num"><b>{a}</b><span>{b}</span></div>' for a, b in n[:2]) + f'<div class="why-num"><b class="pa-open">{n[2][0]}</b><span class="pa-open">{n[2][1]}</span><b class="pa-shut">{X["num_shut"][0]}</b><span class="pa-shut">{X["num_shut"][1]}</span></div>'
     caps = [(f'{i + 1}. {b}', t) for i, (b, t) in enumerate(X['up'])]
     secs = [
-        (X['up_k'], X['up_h'], X['up_n'], sp.exf(X['up_t'], P + 'line-overview.jpg', X['up_alt'], caps, sp.SHOT[lang], up, PINS)),
+        (X['up_k'], X['up_h'], X['up_n'], sp.exf(X['up_t'], P + 'line-overview.jpg?v=20270102s', X['up_alt'], caps, sp.SHOT[lang], up, PINS)),
         (X['new_k'], X['new_h'], X['new_l'], sp.photos([(f'{P}{s}.jpg', f'{b} — {t}{shot}', a) for s, b, t, a in X['ba']], up) + '\n    ' + sp.note(X['no'])),
         (X['num_k'], X['num_h'], '', f'<div class="why-grid rv" style="grid-template-columns:repeat(3,1fr)">{nums}</div>\n    ' + sp.note(X['num_f'])),
         (X['st_k'], X['st_h'], '', sp.proc(X['st'], IC) + '\n    ' + sp.photos([(s, c + shot, a) for s, c, a in X['st_p']], up)),
@@ -150,7 +150,7 @@ def body(lang, faq_html):
 
 if __name__ == '__main__':
     for L, faq in ((KO, FAQ_KO), (EN, FAQ_EN)):
-        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og=P + 'og.jpg')
+        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og=P + 'og.jpg?v=20270102s')
         page = top + body(L['lang'], faq_html).rstrip() + '\n' + bottom
         opt = TX[L['lang']]['opt']
         first = re.search(r'<label><input type="checkbox" name="interest"', page)
