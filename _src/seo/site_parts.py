@@ -8,7 +8,7 @@ import glob, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 NOTE = {'ko': '이해를 돕기 위한 그림입니다.', 'en': 'Illustration for explanation.'}
 SHOT = {'ko': '이해를 돕기 위한 연출 이미지', 'en': 'Staged image for illustration'}
-NEW = ('process-automation.html', 'smart-control-panel.html', 'plc-mqtt.html', 'ups-replacement.html')
+NEW = ('process-automation.html', 'smart-control-panel.html', 'plc-mqtt.html', 'ups-replacement.html', 'web-scada.html')
 
 
 def _read(p): return open(f'{ROOT}/{p}', encoding='utf-8').read()

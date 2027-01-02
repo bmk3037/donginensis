@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plc_page import build  # noqa: E402
 
 NAME = 'hydrogen-control-system.html'
-OG = 'https://donginensis.com/img/apps/og_h2.jpg?v=20261231u'
-IMGS = {'main': ('img/h2/h2-electrical-room.jpg', 1672, 941), 'side': ('img/h2/h2-vessel-fuelcell.jpg?v=20261231u', 1672, 941),
+OG = 'https://donginensis.com/img/apps/og_h2.jpg?v=20270102b'
+IMGS = {'main': ('img/h2/h2-electrical-room.jpg', 1672, 941), 'side': ('img/h2/h2-vessel-fuelcell.jpg?v=20270102b', 1672, 941),
         'wide': ('img/h2/h2-station-forecourt.jpg', 1672, 941)}
 
 KO = dict(

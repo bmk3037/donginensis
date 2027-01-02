@@ -185,7 +185,7 @@ BODY_KO = '''<section class="sub-hero">
       <h2 class="h2">설비 데이터 수집<br><span class="b">자주 묻는 질문</span></h2>
     </div>
     <div class="faq rv">%%FAQ%%</div>
-    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">클라우드링크 →</a><a href="manufacturing.html" class="btn btn-line">제조기업 설비 모니터링 →</a><a href="smart-factory.html" class="btn btn-line">스마트공장 구축 →</a><a href="partner.html" class="btn btn-line">MES·AI 기업 협업 →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI 예지보전 →</a><a href="digital-twin.html" class="btn btn-line">디지털트윈 시연 →</a></div>
+    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">클라우드링크 →</a><a href="manufacturing.html" class="btn btn-line">제조기업 설비 모니터링 →</a><a href="smart-factory.html" class="btn btn-line">스마트공장 구축 →</a><a href="partner.html" class="btn btn-line">MES·AI 기업 협업 →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI 예지보전 →</a><a href="digital-twin.html" class="btn btn-line">디지털트윈 시연 →</a><a href="web-scada.html" class="btn btn-line">웹 SCADA · 웹 HMI →</a></div>
   </div>
 </section>
 '''
@@ -292,7 +292,7 @@ BODY_EN = '''<section class="sub-hero">
       <h2 class="h2">Equipment data collection<br><span class="b">FAQ</span></h2>
     </div>
     <div class="faq rv">%%FAQ%%</div>
-    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">CloudLink →</a><a href="manufacturing.html" class="btn btn-line">Equipment monitoring →</a><a href="smart-factory.html" class="btn btn-line">Smart factory →</a><a href="partner.html" class="btn btn-line">For MES and AI partners →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI predictive maintenance →</a><a href="digital-twin.html" class="btn btn-line">Digital twin demo →</a></div>
+    <div class="dc-links rv"><a href="cloudlink.html" class="btn btn-line">CloudLink →</a><a href="manufacturing.html" class="btn btn-line">Equipment monitoring →</a><a href="smart-factory.html" class="btn btn-line">Smart factory →</a><a href="partner.html" class="btn btn-line">For MES and AI partners →</a><a href="ai-predictive-maintenance.html" class="btn btn-line">AI predictive maintenance →</a><a href="digital-twin.html" class="btn btn-line">Digital twin demo →</a><a href="web-scada.html" class="btn btn-line">Web SCADA · Web HMI →</a></div>
   </div>
 </section>
 '''

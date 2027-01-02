@@ -46,6 +46,7 @@
 - [회사소개](https://donginensis.com/company.html)
 - [제조업체 도입 안내](https://donginensis.com/manufacturing.html)
 - [지능형 제어반이란(일반 제어반·지능형 분전반과 다른 점, 맞는 현장, 표준 10~12주)](https://donginensis.com/smart-control-panel.html)
+- [웹 SCADA · 웹 HMI와 서버 구축(웹 감시 화면은 제공 중, 웹 운전 화면·디지털트윈은 시연 중, AI 이상 탐지는 실증 중 · 사내 서버형/클라우드형 · 눌러 보는 시연 화면)](https://donginensis.com/web-scada.html)
 - [동인엔시스 클라우드링크(PLC 안에서 돌아가는 통신 프로그램, JSON·XML을 MQTT·HTTPS로 직접 전송, 원격 데이터 수집에 적용)](https://donginensis.com/cloudlink.html)
 - [PLC 데이터를 MQTT로 서버에 보내는 방법(게이트웨이 없이, PLC 확인·JSON·TLS·시운전 네 단계)](https://donginensis.com/plc-mqtt.html)
 - [설비 데이터 수집(게이트웨이 없이 제어반 PLC가 서버로 직접 전송, 일반 센서·Edge 게이트웨이와 비교)](https://donginensis.com/equipment-data-collection.html)
@@ -89,6 +90,7 @@
 - Two differentiators: (1) base layer, multi-vendor components: panels built around the brands customers choose (Schneider, ABB, LS and others; Fuji and Schneider drives/PLCs are the main supplied brands); (2) top layer, the DONG-IN ENSIS standard platform: a data standard (direct PLC transfer, DataHub structure, REST API) in service, a web-based operator screen replacing the conventional HMI (same screen on office PCs and phones) in demo, and lifetime, power and safety management in pilot.
 - DONG-IN ENSIS CloudLink: our communication program that runs inside the PLC controlling the equipment. It formats operating data as JSON or XML and sends it straight to your own server or the cloud over MQTT or HTTPS. The link is encrypted with TLS, and no separate collection gateway or industrial PC is needed. It also works on a closed on-premises network: the PLC sends once to an in-house MQTT broker, and web screens, databases and the MES receive it from there. With only one or two receiving systems, a direct OPC UA connection is simpler; high-speed vibration needs dedicated acquisition equipment. Deployed for remote data collection at a customer site (Schneider M262): https://donginensis.com/en/cloudlink.html
 - What an Intelligent Control Panel is and how it differs from a conventional panel: https://donginensis.com/en/smart-control-panel.html
+- Web SCADA and web HMI with server setup (web monitoring available; web operating screen and digital twin in demo; AI anomaly detection in field trial): https://donginensis.com/en/web-scada.html
 - How to send PLC data to a server over MQTT without a gateway: https://donginensis.com/en/plc-mqtt.html
 - Equipment data collection without a separate gateway (compared with add-on sensors and edge gateways): https://donginensis.com/en/equipment-data-collection.html
 - Inverter, PLC and UPS supply (Fuji and Schneider drives/PLCs; Eaton and Schneider (APC) UPS units; replacement, setup, commissioning, UPS and battery replacement): https://donginensis.com/en/inverter.html

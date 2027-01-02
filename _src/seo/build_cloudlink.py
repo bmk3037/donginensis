@@ -120,7 +120,7 @@ TX = {
         prep_h='적용 전에<br><span class="b">네 가지를 확인합니다</span>',
         prep=[('PLC', '기종과 펌웨어, MQTT·HTTPS 지원 여부'), ('보낼 데이터', '전류·온도·진동·운전 상태 등 항목과 주기'), ('받을 곳', '사내 서버·클라우드·MES와 연동 규격'), ('네트워크·보안', '공장망 구성, 인증 방식, 보안 정책')],
         faq_h='클라우드링크<br><span class="b">자주 묻는 질문</span>',
-        links=[('equipment-data-collection.html', '설비 데이터 수집 →'), ('partner.html', 'MES·AI 기업 협업 →'), ('plc-programming.html', 'PLC 프로그램 개발 →'), ('control-panel-manufacturing.html', '제어반 제작 →')],
+        links=[('equipment-data-collection.html', '설비 데이터 수집 →'), ('web-scada.html', '웹 SCADA · 웹 HMI →'), ('partner.html', 'MES·AI 기업 협업 →'), ('plc-programming.html', 'PLC 프로그램 개발 →'), ('control-panel-manufacturing.html', '제어반 제작 →')],
     ),
     'en': dict(
         h1='Straight from PLC to server:<br><span class="rl">DONG-IN ENSIS CloudLink</span>',
@@ -156,7 +156,7 @@ TX = {
         prep_h='Four things<br><span class="b">we check first</span>',
         prep=[('PLC', 'Model, firmware and MQTT or HTTPS support'), ('Data to send', 'Items such as current, temperature, vibration and run status, and intervals'), ('Destination', 'Your server, cloud or MES and its interface specification'), ('Network and security', 'Plant network layout, authentication and security policy')],
         faq_h='CloudLink<br><span class="b">FAQ</span>',
-        links=[('equipment-data-collection.html', 'Equipment data collection →'), ('partner.html', 'For MES and AI partners →'), ('plc-programming.html', 'PLC programming →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →')],
+        links=[('equipment-data-collection.html', 'Equipment data collection →'), ('web-scada.html', 'Web SCADA · Web HMI →'), ('partner.html', 'For MES and AI partners →'), ('plc-programming.html', 'PLC programming →'), ('control-panel-manufacturing.html', 'Control panel manufacturing →')],
     ),
 }
 
@@ -261,7 +261,7 @@ def prep_icons():
 
 if __name__ == '__main__':
     for L, faq in ((KO, FAQ_KO), (EN, FAQ_EN)):
-        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og='img/news/news-plc-data-collection_og.jpg?v=20261231u')
+        _, top, faq_html, bottom = shell(L, faq, page=PAGE, css=CSS, og='img/news/news-plc-data-collection_og.jpg?v=20270102b')
         page = top + body(L['lang'], faq_html, prep_icons()).rstrip() + '\n' + bottom
         # 문의 양식 관심 분야 맨 앞에 클라우드링크 항목(공통 양식은 smart-factory.html에서 가져오므로 여기서만 더함)
         opt = ('클라우드링크 (MQTT·HTTPS 서버 연동)' if L['lang'] == 'ko' else 'CloudLink (MQTT / HTTPS to server)')

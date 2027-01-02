@@ -420,6 +420,27 @@
    "operating data"
   ]
  },
+ "web-scada.html": {
+  "main": [
+   "웹 SCADA"
+  ],
+  "sub": [
+   "웹 HMI",
+   "감시 화면",
+   "서버 구축",
+   "디지털트윈",
+   "휴대폰"
+  ],
+  "en_main": [
+   "web SCADA"
+  ],
+  "en_sub": [
+   "web HMI",
+   "server",
+   "digital twin",
+   "monitoring"
+  ]
+ },
  "plc-mqtt.html": {
   "main": [
    "PLC",

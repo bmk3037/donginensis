@@ -18,8 +18,8 @@ from build_plc_page import build  # noqa: E402
 
 NAME = 'integrated-control-system.html'
 OG = 'https://donginensis.com/img/apps/og_integrated.jpg'
-IMGS = {'main': ('img/news/scene-hybrid-vessel-room.jpg', 1670, 941), 'side': ('img/apps/marine-lng-panel.jpg', 1200, 900),
-        'wide': ('img/news/scene-hybrid-fishing-room.jpg', 1670, 942)}
+IMGS = {'main': ('img/guide/battery-room.jpg', 1600, 900), 'side': ('img/guide/ship-control-room.jpg', 1600, 900),
+        'wide': ('img/guide/fishing-boat.jpg', 1600, 900)}
 
 KO = dict(
     lang='ko', src='manufacturing.html', out=NAME, name=NAME, form_lang='KO', root='', imgs=IMGS, og=OG, form_type='통합제어시스템',

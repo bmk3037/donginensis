@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plc_page import build  # noqa: E402
 
 NAME = 'smart-factory.html'
-IMGS = {'main': ('img/news/scene-cnc-consult.jpg', 1670, 941), 'side': ('img/news/scene-edge-controller.jpg?v=20261231u', 1670, 941),
-        'wide': ('img/ai/twin-screen.jpg', 1600, 900)}
+IMGS = {'main': ('img/guide/plan-talk.jpg', 1600, 900), 'side': ('img/news/scene-edge-controller.jpg?v=20261231u', 1670, 941),
+        'wide': ('img/ai/virtual-robot.jpg', 1600, 900)}  # 영문은 virtual-robot-en.jpg
 OG = 'https://donginensis.com/img/news/news-smart-factory-supplier_og.jpg'
 
 KO = dict(

@@ -9,7 +9,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/company.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/company.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/company.html"/>
     <priority>0.8</priority>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/manufacturing.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/manufacturing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/manufacturing.html"/>
     <priority>0.8</priority>
@@ -37,14 +37,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/ai-predictive-maintenance.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/ai-predictive-maintenance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/ai-predictive-maintenance.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/smart-factory.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-factory.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-factory.html"/>
     <priority>0.8</priority>
@@ -58,49 +58,56 @@
   </url>
   <url>
     <loc>https://donginensis.com/cloudlink.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/cloudlink.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/cloudlink.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/process-automation.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/process-automation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/process-automation.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/smart-factory-supplier.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-factory-supplier.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-factory-supplier.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/smart-control-panel.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-control-panel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-control-panel.html"/>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/web-scada.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/web-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/web-scada.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/plc-mqtt.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-mqtt.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-mqtt.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/ups-replacement.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/ups-replacement.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/ups-replacement.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/integrated-control-system.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/integrated-control-system.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/integrated-control-system.html"/>
     <priority>0.8</priority>
@@ -114,21 +121,21 @@
   </url>
   <url>
     <loc>https://donginensis.com/inverter.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/inverter.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/inverter.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/inverter.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/inverter.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/inverter.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/plc-programming.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-programming.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-programming.html"/>
     <priority>0.8</priority>
@@ -140,7 +147,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/partner.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/partner.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/partner.html"/>
     <priority>0.8</priority>
@@ -168,7 +175,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/company.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/company.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/company.html"/>
     <priority>0.8</priority>
@@ -182,7 +189,7 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/manufacturing.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/manufacturing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/manufacturing.html"/>
     <priority>0.8</priority>
@@ -196,14 +203,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/ai-predictive-maintenance.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/ai-predictive-maintenance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/ai-predictive-maintenance.html"/>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/smart-factory.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-factory.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-factory.html"/>
     <priority>0.7</priority>
@@ -217,49 +224,56 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/cloudlink.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/cloudlink.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/cloudlink.html"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/process-automation.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/process-automation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/process-automation.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/smart-factory-supplier.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-factory-supplier.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-factory-supplier.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/smart-control-panel.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/smart-control-panel.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/smart-control-panel.html"/>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://donginensis.com/en/web-scada.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/web-scada.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/web-scada.html"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://donginensis.com/en/plc-mqtt.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-mqtt.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-mqtt.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/ups-replacement.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/ups-replacement.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/ups-replacement.html"/>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/integrated-control-system.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/integrated-control-system.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/integrated-control-system.html"/>
     <priority>0.7</priority>
@@ -273,14 +287,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/en/plc-programming.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/plc-programming.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/plc-programming.html"/>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/partner.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/partner.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/partner.html"/>
     <priority>0.8</priority>
@@ -301,14 +315,14 @@
   </url>
   <url>
     <loc>https://donginensis.com/resources.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/resources.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/resources.html"/>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://donginensis.com/en/resources.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://donginensis.com/resources.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://donginensis.com/en/resources.html"/>
     <priority>0.5</priority>
